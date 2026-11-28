@@ -1,0 +1,199 @@
+% ==============================================================================
+% v6 MACROS: VCAA-STYLE QUESTIONS, MCQs AND GRAPHMAKER GRAPHS
+% ==============================================================================
+\newcommand{\NeedSpace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi}
+
+% ---------- Questions (VCAA exam layout) ----------
+% \Question{<num>}{<marks text>}{<Tech-free/Tech-active>}{<stem>}
+\newcommand{\Question}[4]{%
+  \par\addvspace{6mm}\NeedSpace{45mm}%
+  \noindent{\sffamily\bfseries Question #1}\ {\sffamily (#2)}\hspace{3mm}\TechTag{#3}\par\vspace{2mm}%
+  {\rmfamily\normalsize\setlength{\parskip}{1.6mm}\setlength{\abovedisplayskip}{2mm}\setlength{\belowdisplayskip}{2mm}#4\par}%
+}
+% \Part{<label>}{<text>}{<marks>}{<number of lines>}{<worked solution>}
+\newlength{\partmarkw}\setlength{\partmarkw}{20mm}
+\NewDocumentCommand{\Part}{m +m m m +m}{%
+  \par\vspace{4mm}\noindent
+  \begin{minipage}{\linewidth}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries #1}%
+    \begin{minipage}[t]{\dimexpr\linewidth-8mm-\partmarkw-2mm\relax}\raggedright\rmfamily\normalsize\setlength{\parskip}{1.4mm}#2\par\end{minipage}%
+    \hfill\begin{minipage}[t]{\partmarkw}\raggedleft\sffamily\small #3\end{minipage}\par
+    \vspace{0.5mm}%
+    \hspace*{8mm}\begin{minipage}{\dimexpr\linewidth-8mm-\partmarkw-2mm\relax}\worklines[{#5}]{#4}\end{minipage}%
+  \end{minipage}\par
+}
+% Sub-items inside a part, listed vertically: \Sub{i.}{text}
+\newcommand{\Sub}[2]{\par\vspace{0.8mm}\noindent\hangindent=7mm\hangafter=1\makebox[7mm][l]{\sffamily\bfseries #1}#2\par}
+
+% ---------- Multiple choice (VCAA layout, options listed vertically) ----------
+% \VMCQ{<num>}{<stem>}{A}{B}{C}{D}{E}{<teacher answer and reason>}
+\NewDocumentCommand{\VMCQ}{m +m m m m m m +m}{%
+  \par\addvspace{7mm}\noindent
+  \begin{minipage}{\linewidth}
+    {\sffamily\bfseries MCQ #1}\par\vspace{2mm}
+    {\rmfamily\normalsize #2\par}\vspace{2.5mm}
+    {\rmfamily\normalsize
+    \noindent\makebox[8mm][l]{\sffamily\bfseries A.}#3\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries B.}#4\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries C.}#5\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries D.}#6\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries E.}#7\par}
+    \ifteacher
+      \par\vspace{2.5mm}\noindent\hbox{\textcolor{teachersolcolor!35}{\vrule width 1.6pt}\hspace{2.4mm}%
+      \begin{minipage}[t]{\dimexpr\linewidth-2.4mm-1.6pt\relax}{\color{teachersolcolor}\rmfamily\small\setlength{\baselineskip}{1.25\baselineskip}#8\par}\end{minipage}}%
+    \fi
+  \end{minipage}\par
+}
+
+% ---------- Single-column step list (for skills without a worked table) ----------
+\newcommand{\PlainStep}[3]{\StepBlock{#1}{#2}{#3}}
+
+% ---------- Graph captions ----------
+\newcommand{\GraphCap}[1]{\par\vspace{1mm}{\footnotesize #1}}
+
+% ==============================================================================
+% GRAPHMAKER GRAPHS
+% ==============================================================================
+\tikzset{gmdash/.style={line width=0.8pt, black, dash pattern=on 4pt off 3pt},
+         gmlab/.style={font=\footnotesize, fill=white, inner sep=1pt}}
+
+% ----- Skill 5: behaviour at a root, by power of the factor -----
+\newcommand{\GMPow}[1]{{\footnotesize\begin{tikzpicture}[x=0.95cm, y=0.95cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-0.4, xmax=2.4, ymin=-1.2, ymax=1.2, xstep=0.5, ystep=0.5,
+    show origin=false, xticks={1/{1}}, yticks={}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-0.4:2.4, samples=80] (\x,{#1});
+  \end{scope}
+  \gmpoint{(1,0)}{}{}
+\end{tikzpicture}}}
+
+% ----- Example 5 graphs -----
+\newcommand{\GMFiveA}{{\footnotesize\begin{tikzpicture}[x=0.9cm, y=0.62cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1.5, xmax=2.5, ymin=-2, ymax=2,
+    xticks={-1/{-1},1/{1},2/{2}}, yticks={-2/{-2},-1/{-1},1/{1},2/{2}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-1.5:2.5, samples=120] (\x,{\x*\x*\x*(\x-2)});
+  \end{scope}
+  \gmpoint{(0,0)}{}{}\gmpoint{(2,0)}{}{}
+\end{tikzpicture}}}
+\newcommand{\GMFiveB}{{\footnotesize\begin{tikzpicture}[x=0.9cm, y=0.5cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1.5, xmax=2.5, ymin=-3, ymax=2,
+    xticks={-1/{-1},1/{1},2/{2}}, yticks={-3/{-3},-2/{-2},-1/{-1},1/{1},2/{2}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-1.5:2.5, samples=120] (\x,{(\x+1)*(\x-1)*(\x-1)*(\x-2)});
+  \end{scope}
+  \gmpoint{(-1,0)}{}{}\gmpoint{(1,0)}{}{}\gmpoint{(2,0)}{}{}
+\end{tikzpicture}}}
+\newcommand{\GMFiveC}{{\footnotesize\begin{tikzpicture}[x=0.9cm, y=0.75cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1.5, xmax=2.5, ymin=-1.5, ymax=1.5, ystep=0.5,
+    xticks={-1/{-1},1/{1},2/{2}}, yticks={-1/{-1},1/{1}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-1.5:2.5, samples=160] (\x,{(\x*\x-0.25)*(\x-2)*(\x-0.25)});
+  \end{scope}
+  \gmpoint{(-0.5,0)}{}{}\gmpoint{(0.25,0)}{}{}\gmpoint{(0.5,0)}{}{}\gmpoint{(2,0)}{}{}
+\end{tikzpicture}}}
+
+% ----- Example 8 graphs (square-root equation) -----
+\newcommand{\GMEightA}{{\footnotesize\begin{tikzpicture}[x=0.62cm, y=0.62cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=0, xmax=5, ymin=0, ymax=5,
+    xticks={1/{1},2/{2},3/{3},4/{4},5/{5}}, yticks={1/{1},2/{2},3/{3},4/{4},5/{5}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=0:5] (\x,\x);
+    \draw[gmcurve] plot[domain=1:5, samples=80] (\x,{sqrt(\x-1)+2});
+    \draw[gmcurve] plot[domain=2:5, samples=80] (\x,{sqrt(\x-2)+2});
+  \end{scope}
+  \gmpoint{(1,2)}{}{}\gmpoint{(2,2)}{}{}\gmpoint{(3,3)}{}{}\gmpoint{(3.618,3.618)}{}{}
+  \node[gmlab] at (4.55,4.95) {$y = x$};
+  \node[gmlab] at (0.75,3.3) {$a = 1$};\draw[line width=0.4pt] (1.15,3.15) -- (1.55,2.8);
+  \node[gmlab] at (4.25,2.75) {$a = 2$};
+\end{tikzpicture}}}
+\newcommand{\GMEightB}{{\footnotesize\begin{tikzpicture}[x=0.62cm, y=0.62cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=0, xmax=5, ymin=0, ymax=5,
+    xticks={1/{1},2/{2},3/{3},4/{4},5/{5}}, yticks={1/{1},2/{2},3/{3},4/{4},5/{5}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=0:5] (\x,\x);
+    \draw[gmcurve] plot[domain=2.25:5, samples=100] (\x,{sqrt(\x-2.25)+2});
+    \draw[gmcurve] plot[domain=3:5, samples=80] (\x,{sqrt(\x-3)+2});
+  \end{scope}
+  \gmpoint{(2.25,2)}{}{}\gmpoint{(2.5,2.5)}{}{}\gmpoint{(3,2)}{}{}
+  \node[gmlab] at (4.55,4.95) {$y = x$};
+  \node[gmlab] at (0.9,3.7) {$a = \frac{9}{4}$};
+  \draw[line width=0.4pt] (1.35,3.4) -- (2.4,2.35);
+  \node[gmlab] at (4.35,2.55) {$a = 3$};
+\end{tikzpicture}}}
+
+% ----- Example 9: sliding a horizontal line across a parabola -----
+\newcommand{\GMNine}{{\footnotesize\begin{tikzpicture}[x=0.72cm, y=0.72cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-0.5, xmax=4.5, ymin=-2, ymax=3,
+    xticks={1/{1},2/{2},3/{3},4/{4}}, yticks={-2/{-2},-1/{-1},1/{1},2/{2},3/{3}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-0.5:4.5, samples=80] (\x,{(\x-1)*(\x-3)});
+    \draw[gmdash] (-0.5,1.5) -- (4.5,1.5);
+    \draw[gmdash] (-0.5,-1) -- (4.5,-1);
+    \draw[gmdash] (-0.5,-1.6) -- (4.5,-1.6);
+  \end{scope}
+  \gmpoint{(2,-1)}{}{}\gmpoint{(0.419,1.5)}{}{}\gmpoint{(3.581,1.5)}{}{}
+  \node[gmlab, anchor=west] at (4.6,1.5) {2 solutions};
+  \node[gmlab, anchor=west] at (4.6,-0.95) {1 solution};
+  \node[gmlab, anchor=west] at (4.6,-1.65) {0 solutions};
+\end{tikzpicture}}}
+
+% ----- Question 10: hybrid function axes (blank) and solution -----
+\newcommand{\GMHybridSetup}{%
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-6, xmax=8, ymin=0, ymax=8,
+    xticks={-6/{-6},-4/{-4},-2/{-2},2/{2},4/{4},6/{6},8/{8}}, yticks={1/{1},2/{2},3/{3},4/{4},5/{5},6/{6},7/{7},8/{8}}}}
+\newcommand{\GMHybridBlank}{{\footnotesize\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+  \GMHybridSetup\graphmakerbackground\graphmakerforeground
+\end{tikzpicture}}}
+\newcommand{\GMHybridSol}{{\footnotesize\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+  \GMHybridSetup\graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \gmasymptoteH[pos=0.12, above=1pt]{1}{y = 1}
+    \draw[gmcurve] plot[domain=-6:0, samples=80] (\x,{2/(2-\x)+1});
+    \draw[gmcurve] plot[domain=0:3, samples=80] (\x,{(\x-1)^2+1});
+    \draw[gmcurve] plot[domain=3:8, samples=80] (\x,{sqrt(\x-3)+5});
+  \end{scope}
+  \gmpoint{(0,2)}{(0,2)}{left=3pt}\gmpoint{(1,1)}{(1,1)}{below right=2pt}\gmpoint{(3,5)}{(3,5)}{right=3pt}
+\end{tikzpicture}}}
+
+% ----- Question 14: the hill -----
+\newcommand{\GMHillSetup}{%
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=0, xmax=8, ymin=0, ymax=10, xstep=1, ystep=2,
+    xticks={2/{2},4/{4},6/{6},8/{8}}, yticks={2/{2},4/{4},6/{6},8/{8},10/{10}}}}
+\newcommand{\GMHill}{{\footnotesize\begin{tikzpicture}[x=0.52cm, y=0.3cm]
+  \GMHillSetup\graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=0:8, samples=100] (\x,{\x*(\x-8)^2/8});
+  \end{scope}
+  \gmpoint{(0,0)}{}{}\gmpoint{(8,0)}{}{}\gmpoint{(2,9)}{(2,9)}{above left=1pt}
+\end{tikzpicture}}}
+\newcommand{\GMHillSol}{{\footnotesize\begin{tikzpicture}[x=0.52cm, y=0.3cm]
+  \GMHillSetup\graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=0:8, samples=100] (\x,{\x*(\x-8)^2/8});
+    \draw[gmdash] (0,0) -- (1.25,10);
+    \draw[gmdash] (0,0) -- (5,10);
+  \end{scope}
+  \gmpoint{(0,0)}{}{}\gmpoint{(8,0)}{}{}\gmpoint{(2,9)}{}{}\gmpoint{(4,8)}{}{}
+  \node[gmlab] at (1.0,10.9) {$y = 8x$};
+  \node[gmlab] at (5.6,9.2) {$y = 2x$};
+\end{tikzpicture}}}
+
+% ---------- Blue information box with its own title ----------
+\newcommand{\InfoBox}[2]{%
+  \par\vspace{1.5mm}\noindent
+  \setlength{\fboxsep}{2.6mm}\setlength{\fboxrule}{0.7pt}%
+  \fcolorbox{keyidealine}{keyideabg}{%
+    \parbox{\dimexpr182mm-5.2mm-1.4pt\relax}{%
+      {\sffamily\small\bfseries #1}\par\vspace{0.8mm}%
+      {\rmfamily\small\setlength{\parskip}{1.6mm}\setlength{\baselineskip}{1.2\baselineskip}#2}%
+    }%
+  }\par\vspace{2mm}%
+}

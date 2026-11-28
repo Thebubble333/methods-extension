@@ -1,0 +1,262 @@
+% ==============================================================================
+% SKILL 1: LINEAR SYSTEMS WITH A PARAMETER
+% ==============================================================================
+\newpage\label{sk1}
+\input{skill1.tex}
+
+% ------------------------------------------------------------------------------
+% QUESTION 1
+% ------------------------------------------------------------------------------
+\newpage
+\NotesSectionHeading{Skill 1: Questions}\label{q1}
+
+\Question{1}{10 marks}{Tech-active}{%
+Consider the simultaneous linear equations
+\[ \begin{aligned}
+  mx + 2y &= m + 4 \\
+  2x + my &= 6
+\end{aligned} \]
+where $m \in \mathbb{R}$.}
+
+\Part{a.}{Find the values of $m$ for which the system has
+  \Sub{i.}{a unique solution}
+  \Sub{ii.}{infinitely many solutions}
+  \Sub{iii.}{no solution.}}{3 marks}{6}
+  {\textbf{Step 1:} the $y$-coefficients are $2$ and $m$. At $m = 0$ the equations are $2y = 4$ ($y = 2$) and $2x = 6$ ($x = 3$, vertical). They cross once, so $m = 0$ gives a unique solution.\newline
+   \textbf{Steps 2--3} ($m \neq 0$): $y = -\frac{m}{2}x + \frac{m + 4}{2}$ and $y = -\frac{2}{m}x + \frac{6}{m}$. Equating gradients: $\frac{m}{2} = \frac{2}{m} \implies m^2 = 4 \implies m = \pm 2$.\newline
+   \textbf{Step 4:} $m = 2$: both lines are $y = -x + 3$, the same line. $m = -2$: $y = x + 1$ and $y = x - 3$, parallel.\newline
+   \textbf{i.} $m \in \mathbb{R} \setminus \{-2, 2\}$ \qquad \textbf{ii.} $m = 2$ \qquad \textbf{iii.} $m = -2$}
+
+\Part{b.}{When the solution is unique, express $x$ and $y$ in terms of $m$ in simplest form.}{2 marks}{5}
+  {$m \times \text{Eq.\ 1} - 2 \times \text{Eq.\ 2}$: \ $(m^2 - 4)x = m^2 + 4m - 12 = (m - 2)(m + 6)$.\newline
+   The solution is unique, so $m \neq \pm 2$ and dividing by $(m - 2)(m + 2)$ is allowed: \ $x = \frac{m + 6}{m + 2}$.\newline
+   $2 \times \text{Eq.\ 1} - m \times \text{Eq.\ 2}$: \ $(4 - m^2)y = 8 - 4m = -4(m - 2)$, so $y = \frac{4}{m + 2}$.}
+
+\Part{c.}{Find the values of $m$ for which the system has a \textbf{unique} solution $(x, y)$ with $x > 0$ and $y > 0$.}{2 marks}{5}
+  {$y = \frac{4}{m + 2} > 0$: the top is positive, so the bottom must be positive: $m > -2$.\newline
+   When $m > -2$, both $m + 6$ and $m + 2$ are positive, so $x > 0$ as well.\newline
+   Remove $m = 2$ (infinitely many solutions, not unique): \ $m \in (-2, \infty) \setminus \{2\}$.}
+
+\Part{d.}{Show that there is no value of $m$ for which the system has a \textbf{unique} solution lying on the line $y = x$.}{2 marks}{4}
+  {Setting $x = y$: \ $\frac{m + 6}{m + 2} = \frac{4}{m + 2} \implies m + 6 = 4 \implies m = -2$.\newline
+   But $m = -2$ gives no solution, so there is no such $m$.\newline
+   \textbf{Trap:} at $m = 2$, the point $\left(\frac{3}{2}, \frac{3}{2}\right)$ is on $y = x$, but that solution is not unique.}
+
+\Part{e.}{A student's CAS gives
+  \[ \text{solve}\big(\{mx + 2y = m + 4,\; 2x + my = 6\},\; \{x, y\}\big) \;\to\; x = \frac{m + 6}{m + 2},\;\; y = \frac{4}{m + 2}. \]
+  The student concludes that the system has a unique solution for all $m \neq -2$.\par
+  Explain the error.}{1 mark}{3}
+  {CAS cancelled the common factor $(m - 2)$ from the top and bottom of its answer.\newline
+   At $m = 2$ both equations become $2x + 2y = 6$, so there are infinitely many solutions, not a unique one.}
+
+% ==============================================================================
+% SKILL 2: THREE-VARIABLE SYSTEMS (CAS)
+% ==============================================================================
+\newpage\label{sk2}
+\NotesSectionHeading{Skill 2: Three-variable linear systems with a parameter (1.3)}
+
+\KeyIdea{Three equations in $x$, $y$ and $z$ usually have exactly one solution.\par\vspace{1.2mm}
+The special cases happen when one equation can be built from the other two. Then it either \textbf{repeats} information (infinitely many solutions) or \textbf{contradicts} it (no solution).\par\vspace{1.2mm}
+You don't need to picture this in 3D. Use CAS to find the special value, then check it by hand.}
+
+\WorkedModelBox{Example 2}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Consider the simultaneous linear equations
+  \[ \begin{aligned}
+    x + y + z &= 2 \\
+    x - y + 2z &= 1 \\
+    2x + kz &= m
+  \end{aligned} \]
+  where $k, m \in \mathbb{R}$.\par\vspace{1mm}
+  Find the values of $k$ and $m$ for which the system has
+  \QPart{a.}{a unique solution}
+  \QPart{b.}{infinitely many solutions}
+  \QPart{c.}{no solution.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 2 WORKING}
+  \MethodRow{1}{Solve with CAS}{%
+    Enter all three equations and solve for $x$, $y$ and $z$.\par
+    Leave the parameters as letters.}{%
+    CAS gives
+    \[ x = \frac{3(k - m)}{2(k - 3)}, \quad y = \frac{k + m - 6}{2(k - 3)}, \quad z = \frac{m - 3}{k - 3}. \]}
+  \MethodRow{2}{Find the critical value}{%
+    Set the denominator equal to $0$.\par
+    Every other value gives exactly one $x$, $y$ and $z$.}{%
+    $k - 3 = 0$, so $k = 3$.\par
+    \textbf{Unique solution} when $k \neq 3$ (for any value of $m$).}
+  \MethodRow{3}{Substitute the critical value}{%
+    Put the critical value into the original equations.\par
+    Combine two equations so that their left-hand side matches the third.}{%
+    At $k = 3$ the third equation is $2x + 3z = m$.\par
+    Adding the first two equations gives $2x + 3z = 3$.}
+  \MethodRow{4}{Compare the right-hand sides}{%
+    Same right-hand side: the third equation repeats information, so \textbf{infinitely many solutions}.\par
+    Different right-hand side: the equations contradict, so \textbf{no solution}.}{%
+    $k = 3$ and $m = 3$: \textbf{infinitely many solutions}.\par
+    $k = 3$ and $m \neq 3$: \textbf{no solution}.}
+  \MethodRow{5}{Write the infinite solutions using a parameter}{%
+    Let one variable equal $t$.\par
+    Write the other variables in terms of $t$.}{%
+    Let $z = t$. From $2x + 3t = 3$: \ $x = \dfrac{3 - 3t}{2}$.\par
+    From the first equation: \ $y = 2 - x - t = \dfrac{1 + t}{2}$.\par
+    Solutions: $\left(\dfrac{3 - 3t}{2},\; \dfrac{1 + t}{2},\; t\right)$, \ $t \in \mathbb{R}$.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- check the special case by hand]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  CAS answers with letters in them are only true for the values of $k$ that keep the denominators non-zero.\par
+  At the critical value, CAS may show ``false'' (no solution) or an answer with an extra letter such as $c_1$ (infinitely many solutions).\par
+  Always substitute the critical value back into the \textbf{original} equations to decide which case you have.}
+
+% ------------------------------------------------------------------------------
+% QUESTION 2
+% ------------------------------------------------------------------------------
+\Question{2}{5 marks}{Tech-active}{%
+Consider the simultaneous linear equations
+\[ \begin{aligned}
+  x + y + z &= 2 \\
+  x + 2y + 3z &= 5 \\
+  2x + 3y + kz &= m
+\end{aligned} \]
+where $k, m \in \mathbb{R}$.}\label{q2}
+
+\Part{a.}{Find the values of $k$ and $m$ for which the system has
+  \Sub{i.}{a unique solution}
+  \Sub{ii.}{infinitely many solutions}
+  \Sub{iii.}{no solution.}}{3 marks}{6}
+  {CAS gives $z = \frac{m - 7}{k - 4}$ (and $x$, $y$ with the same denominator), so the critical value is $k = 4$.\newline
+   At $k = 4$: adding the first two equations gives $2x + 3y + 4z = 7$, and the third equation is $2x + 3y + 4z = m$.\newline
+   \textbf{i.} $k \neq 4$, any $m$ \qquad \textbf{ii.} $k = 4$ and $m = 7$ \qquad \textbf{iii.} $k = 4$ and $m \neq 7$}
+
+\Part{b.}{For the values of $k$ and $m$ found in \textbf{part a.ii.}, express the solution set in terms of a real parameter $t$.}{2 marks}{5}
+  {Let $z = t$. Subtracting the first equation from the second: $y + 2z = 3$, so $y = 3 - 2t$.\newline
+   From the first equation: $x = 2 - y - z = 2 - (3 - 2t) - t = t - 1$.\newline
+   Solution set: $\{(t - 1,\; 3 - 2t,\; t) : t \in \mathbb{R}\}$.}
+
+% ==============================================================================
+% SKILL 3: WHEN THE x^2 COEFFICIENT CAN BE 0
+% ==============================================================================
+\newpage\label{sk3}
+\NotesSectionHeading{Skill 3: When the $x^2$ coefficient can be $0$ (1.4)}
+
+\KeyIdea{The discriminant only works for a quadratic, so the $x^2$ term must really be there.\par\vspace{1.2mm}
+If the $x^2$ coefficient contains $k$, one value of $k$ turns the equation into a \textbf{straight line}.\par\vspace{1.2mm}
+Always check that value of $k$ separately, before using $\Delta$.}
+
+\WorkedModelBox{Example 3}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Consider the equation
+  \[ (k - 2)x^2 + 4x + 1 = 0 \]
+  where $k \in \mathbb{R}$.\par\vspace{1mm}
+  Find the values of $k$ for which the equation has exactly one real solution.
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 3 WORKING}
+  \MethodRow{1}{Check when the $x^2$ coefficient is $0$}{%
+    Find the value of $k$ that makes the $x^2$ coefficient $0$.\par
+    The equation becomes linear.\par
+    A linear equation $bx + c = 0$ with $b \neq 0$ has exactly one solution.}{%
+    $k - 2 = 0$, so $k = 2$.\par
+    The equation becomes $4x + 1 = 0$, so $x = -\frac{1}{4}$.\par
+    That is exactly one solution, so $k = 2$ \textbf{works}.}
+  \MethodRow{2}{Use the discriminant for every other $k$}{%
+    For every other $k$ the equation is a quadratic.\par
+    One solution means $\Delta = 0$.}{%
+    \vspace{-3mm}\[ \begin{aligned}
+      \Delta &= 4^2 - 4(k - 2)(1) \\
+      &= 24 - 4k
+    \end{aligned} \]
+    $24 - 4k = 0$, so $k = 6$.}
+  \MethodRow{3}{Combine the cases}{%
+    Give every value from Steps 1 and 2.}{%
+    $k \in \{2, 6\}$}
+\end{MethodTable}
+
+\WatchOut[Watch out --- the missing case]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  The most common answer to Example 3 is $k = 6$ only.\par
+  That misses $k = 2$, where the equation is a straight line with exactly one solution.\par
+  The same check matters for ``$\Delta < 0$'' questions: at $k = 2$ the graph is a line, which always crosses the $x$-axis.}
+
+% ==============================================================================
+% SKILL 4: POINTS COMMON TO EVERY GRAPH IN A FAMILY
+% ==============================================================================
+\newpage\label{sk4}
+\NotesSectionHeading{Skill 4: Points common to every graph in a family (1.4)}
+
+\KeyIdea{A point that lies on \textbf{every} graph in a family must lie on any two of them.\par\vspace{1.2mm}
+So pick two easy graphs from the family and find where they meet.\par\vspace{1.2mm}
+Then check that those points really work for every value of $k$.}
+
+\WorkedModelBox{Example 4}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Consider the family of graphs
+  \[ y = (k + 1)x^2 - kx + 1 \]
+  where $k \in \mathbb{R}$.\par\vspace{1mm}
+  Find the coordinates of every point that lies on all graphs in this family.
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 4 WORKING}
+  \MethodRow{1}{Pick two easy values of $k$}{%
+    Choose values that make the rule simple.\par
+    $k = 0$ is often easy.\par
+    So is the value of $k$ that removes the $x^2$ term.}{%
+    $k = 0$: \ $y = x^2 + 1$\par
+    $k = -1$: \ $y = x + 1$}
+  \MethodRow{2}{Find where these two graphs meet}{%
+    Solve the two rules simultaneously.\par
+    These points are the only possible common points.}{%
+    \vspace{-3mm}\[ \begin{aligned}
+      x^2 + 1 &= x + 1 \\
+      x(x - 1) &= 0
+    \end{aligned} \]
+    $x = 0$ or $x = 1$, giving the points $(0, 1)$ and $(1, 2)$.}
+  \MethodRow{3}{Check each point for every $k$}{%
+    Substitute each point into the general rule.\par
+    If every $k$ term cancels, the point is on every graph.}{%
+    $x = 0$: \ $y = 0 - 0 + 1 = 1$ \ for every $k$.\par
+    $x = 1$: \ $y = (k + 1) - k + 1 = 2$ \ for every $k$.}
+  \MethodRow{4}{State the points}{%
+    Give every point that passed Step 3.}{%
+    Every graph passes through $(0, 1)$ and $(1, 2)$.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- don't skip Step 3]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  Two graphs from a family can meet at a point that the other graphs miss.\par
+  Step 3 is what proves the point is on \textbf{every} graph.\par
+  If a question asks you to ``show'' there is a common point, Step 3 is the working that earns the marks.}
+
+% ------------------------------------------------------------------------------
+% QUESTION 3 (SKILLS 3 AND 4)
+% ------------------------------------------------------------------------------
+\newpage
+\NotesSectionHeading{Skills 3 and 4: Question}
+
+\Question{3}{8 marks}{Tech-free}{%
+For each $k \in \mathbb{R}$, define the function $f_k : \mathbb{R} \to \mathbb{R}$ by
+\[ f_k(x) = (k - 1)x^2 - 2kx + (k + 2). \]}\label{q3}
+
+\Part{a.}{Show that every graph in the family $y = f_k(x)$ passes through exactly one common point, and state its coordinates.}{2 marks}{4}
+  {$k = 0$: $y = -x^2 + 2$. \ $k = 1$: $y = -2x + 3$.\newline
+   Meet: $-x^2 + 2 = -2x + 3 \implies x^2 - 2x + 1 = 0 \implies (x - 1)^2 = 0 \implies x = 1$. Only one candidate: $(1, 1)$.\newline
+   Check: $f_k(1) = (k - 1) - 2k + (k + 2) = 1$ for every $k$. So every graph passes through $(1, 1)$, and no other point.}
+
+\Part{b.}{Find \textbf{all} values of $k$ for which the equation $f_k(x) = 0$ has exactly one real solution.}{2 marks}{5}
+  {\textbf{Skill 3, Step 1:} $k = 1$ makes the $x^2$ coefficient $0$: $-2x + 3 = 0$, so $x = \frac{3}{2}$. One solution, so $k = 1$ works.\newline
+   \textbf{Step 2} ($k \neq 1$): $\Delta = (-2k)^2 - 4(k - 1)(k + 2) = -4(k - 2)$. \ $\Delta = 0 \implies k = 2$.\newline
+   $k \in \{1, 2\}$}
+
+\Part{c.}{Find all values of $k$ for which $f_k(x) > 0$ for all $x \in \mathbb{R}$.}{2 marks}{5}
+  {At $k = 1$, $f_1(x) = -2x + 3$ is a sloping line, so it is negative for some $x$. So $k \neq 1$.\newline
+   A parabola stays above the $x$-axis when it is concave up ($k - 1 > 0$) and has no $x$-intercepts ($\Delta < 0$).\newline
+   $k > 1$ and $-4(k - 2) < 0$, i.e.\ $k > 2$. \ So $k \in (2, \infty)$.}
+
+\Part{d.}{Show that for $j \neq k$, the graphs of $y = f_j(x)$ and $y = f_k(x)$ meet only at $(1, 1)$, and explain why neither graph crosses the other there.}{2 marks}{5}
+  {$f_j(x) - f_k(x) = (j - k)x^2 - 2(j - k)x + (j - k) = (j - k)(x - 1)^2$.\newline
+   Since $j \neq k$, this is $0$ only when $x = 1$, where $y = 1$.\newline
+   $(x - 1)^2 \ge 0$, so $f_j(x) - f_k(x)$ never changes sign: the graphs touch at $(1, 1)$ and one stays on one side of the other.}

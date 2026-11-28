@@ -1,0 +1,341 @@
+% ==============================================================================
+% SKILL 8: SQUARE-ROOT EQUATIONS WITH A PARAMETER
+% ==============================================================================
+\newpage\label{sk8}
+\NotesSectionHeading{Skill 8: Square-root equations with a parameter (1.7)}
+
+\KeyIdea{Squaring both sides can create \textbf{fake} solutions (called \textbf{extraneous} solutions).\par\vspace{1.2mm}
+A square root is never negative, so whatever it equals can't be negative either.\par\vspace{1.2mm}
+Counting solutions needs two boundary values: where the curve's \textbf{endpoint} meets the line, and where the curve \textbf{touches} the line.}
+
+\WorkedModelBox{Example 8}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Consider the equation
+  \[ \sqrt{x - a} + 2 = x \]
+  where $a \in \mathbb{R}$.\par\vspace{1mm}
+  Find the values of $a$ for which the equation has
+  \QPart{a.}{two solutions}
+  \QPart{b.}{one solution}
+  \QPart{c.}{no solutions.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 8 WORKING}
+  \MethodRow{1}{Isolate the square root}{%
+    Get the square root on its own.\par
+    The other side must be $\ge 0$.}{%
+    $\sqrt{x - a} = x - 2$\par
+    So any solution must have $x - 2 \ge 0$, i.e.\ $x \ge 2$.}
+  \MethodRow{2}{Square and find the touching value}{%
+    Squaring gives a quadratic.\par
+    $\Delta = 0$ is where the curve touches the line.\par
+    Check the touching point satisfies Step 1.}{%
+    \vspace{-3mm}\[ \begin{aligned}
+      x - a &= x^2 - 4x + 4 \\
+      x^2 - 5x + (4 + a) &= 0
+    \end{aligned} \]
+    $\Delta = 25 - 4(4 + a) = 9 - 4a = 0$, so $a = \frac{9}{4}$.\par
+    Then $x = \frac{5}{2} \ge 2$, so the touching point is valid.}
+  \MethodRow{3}{Find the endpoint value}{%
+    The curve $y = \sqrt{x - a} + 2$ starts at the endpoint $(a, 2)$.\par
+    Find when the endpoint is on the line.}{%
+    $(a, 2)$ is on $y = x$ when $a = 2$.\par
+    Then the quadratic gives $x = 2$ and $x = 3$, both valid.}
+  \MethodRow{4}{Sketch and read off each region}{%
+    Slide the curve left and right past the line.\par
+    Count the intersections in each region.}{%
+    \CaseWithGraph{$a < 2$: the curve starts above the line, and the line overtakes it once: \textbf{1 solution}.\par
+      $2 \le a < \frac{9}{4}$: the curve starts on or below the line, rises above it, then the line overtakes it again: \textbf{2 solutions}.}{\GMEightA}
+    \CaseWithGraph{$a = \frac{9}{4}$: the curve just touches the line: \textbf{1 solution}.\par
+      $a > \frac{9}{4}$: the curve stays below the line: \textbf{0 solutions}.}{\GMEightB}}
+  \MethodRow{5}{State the answer}{%
+    Collect the regions.}{%
+    \textbf{a.} $a \in \left[2, \frac{9}{4}\right)$ \qquad \textbf{b.} $a \in (-\infty, 2) \cup \left\{\frac{9}{4}\right\}$ \qquad \textbf{c.} $a \in \left(\frac{9}{4}, \infty\right)$}
+\end{MethodTable}
+
+\WatchOut[Watch out --- $\Delta > 0$ is not the answer]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  Squaring and using $\Delta > 0$ gives ``two solutions when $a < \frac{9}{4}$''. That is wrong.\par
+  At $a = 0$, the quadratic gives $x = 1$ and $x = 4$. But $x = 1$ fails $x \ge 2$: $\sqrt{1} + 2 = 3 \neq 1$.\par
+  Algebra check for $a < 2$: \ $q(x) = x^2 - 5x + (4 + a)$ has $q(2) = a - 2 < 0$, so one root is below $2$ (rejected) and one is above $2$ (valid).}
+
+% ==============================================================================
+% SKILL 9: COUNTING SOLUTIONS WITH A HORIZONTAL LINE
+% ==============================================================================
+\newpage\label{sk9}
+\NotesSectionHeading{Skill 9: Counting solutions with a horizontal line (1.7--1.8)}
+
+\KeyIdea{The number of solutions of $f(x) = c$ is the number of times the line $y = c$ meets the graph of $y = f(x)$.\par\vspace{1.2mm}
+So sketch the graph, then slide a horizontal line up and down.\par\vspace{1.2mm}
+The count only changes at turning points, endpoints and asymptotes.}
+
+\WorkedModelBox{Example 9}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Consider the equation
+  \[ (x - 1)(x - 3) = c \]
+  where $c \in \mathbb{R}$.\par\vspace{1mm}
+  Find the values of $c$ for which the equation has
+  \QPart{a.}{two solutions}
+  \QPart{b.}{one solution}
+  \QPart{c.}{no solutions.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 9 WORKING}
+  \MethodRow{1}{Sketch $y = f(x)$}{%
+    Mark the key features: intercepts, turning points, endpoints and asymptotes.}{%
+    $y = (x - 1)(x - 3)$ is an upright parabola with $x$-intercepts $1$ and $3$.\par
+    By symmetry the vertex is at $x = 2$: \ $(2, -1)$.}
+  \MethodRow{2}{Slide the line $y = c$}{%
+    Count the intersections as $c$ changes.\par
+    The count changes at the key heights from Step 1.}{%
+    \begin{center}\GMNine\end{center}
+    \textbf{a.} $c > -1$ \qquad \textbf{b.} $c = -1$ \qquad \textbf{c.} $c < -1$}
+  \MethodRow{3}{Check open points and asymptotes}{%
+    A graph never reaches its asymptote.\par
+    An open circle is not on the graph.}{%
+    A parabola has neither, so no adjustment is needed here.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- asymptotes are never reached]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  $y = 1 + \frac{1}{x}$ gets closer and closer to $1$ but never equals $1$, so $1 + \frac{1}{x} = 1$ has \textbf{no solution}.\par
+  The same goes for an \textbf{oblique asymptote}: a slanted line the graph gets closer to.\par
+  For $y = x + \frac{4}{x}$, the $\frac{4}{x}$ part shrinks towards $0$, so the graph approaches the line $y = x$ but never touches it.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 9, 10 AND 11
+% ------------------------------------------------------------------------------
+\Question{9}{9 marks}{Tech-active}{%
+Consider the functions
+\[ f : \mathbb{R} \setminus \{2\} \to \mathbb{R}, \;\; f(x) = \frac{k^2}{(x - 2)^2} \qquad \text{and} \qquad g : \mathbb{R} \to \mathbb{R}, \;\; g(x) = (x - k)^2 \]
+where $k \in \mathbb{R} \setminus \{0\}$.}\label{q9}
+
+\Part{a.}{Let $k = -2$. Find the four exact solutions of $f(x) = g(x)$.}{2 marks}{5}
+  {$\frac{4}{(x - 2)^2} = (x + 2)^2 \implies [(x - 2)(x + 2)]^2 = 4 \implies (x^2 - 4)^2 = 4 \implies x^2 - 4 = \pm 2$.\newline
+   $x^2 = 6$ or $x^2 = 2$, so $x = \pm\sqrt{6}$, $\pm\sqrt{2}$ (none equal $2$).}
+
+\Part{b.}{Let $k > 0$. Show that $f(x) = g(x)$ is equivalent to $(x - 2)(x - k) = \pm k$, and explain why multiplying by $(x - 2)^2$ neither introduces nor loses solutions.}{2 marks}{5}
+  {For $x \neq 2$, $(x - 2)^2 > 0$, so multiplying both sides by it is reversible (nothing is lost):\newline
+   $[(x - 2)(x - k)]^2 = k^2 \iff (x - 2)(x - k) = \pm k$.\newline
+   At $x = 2$ the left side is $0 \neq \pm k$, so $x = 2$ is not introduced.}
+
+\Part{c.}{For $k > 0$, find in terms of $k$ the coordinates of the turning point of $y = (x - 2)(x - k)$.}{2 marks}{4}
+  {Halfway between the $x$-intercepts $2$ and $k$: $x = \frac{k + 2}{2}$.\newline
+   $y = \left(\frac{k - 2}{2}\right)\left(\frac{2 - k}{2}\right) = -\frac{(k - 2)^2}{4}$. \ Turning point $\left(\frac{k + 2}{2},\; -\frac{(k - 2)^2}{4}\right)$.}
+
+\Part{d.}{Hence find the values of $k > 0$ for which $f(x) = g(x)$ has
+  \Sub{i.}{3 solutions}
+  \Sub{ii.}{2 solutions}
+  \Sub{iii.}{4 solutions.}}{3 marks}{8}
+  {The line $y = k$ is above the vertex (height $\le 0$), so it always meets the parabola twice.\newline
+   The line $y = -k$ gives different $x$-values (different heights), so count its intersections:\newline
+   $y = -k$ touches the vertex when $-\frac{(k - 2)^2}{4} = -k \iff k^2 - 8k + 4 = 0 \iff k = 4 \pm 2\sqrt{3}$ (both $> 0$).\newline
+   \textbf{i.} $k = 4 \pm 2\sqrt{3}$ \quad \textbf{ii.} $k \in (4 - 2\sqrt{3},\, 4 + 2\sqrt{3})$ \quad \textbf{iii.} $k \in (0,\, 4 - 2\sqrt{3}) \cup (4 + 2\sqrt{3},\, \infty)$}
+
+\Question{10}{7 marks}{Tech-free}{%
+Consider the function $F : \mathbb{R} \to \mathbb{R}$ defined by
+\[ F(x) = \begin{cases}
+    \dfrac{a}{x - 2} + 1, & x < 0 \\[8pt]
+    (x - 1)^2 + b, & 0 \le x \le 3 \\[4pt]
+    \sqrt{x - 3} + 5, & x > 3
+  \end{cases} \]
+where $a, b \in \mathbb{R}$.}\label{q10}
+
+\Part{a.}{Find the values of $a$ and $b$ such that $F$ is continuous for all $x \in \mathbb{R}$.}{2 marks}{4}
+  {At $x = 3$: $(3 - 1)^2 + b = 0 + 5$, so $b = 1$.\newline
+   At $x = 0$: $\frac{a}{-2} + 1 = (0 - 1)^2 + 1 = 2$, so $a = -2$.}
+
+\Part{b.}{Using these values, sketch the graph of $y = F(x)$ on the axes below. Label any asymptote, turning point and join points.\par
+  Then state the range of $F$.\par\vspace{2mm}
+  \centering\ifteacher\GMHybridSol\else\GMHybridBlank\fi\par}{3 marks}{3}
+  {Left branch $\frac{2}{2 - x} + 1$ rises from the asymptote $y = 1$ to $(0, 2)$. Middle: minimum $(1, 1)$, ends $(0, 2)$ and $(3, 5)$. Right branch rises from $(3, 5)$.\newline
+   Range of $F$: $[1, \infty)$.}
+
+\Part{c.}{Find the values of $c$ for which the equation $F(x) = c$ has
+  \Sub{i.}{0 solutions}
+  \Sub{ii.}{1 solution}
+  \Sub{iii.}{2 solutions}
+  \Sub{iv.}{3 solutions.}}{2 marks}{5}
+  {The left branch never reaches $y = 1$ or $y = 2$.\newline
+   \textbf{i.} $c < 1$ \quad \textbf{ii.} $c \in \{1\} \cup (2, \infty)$ \quad \textbf{iii.} $c = 2$ \quad \textbf{iv.} $c \in (1, 2)$}
+
+\Question{11}{8 marks}{Tech-free}{%
+Let $h(x) = x + \dfrac{4}{x}$, for $x \in \mathbb{R} \setminus \{0\}$.}\label{q11}
+
+\Part{a.}{State the equations of the asymptotes of the graph of $y = h(x)$.}{2 marks}{4}
+  {Vertical asymptote $x = 0$.\newline
+   Oblique asymptote $y = x$, since $\frac{4}{x} \to 0$ as $x \to \pm\infty$.}
+
+\Part{b.}{Show that $h(x) - 4 = \dfrac{(x - 2)^2}{x}$ and $h(x) + 4 = \dfrac{(x + 2)^2}{x}$.\par
+  Hence state the range of $h$.}{2 marks}{5}
+  {$h(x) \mp 4 = \frac{x^2 \mp 4x + 4}{x} = \frac{(x \mp 2)^2}{x}$.\newline
+   For $x > 0$: $\frac{(x - 2)^2}{x} \ge 0$, so $h(x) \ge 4$. For $x < 0$: $\frac{(x + 2)^2}{x} \le 0$, so $h(x) \le -4$.\newline
+   Range: $(-\infty, -4] \cup [4, \infty)$.}
+
+\Part{c.}{Find the values of $c$ for which the equation $h(x) = c$ has
+  \Sub{i.}{two solutions}
+  \Sub{ii.}{one solution}
+  \Sub{iii.}{no solutions.}}{2 marks}{5}
+  {Multiplying by $x \neq 0$: $x^2 - cx + 4 = 0$, with $\Delta = c^2 - 16$.\newline
+   \textbf{i.} $c < -4$ or $c > 4$ \quad \textbf{ii.} $c = \pm 4$ \quad \textbf{iii.} $-4 < c < 4$}
+
+\Part{d.}{\textit{(Unscaffolded)} Find all values of $m$ for which the equation $h(x) = mx$ has at least one real solution.}{2 marks}{5}
+  {$x + \frac{4}{x} = mx \iff (m - 1)x^2 = 4 \iff x^2 = \frac{4}{m - 1}$ \ ($x \neq 0$).\newline
+   A real solution needs $m - 1 > 0$, so $m > 1$.\newline
+   \textbf{Trap:} $m = 1$ is the oblique asymptote $y = x$, which the graph never reaches.}
+
+% ==============================================================================
+% SKILL 10: MAXIMAL DOMAINS
+% ==============================================================================
+\newpage\label{sk10}
+\NotesSectionHeading{Skill 10: Maximal domains (1.7--1.8)}
+
+\KeyIdea{The \textbf{maximal domain} is the largest set of $x$-values that give a real output.\par\vspace{1.2mm}
+Inside a square root must be $\ge 0$. A denominator must be $\ne 0$.\par\vspace{1.2mm}
+For a sum, difference or product of functions, the domain is where \textbf{both} functions are defined.}
+
+\WorkedModelBox{Example 10}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Find the maximal domain of
+  \[ f(x) = \sqrt{x^2 - 4} + \frac{1}{x - 3}. \]
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 10 WORKING}
+  \MethodRow{1}{Write a condition for each part}{%
+    Square root: inside $\ge 0$.\par
+    Fraction: denominator $\ne 0$.}{%
+    $x^2 - 4 \ge 0$ \quad and \quad $x - 3 \ne 0$}
+  \MethodRow{2}{Solve each condition}{%
+    For a quadratic inequality, sketch the parabola.\par
+    Read off where it is on or above the $x$-axis.}{%
+    $y = x^2 - 4$ is an upright parabola with $x$-intercepts $\pm 2$.\par
+    It is on or above the axis for $x \le -2$ or $x \ge 2$.\par
+    The fraction needs $x \ne 3$.}
+  \MethodRow{3}{Combine the conditions}{%
+    Keep only the $x$-values that satisfy every condition.}{%
+    $\big((-\infty, -2] \cup [2, \infty)\big) \setminus \{3\}$}
+\end{MethodTable}
+
+\WatchOut[Watch out --- when the quadratic contains a parameter]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  For $\sqrt{kx^2 + \dots}$, the sign of $k$ decides whether the parabola is upright or upside down.\par
+  The sign of $\Delta$ decides whether it crosses, touches or misses the $x$-axis.\par
+  And $k = 0$ is not a parabola at all (Skill 3), so check it separately.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 12 AND 13
+% ------------------------------------------------------------------------------
+\Question{12}{12 marks}{Tech-free}{%
+For each $k \in \mathbb{R}$, let $r_k$ be the function with maximal domain $D_k$ and rule
+\[ r_k(x) = \sqrt{kx^2 - 4x + k}. \]}\label{q12}
+
+\Part{a.}{Write $D_k$ as an inequality. Find $D_0$, and find the discriminant of $kx^2 - 4x + k$ for $k \ne 0$.}{2 marks}{4}
+  {$D_k = \{x : kx^2 - 4x + k \ge 0\}$. \ At $k = 0$: $-4x \ge 0$, so $D_0 = (-\infty, 0]$.\newline
+   For $k \ne 0$: $\Delta = 16 - 4k^2 = 4(2 - k)(2 + k)$.}
+
+\Part{}{Find the values of $k$ for which the maximal domain $D_k$ is:}{}{0}{}
+
+\Part{b.}{$\mathbb{R}$}{1 mark}{2}
+  {\QEightSolRow{Upright and on or above the axis: $k > 0$ and $\Delta \le 0$, so $k \ge 2$.}{\QEightSketchAllR}}
+
+\Part{c.}{a closed interval $[p, q]$ with $p < q$}{1 mark}{2}
+  {\QEightSolRow{Upside down with two roots: $k < 0$ and $\Delta > 0$, so $k \in (-2, 0)$.}{\QEightSketchClosed}}
+
+\Part{d.}{a single point $\{p\}$}{1 mark}{2}
+  {\QEightSolRow{Upside down, touching the axis: $k < 0$ and $\Delta = 0$, so $k = -2$ ($D_{-2} = \{-1\}$).}{\QEightSketchPoint}}
+
+\Part{e.}{the empty set $\varnothing$}{1 mark}{2}
+  {\QEightSolRow{Upside down with no roots: $k < 0$ and $\Delta < 0$, so $k < -2$.}{\QEightSketchEmpty}}
+
+\Part{f.}{$(-\infty, p]$}{1 mark}{2}
+  {\QEightSolRow{Linear case only: $k = 0$, with $D_0 = (-\infty, 0]$.}{\QEightSketchHalfLine}}
+
+\Part{g.}{$(-\infty, p] \cup [q, \infty)$ with $p < q$}{1 mark}{2}
+  {\QEightSolRow{Upright with two roots: $k > 0$ and $\Delta > 0$, so $k \in (0, 2)$.}{\QEightSketchTwoRays}}
+
+\Part{h.}{For $-2 < k < 0$, write $D_k = [p, q]$, giving $p$ and $q$ in terms of $k$.}{2 marks}{5}
+  {Roots: $x = \frac{4 \pm \sqrt{16 - 4k^2}}{2k} = \frac{2 \pm \sqrt{4 - k^2}}{k}$.\newline
+   \textbf{Trap:} $k < 0$, so the ``$+$'' root is the smaller one: \ $p = \frac{2 + \sqrt{4 - k^2}}{k}$, \ $q = \frac{2 - \sqrt{4 - k^2}}{k}$.}
+
+\Part{i.}{\textit{(Unscaffolded)} Find the value of $k$ for which $D_k$ is a closed interval of length $2\sqrt{3}$.}{2 marks}{5}
+  {Need $-2 < k < 0$. \ $q - p = -\frac{2\sqrt{4 - k^2}}{k} = 2\sqrt{3}$, so $\sqrt{4 - k^2} = -\sqrt{3}\,k$.\newline
+   Squaring: $4 - k^2 = 3k^2$, so $k^2 = 1$ and $k = -1$ (since $k < 0$).}
+
+\Question{13}{2 marks}{Tech-free}{%
+Find the maximal domain of
+\[ s(x) = \sqrt{4 - x} + \frac{1}{x - 1}. \]}\label{q13}
+
+\Part{}{Show the domain of each part, then combine them.}{2 marks}{4}
+  {$\sqrt{4 - x}$ needs $x \le 4$. \ $\frac{1}{x - 1}$ needs $x \ne 1$.\newline
+   Maximal domain: $(-\infty, 4] \setminus \{1\}$.}
+
+% ==============================================================================
+% SKILL 11: MODELLING
+% ==============================================================================
+\newpage\label{sk11}
+\NotesSectionHeading{Skill 11: Modelling with a restricted domain (1.9)}
+
+\KeyIdea{In a modelling question, the context restricts the domain.\par\vspace{1.2mm}
+The algebra often gives more solutions than the situation allows.\par\vspace{1.2mm}
+Every answer must lie in the domain \textbf{and} make sense in the context.}
+
+\NotesSubHeading{Steps}
+\StepBlock{1}{Find the unknown constants}{Substitute the given points or conditions into the rule.\\[0.5mm]
+Each condition gives one equation.}
+\StepBlock{2}{Translate the question into an equation or inequality}{``Meets'' means solve an equation.\\[0.5mm]
+``At least'' or ``clearance'' means solve an inequality.}
+\StepBlock{3}{Solve, then reject what doesn't fit}{Throw out solutions outside the model's domain.\\[0.5mm]
+Throw out solutions that make no physical sense, such as a negative height.}
+\StepBlock{4}{Answer in context}{Give units, and answer the question that was asked.}
+\vspace{3mm}
+
+\WatchOut[Watch out --- read the domain first]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  Before solving, write down the domain from the question, such as $0 \le x \le 8$.\par
+  Then check every solution against it at the end.\par
+  In Question 14, one of the two solutions lies outside the hill, and the question is designed to catch students who keep it.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 14 AND 15
+% ------------------------------------------------------------------------------
+\Question{14}{6 marks}{Tech-free}{%
+The cross-section of a hill is modelled by
+\[ y = ax(x - 8)^2, \qquad 0 \le x \le 8 \]
+where $x$ and $y$ are measured in metres. The point $(2, 9)$ lies on the hill.\par
+\begin{center}\ifteacher\GMHillSol\else\GMHill\fi\end{center}}\label{q14}
+
+\Part{a.}{Find the value of $a$.}{1 mark}{2}
+  {$9 = a(2)(2 - 8)^2 = 72a$, so $a = \frac{1}{8}$.}
+
+\Part{b.}{\textit{(Unscaffolded)} A straight zip-line starts at the origin and follows the line $y = mx$, where $m > 0$.\par
+  Find all values of $m$ for which the zip-line meets the hill again within the model's domain, and state that meeting point in terms of $m$.}{3 marks}{7}
+  {$\frac{1}{8}x(x - 8)^2 = mx$. Meeting \textit{again} means $x > 0$, so divide by $x$: $(x - 8)^2 = 8m$, so $x = 8 \pm 2\sqrt{2m}$.\newline
+   \textbf{Domain trap:} $8 + 2\sqrt{2m} > 8$ is outside $[0, 8]$, so only $x = 8 - 2\sqrt{2m}$.\newline
+   It must be in $(0, 8)$: $8 - 2\sqrt{2m} > 0 \iff \sqrt{2m} < 4 \iff 0 < m < 8$.\newline
+   Meeting point $\left(8 - 2\sqrt{2m},\; m\left(8 - 2\sqrt{2m}\right)\right)$. \ (Graph: $m = 2$ meets at $(4, 8)$.)}
+
+\Part{c.}{Show that the line $y = 8x$ touches the hill at the origin, and explain what this means for zip-lines with gradient $m \ge 8$.}{2 marks}{5}
+  {$\frac{1}{8}x(x - 8)^2 - 8x = \frac{1}{8}x(x^2 - 16x) = \frac{1}{8}x^2(x - 16)$.\newline
+   The repeated factor $x^2$ gives a double root at $x = 0$, so $y = 8x$ touches the hill at the origin.\newline
+   On $(0, 8]$, $x - 16 < 0$, so the hill is below $y = 8x$: a zip-line with $m \ge 8$ never meets the hill again.}
+
+\Question{15}{4 marks}{Tech-free}{%
+A parabolic tunnel arch has base width $10$ m and height $H$ m, where $H > 0$. It is modelled by
+\[ y = ax(10 - x), \qquad 0 \le x \le 10 \]
+where $x$ is the horizontal distance from the left wall and $y$ is the height, both in metres.}\label{q15}
+
+\Part{a.}{Express $a$ in terms of $H$.}{1 mark}{3}
+  {By symmetry the highest point is at $x = 5$: $H = a(5)(5)$, so $a = \frac{H}{25}$.}
+
+\Part{b.}{A truck $4$ m wide and $3.6$ m high drives through the centre of the tunnel, so $3 \le x \le 7$.\par
+  Find the minimum value of $H$ so that there is at least $0.2$ m between the top of the truck and the arch at every point across the truck's width.}{1 mark}{4}
+  {Above the truck the arch is lowest at its edges, $x = 3$ and $x = 7$. Need $y \ge 3.8$ there:\newline
+   $\frac{H}{25}(3)(7) \ge \frac{19}{5}$, so $H \ge \frac{95}{21}$ m.}
+
+\Part{c.}{Let $H = 5$. A rectangular sign of width $2w$ m, where $0 < w < 5$, is centred in the tunnel. Its bottom edge is at $y = 3$ and its top corners are on the arch.\par
+  Express the height $s$ of the sign in terms of $w$, and find the possible values of $w$.}{2 marks}{5}
+  {$a = \frac{1}{5}$. At the top corners $x = 5 \pm w$: \ $y = \frac{1}{5}(5 - w)(5 + w) = 5 - \frac{w^2}{5}$.\newline
+   $s(w) = 5 - \frac{w^2}{5} - 3 = 2 - \frac{w^2}{5}$.\newline
+   $s > 0 \iff w^2 < 10$, so $w \in (0, \sqrt{10})$.}

@@ -1,0 +1,96 @@
+% ==============================================================================
+% PAGE 2: MODULE E1 --- LINEAR SYSTEMS WITH A PARAMETER (v5 rewrite, two-column)
+% ==============================================================================
+\NotesSectionHeading{Skill 1: Linear systems with a parameter (1.2--1.3)}
+
+\KeyIdea{Two straight lines meet at exactly one point, \emph{unless} they are \textbf{parallel} (no solution) or the \textbf{same line} (infinitely many solutions).\par\vspace{1.2mm}
+So every question like this is really asking: \emph{for which values of $k$ are the lines parallel, or the same line?}}
+
+\WorkedModelBox{Example 1}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Consider the simultaneous linear equations
+  \[ \begin{aligned}
+    kx + 3y &= k^2 \\
+    2x + (k + 5)y &= k + 1
+  \end{aligned} \]
+  where $k \in \mathbb{R}$.\par\vspace{1mm}
+  Find the values of $k$ for which the system has
+  \QPart{a.}{a unique solution}
+  \QPart{b.}{infinitely many solutions}
+  \QPart{c.}{no solution.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 1 WORKING}
+  \MethodRow{1}{Check for vertical lines}{%
+    If a $y$-coefficient contains $k$, find the value of $k$ that makes it $0$.\par
+    That line has no $y$ term, so it is vertical ($x = $ a number).\par
+    It \textbf{cannot} be written as $y = mx + c$.\par
+    Substitute that $k$ into both equations and decide what happens.}{%
+    The second $y$-coefficient is $k + 5$, which is $0$ when $k = -5$.\par
+    At $k = -5$ the equations are $-5x + 3y = 25$ (a sloping line) and $2x = -4$, i.e.\ $x = -2$ (a vertical line).\par
+    A vertical line and a sloping line always cross once.\par
+    So $k = -5$ gives a \textbf{unique solution}.}
+  \MethodRow{2}{Rearrange}{%
+    For every other value of $k$, rearrange both equations into the form $y = mx + c$.}{%
+    For $k \neq -5$:
+    \[ y = -\frac{k}{3}x + \frac{k^2}{3} \qquad\text{and}\qquad y = -\frac{2}{k + 5}x + \frac{k + 1}{k + 5} \]}
+  \MethodRow{3}{Equate gradients}{%
+    Solve $m_1 = m_2$.\par
+    The answers are the \textbf{critical values} of $k$.}{%
+    \vspace{-3mm}\[ \begin{aligned}
+      -\frac{k}{3} &= -\frac{2}{k + 5} \\
+      k(k + 5) &= 6 \\
+      (k - 1)(k + 6) &= 0
+    \end{aligned} \]
+    Critical values: $k = 1$ and $k = -6$.\par
+    {\footnotesize Multiplying by $k + 5$ is safe, because Step 1 already dealt with $k = -5$.}}
+\end{MethodTable}
+\vspace{2mm}
+
+\newpage
+\NotesSectionHeading{Skill 1: Example 1 (continued)}
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 1 WORKING (CONTINUED)}
+  \MethodRow{4}{Check the $y$-intercepts}{%
+    Substitute each critical value into both lines.\par
+    Same $y$-intercept: same line, so \textbf{infinitely many solutions}.\par
+    Different $y$-intercepts: parallel, so \textbf{no solution}.}{%
+    \CaseWithGraph{$k = 1$: \par $y = -\frac{1}{3}x + \frac{1}{3}$ \ and \ $y = -\frac{1}{3}x + \frac{1}{3}$.\par
+      Same line, so \textbf{infinitely many solutions}.}{\GMOneInf}
+    \CaseWithGraph{$k = -6$: \par $y = 2x + 12$ \ and \ $y = 2x + 5$.\par
+      Same gradient, different $y$-intercepts.\par
+      Parallel, so \textbf{no solution}.}{\GMOneNone}}
+  \MethodRow{5}{Everything else}{%
+    Every other value of $k$ gives a \textbf{unique solution}.}{%
+    \CaseWithGraph{\textbf{Unique solution} for $k \in \mathbb{R} \setminus \{-6, 1\}$.\par
+      This includes $k = -5$ from Step 1.\par
+      {\footnotesize Graph: $k = -1$, one example. The lines cross at $\left(-\frac{2}{5}, \frac{1}{5}\right)$.}}{\GMOneUnique}}
+\end{MethodTable}
+\vspace{3mm}
+
+\WatchOut[Why Step 1 matters]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  Consider the simultaneous linear equations
+  \[ \begin{aligned}
+    kx + (k - 2)y &= 4 \\
+    2x + (k - 2)y &= k
+  \end{aligned} \]\par
+  \textbf{Without Step 1:} equating gradients gives $-\dfrac{k}{k - 2} = -\dfrac{2}{k - 2}$, so $k = 2$.\par
+  But $k = 2$ makes both denominators $0$, so the gradient method falls apart.\par
+  It looks as if there is no critical value at all.\par
+  \textbf{With Step 1:} both $y$-coefficients are $0$ when $k = 2$.\par
+  The lines become $2x = 4$ and $2x = 2$, i.e.\ $x = 2$ and $x = 1$.\par
+  These are two parallel vertical lines, so there is \textbf{no solution} when $k = 2$.}
+
+
+
+\WatchOut[Watch out --- trusting the CAS denominator]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  For Example 1, CAS \textsf{solve} gives \ $x = \dfrac{k^2 + 6k + 3}{k + 6}$, \ $y = -\dfrac{k}{k + 6}$.\par
+  Only $k = -6$ appears in the denominator.\par
+  CAS has \textbf{cancelled} a factor of $(k - 1)$ from the top and bottom.\par
+  But at $k = 1$ there are infinitely many solutions, not one.\par
+  \textbf{Rule:} find the critical values yourself using Steps 1--5.\par
+  Use CAS to check your answer, not to decide it.}
+

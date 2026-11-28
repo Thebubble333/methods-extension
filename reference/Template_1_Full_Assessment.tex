@@ -1,0 +1,1980 @@
+% ==============================================================================
+% AI-READY LATEX TEMPLATE 1: FULL FORMAL ASSESSMENT / SAC / EXAM (SINGLE-COLUMN)
+% ==============================================================================
+% AI INSTRUCTIONS & MACRO CHEAT SHEET (DO NOT MODIFY PREAMBLE)
+% When generating a new assessment, ONLY edit the content inside \begin{document} ... \end{document}.
+%
+% FONT HIERARCHY:
+% - Arial / Sans-Serif (\sffamily): Cover page, headers, footers, Question numbers, part labels (a., b.), and mark allocations.
+% - Times New Roman / Roman (\rmfamily): All question stems, subquestion text, and MCQ options (\displaystyle math is automatic).
+%
+% 1. COVER PAGE:
+%    \BuildSchoolCover{<Main Title>}{<Subtitle>}{<Reading Time>}{<Writing Time>}{<Contents Summary>}
+%
+% 2. SECTIONS (Optional for SACs/Exams):
+%    \SectionAHeader  or  \SectionAHeaderWithInstructions
+%    \VCAAendsection{A}
+%    \SectionBHeader  or  \SectionBHeaderWithInstructions
+%
+% 3. QUESTIONS & SUBPARTS:
+%    - First question on page:
+%      \firstquestion{<Q_num>}{<Total_Marks>}{<Stem_Text>}
+%    - Subsequent questions:
+%      \examquestion{<Q_num>}{<Total_Marks>}{<Stem_Text>}
+%    - Subparts (auto-numbered a, b, c...):
+%      \partquestion{<Subpart_Prompt>}{<Marks_Label e.g. 2 marks>}{\sublines{<Num_Lines>}}
+%    - Sub-subparts (auto-numbered i, ii, iii...):
+%      \subpartquestion{<Prompt>}{<Marks_Label>}{\sublines{<Num_Lines>}}
+%    - Non-part question working lines (flush with left margin):
+%      \examlines{<Num_Lines>}
+%    - Finish a question (clears "Question X continues on the next page" footer):
+%      \Qfinish
+%    - Page space check before a new question:
+%      \checkFirstPartSpace{75mm}
+%
+% 4. MULTIPLE CHOICE QUESTIONS:
+%    \mcqquestion{<Q_num>}{<Prompt> \mcqgrid{<Opt A>}{<Opt B>}{<Opt C>}{<Opt D>}}
+%
+% 5. CARTESIAN GRIDS & GEOMETRY DIAGRAMS:
+%    - Standard integer Cartesian grid:
+%      \vcaagraph{<xmin>}{<xmax>}{<ymin>}{<ymax>}{$x$}{$y$}
+%    - Custom scaled Cartesian grid:
+%      \altCartesianGrid[ux_cm][uy_cm]{<xmin>}{<xmax>}{<ymin>}{<ymax>}{<xstep>}{<ystep>}
+%    - Geometry diagrams:
+%      \altRightTriangle[scale]{base}{height}{base_lbl}{height_lbl}{hyp_lbl}{angle_deg}{angle_lbl}
+%      \altSector, \altAnnulus, \altCircle, \altCircleDiam, \altCylinder, \altTriPrism, \altRectPrism
+%
+% 6. END OF ASSESSMENT:
+%    \VCAAend
+%    \label{LastExamPage}
+% ==============================================================================
+
+\documentclass[a4paper, 11pt, twoside]{article}
+
+\usepackage{amsmath, amssymb}
+\usepackage{fontspec}
+\usepackage{xparse}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{eso-pic}
+\usepackage{geometry}
+\usepackage{calc}
+\usepackage{multicol}
+
+% Dual-Engine Detection: Full TikZ (External Compiler) vs LuaPDF Vector Fallback (AI Sandbox)
+% Force Full TikZ Engine by default for external compilers
+\newif\ifusetikz
+\usetikztrue
+
+\setsansfont{Arial}[
+  BoldFont={* Bold},
+  ItalicFont={* Italic},
+  BoldItalicFont={* Bold Italic}
+]
+\setmainfont{Times New Roman}[
+  BoldFont={* Bold},
+  ItalicFont={* Italic},
+  BoldItalicFont={* Bold Italic}
+]
+
+\ifusetikz
+  \usepackage{tikz}
+  \usetikzlibrary{calc, shadings, arrows.meta, angles, quotes, patterns, positioning, decorations.markings}
+\else
+  \usepackage{luacode}
+\fi
+
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\setmathfont{Times New Roman}[range={up/{num,latin,Latin}}]
+\setmathfont{Times New Roman Italic}[range={it/{latin,Latin}}]
+\setmathfont{Times New Roman Bold}[range={bfup/{num,latin,Latin}}]
+\setmathfont{Times New Roman Bold Italic}[range={bfit/{latin,Latin}}]
+\renewcommand{\familydefault}{\sfdefault}
+\AtBeginDocument{\everymath{\displaystyle}\renewcommand{\setminus}{\mathbin{\char`\\}}}
+
+\providecommand{\E}{\operatorname{E}}
+\providecommand{\Var}{\operatorname{Var}}
+\providecommand{\var}{\operatorname{Var}}
+\providecommand{\SD}{\operatorname{SD}}
+\providecommand{\sd}{\operatorname{sd}}
+\providecommand{\Cov}{\operatorname{Cov}}
+\providecommand{\cov}{\operatorname{cov}}
+\providecommand{\dx}{\,\mathrm{d}x}
+
+% ==========================================
+% CONTINUOUS FLOW CLEARANCE MACRO
+% ==========================================
+\newcommand{\checkFirstPartSpace}[1]{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax < #1\relax
+    \clearpage
+  \else
+    \nopagebreak[4]%
+  \fi
+}
+
+% ==========================================
+% CONSTANTS & GAPS (From Active Template)
+% ==========================================
+\newlength{\vcaalinegap}       \setlength{\vcaalinegap}{9mm}
+\newlength{\vcaaworkinggap}    \setlength{\vcaaworkinggap}{11.0mm}
+\newlength{\vcaaQtopgap}       \setlength{\vcaaQtopgap}{10.0mm}
+\newlength{\vcaaqgap}          \setlength{\vcaaqgap}{6.3mm}
+\newlength{\vcaapartgap}       \setlength{\vcaapartgap}{7.3mm}
+\newlength{\vcaanextpartgap}   \setlength{\vcaanextpartgap}{12.3mm}
+\newlength{\vcaatextgap}       \setlength{\vcaatextgap}{11.3mm}
+\newlength{\vcaasubindent}     \setlength{\vcaasubindent}{8mm}
+\newlength{\vcaasubsubindent}  \setlength{\vcaasubsubindent}{12mm}
+\newlength{\vcaamarkmargin}    \setlength{\vcaamarkmargin}{20mm}
+
+\newlength{\vcaamcqindent}     \setlength{\vcaamcqindent}{7mm}
+\newlength{\vcaamcqpregap}     \setlength{\vcaamcqpregap}{6.3mm} 
+\newlength{\vcaamcqpostgap}    \setlength{\vcaamcqpostgap}{6.9mm} 
+\newlength{\vcaamcqgap}        \setlength{\vcaamcqgap}{6.4mm} 
+
+\newcommand{\vcaaquestionfont}{\normalsize\rmfamily}
+\newcommand{\vcaaheadfont}{\small\sffamily}
+\newcommand{\vcaamarkfont}{\small\sffamily}
+\newcommand{\vcaainstructfont}{\normalsize\sffamily}
+
+\newcounter{vcaapart}
+\newcounter{vcaasubpart}[vcaapart]
+\renewcommand{\thevcaapart}{\alph{vcaapart}}
+\renewcommand{\thevcaasubpart}{\roman{vcaasubpart}}
+
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+% ==========================================
+% PAGE GEOMETRY
+% ==========================================
+\geometry{
+    a4paper,
+    twoside,
+    top=21mm,
+    headheight=14pt,
+    headsep=5mm,
+    bottom=20mm,
+    footskip=10mm,
+    inner=21mm,
+    outer=13mm
+}
+
+% ==========================================
+% DYNAMIC QUESTION FOOTER LOGIC
+% ==========================================
+\newif\ifVCAAcontinues
+\VCAAcontinuestrue
+
+\newmarks\qtracker
+\newcommand{\setQmark}[1]{\marks\qtracker{#1}}
+\newcommand{\Qfinish}{\marks\qtracker{}}
+\newcommand{\vcaacontinues}{%
+  \ifVCAAcontinues
+    \edef\currentQ{\botmarks\qtracker}%
+    \ifx\currentQ\empty\else
+      \normalsize\sffamily\textbf{Question \currentQ} continues on the next page.%
+    \fi
+  \fi
+}
+
+% ==========================================
+% LIST & BLOCK ENVIRONMENTS
+% ==========================================
+\newenvironment{coveritemize}{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{4mm}%
+    \setlength{\rightmargin}{19.85mm}%
+    \setlength{\labelsep}{2mm}%
+    \setlength{\itemsep}{1mm}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+  }%
+}{\end{list}}
+
+\newenvironment{vcaablock}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{0pt}%
+    \setlength{\rightmargin}{\vcaamarkmargin}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\parsep}{2mm}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+    \vcaaquestionfont
+  }%
+}{\end{list}}
+
+\newenvironment{vcaasubblock}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\vcaasubindent}%
+    \setlength{\labelwidth}{\vcaasubindent}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\rightmargin}{\vcaamarkmargin}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\parsep}{2mm}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+    \renewcommand{\makelabel}[1]{##1\hfil}%
+    \vcaaquestionfont
+  }%
+}{\end{list}}
+
+\newenvironment{vcaasubsubblock}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\vcaasubindent}%
+    \setlength{\labelwidth}{4mm}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\rightmargin}{\vcaamarkmargin}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\parsep}{2mm}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+    \renewcommand{\makelabel}[1]{##1\hfil}%
+    \vcaaquestionfont
+  }%
+}{\end{list}}
+
+\newcounter{mcqchoice}
+\newenvironment{mcq}[1][]{%
+  \setcounter{mcqchoice}{0}%
+  \begin{list}{\stepcounter{mcqchoice}\textbf{\sffamily \Alph{mcqchoice}.}}{%
+    \setlength{\leftmargin}{\vcaamcqindent}%
+    \setlength{\labelwidth}{\vcaamcqindent}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\itemsep}{\dimexpr \vcaamcqgap - \baselineskip \relax}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{\dimexpr \vcaamcqpostgap - \baselineskip \relax}%
+    \setlength{\partopsep}{0pt}%
+    \renewcommand{\makelabel}[1]{##1\hfil}%
+    \vcaaquestionfont
+  }%
+}{\end{list}}
+
+\newenvironment{vcaainstructions}{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{4mm}%
+    \setlength{\labelsep}{2mm}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\itemsep}{\dimexpr 6mm - \baselineskip \relax}%
+    \setlength{\parsep}{0pt}%
+  }%
+}{\end{list}}
+
+% ==========================================
+% STRUCTURAL MACROS (RESPONSE LINES)
+% ==========================================
+\makeatletter
+\newcommand{\examlines}[1]{%
+  \par\nopagebreak[4]\vspace{\dimexpr \vcaaworkinggap - \vcaalinegap \relax}%
+  \begin{list}{}{%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\parsep}{0pt}\setlength{\leftmargin}{0pt}\setlength{\rightmargin}{\vcaamarkmargin}%
+  }
+  \item[]
+  \nopagebreak[4]%
+  \bgroup
+  \interlinepenalty=10000
+  \setlength{\baselineskip}{\vcaalinegap}%
+  \@tempcnta=0
+  \loop\ifnum\@tempcnta<#1
+    \advance\@tempcnta by 1
+    \noindent\rule{\linewidth}{0.4pt}\par\nopagebreak[4]%
+  \repeat
+  \egroup
+  \end{list}
+}
+
+\newcommand{\sublines}[1]{%
+  \par\nopagebreak[4]\vspace{\dimexpr \vcaaworkinggap - \vcaalinegap \relax}%
+  \begin{list}{}{%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parskip}{0pt}%
+    \setlength{\parsep}{0pt}\setlength{\leftmargin}{\vcaasubindent}\setlength{\rightmargin}{\vcaamarkmargin}% 
+  }
+  \item[]
+  \nopagebreak[4]%
+  \bgroup
+  \interlinepenalty=10000
+  \setlength{\baselineskip}{\vcaalinegap}%
+  \@tempcnta=0
+  \loop\ifnum\@tempcnta<#1
+    \advance\@tempcnta by 1
+    \noindent\rule{\linewidth}{0.4pt}\par\nopagebreak[4]%
+  \repeat
+  \egroup
+  \end{list}
+}
+\makeatother
+
+% ==========================================
+% QUESTION & SUBQUESTION MACROS
+% ==========================================
+\newcommand{\firstquestion}[3]{%
+    \setcounter{vcaapart}{0}%
+    \setQmark{#1}%
+    \ifinner\else\par\addvspace{\dimexpr \vcaaQtopgap - \baselineskip \relax}\fi%
+    \noindent{\normalsize\sffamily\textbf{Question #1} (#2 marks)}\par
+    \vspace{\dimexpr \vcaaqgap - \baselineskip \relax}%
+    \begin{vcaablock} \item[] #3 \end{vcaablock}
+}
+
+\newcommand{\examquestion}[3]{%
+    \setcounter{vcaapart}{0}%
+    \setQmark{#1}%
+    \ifinner\else\par\addvspace{\dimexpr \vcaaQtopgap - \baselineskip \relax}\fi%
+    \noindent{\normalsize\sffamily\textbf{Question #1} (#2 marks)}\par
+    \vspace{\dimexpr \vcaaqgap - \baselineskip \relax}%
+    \begin{vcaablock} \item[] #3 \end{vcaablock}
+}
+
+\newcommand{\mcqquestion}[2]{%
+    \par\addvspace{\dimexpr \vcaamcqpregap - \baselineskip \relax}%
+    \noindent\begin{minipage}{\linewidth}%
+    \hrule height 0pt
+    \noindent{\normalsize\sffamily\textbf{Question #1}}\par
+    \vspace{\dimexpr \vcaamcqpregap - \baselineskip \relax}%
+    \begin{vcaablock} \item[] #2 \end{vcaablock}
+    \end{minipage}\par
+}
+
+\newcommand{\nextmcqquestion}[2]{%
+    \par\addvspace{\dimexpr 12mm - \baselineskip \relax}%
+    \noindent\begin{minipage}{\linewidth}%
+    \hrule height 0pt
+    \noindent{\normalsize\sffamily\textbf{Question #1}}\par
+    \vspace{\dimexpr \vcaamcqpregap - \baselineskip \relax}%
+    \begin{vcaablock} \item[] #2 \end{vcaablock}
+    \end{minipage}\par
+}
+
+\newcommand{\partquestion}[3]{%
+    \par
+    \ifnum\value{vcaapart}=0
+        \addvspace{\dimexpr \vcaapartgap - \baselineskip \relax}%
+    \else
+        \addvspace{\dimexpr \vcaanextpartgap - \baselineskip \relax}%
+    \fi
+    \stepcounter{vcaapart}%
+    \noindent\begin{minipage}{\linewidth}%
+    \hrule height 0pt
+    \begin{vcaasubblock}
+        \item[\textbf{\sffamily \thevcaapart.}] %
+        \leavevmode\rlap{\makebox[\dimexpr\linewidth+\vcaamarkmargin\relax][r]{\vcaamarkfont #2}}%
+        #1
+    \end{vcaasubblock}
+    #3
+    \end{minipage}\par
+}
+
+\newcommand{\partquestioninline}[3]{%
+    \par
+    \ifnum\value{vcaapart}=0
+        \addvspace{\dimexpr \vcaapartgap - \baselineskip \relax}%
+    \else
+        \addvspace{\dimexpr \vcaanextpartgap - \baselineskip \relax}%
+    \fi
+    \stepcounter{vcaapart}%
+    \stepcounter{vcaasubpart}%
+    \noindent\begin{minipage}{\linewidth}%
+    \hrule height 0pt
+    \begin{vcaasubblock}
+        \item[\textbf{\sffamily \thevcaapart.}] %
+        \leavevmode\rlap{\makebox[\dimexpr\linewidth+\vcaamarkmargin\relax][r]{\vcaamarkfont #2}}%
+        \makebox[4mm][l]{\textbf{\sffamily \thevcaasubpart.}}%
+        #1
+    \end{vcaasubblock}
+    #3
+    \end{minipage}\par
+}
+
+\newcommand{\subpartquestion}[3]{%
+    \par\addvspace{\dimexpr \vcaapartgap - \baselineskip \relax}%
+    \stepcounter{vcaasubpart}%
+    \noindent\begin{minipage}{\linewidth}%
+    \hrule height 0pt
+    \begin{vcaasubsubblock}
+        \item[\textbf{\sffamily \thevcaasubpart.}] %
+        \leavevmode\rlap{\makebox[\dimexpr\linewidth+\vcaamarkmargin\relax][r]{\vcaamarkfont #2}}%
+        #1
+    \end{vcaasubsubblock}
+    #3
+    \end{minipage}\par
+}
+
+\newcommand{\parttext}[1]{%
+    \par\addvspace{\dimexpr \vcaatextgap - \baselineskip \relax}%
+    \noindent\begin{minipage}{\linewidth}%
+    \hrule height 0pt
+    \begin{vcaablock} \item[] #1 \end{vcaablock}
+    \end{minipage}\par
+}
+
+\newcommand{\mcqgrid}[4]{%
+    \vspace{\dimexpr \vcaamcqpostgap - \baselineskip \relax}%
+    \begin{multicols}{2}
+        \begin{mcq}
+            \item #1
+            \item #2
+            \item #3
+            \item #4
+        \end{mcq}
+    \end{multicols}
+    \vspace{-\baselineskip}
+}
+
+% ==========================================
+% SECTION TERMINATORS & HEADERS (EXACT WIDTH & 2.0PT RULE)
+% ==========================================
+\newcommand{\blankpage}{%
+    \clearpage
+    \vspace*{\fill}
+    \begin{center}
+        \textbf{\sffamily This page is blank.}
+    \end{center}
+    \vspace*{\fill}
+    \begin{flushright}
+        \vcaainstructfont Examination continues on the next page.
+    \end{flushright}
+    \clearpage
+}
+
+\newcommand{\VCAAendsection}[1]{%
+    \par\vfill
+    \begin{flushright}
+    \begingroup
+    \sbox0{\textbf{\normalsize\sffamily End of Section #1}}%
+    \parbox{\wd0}{%
+        \hrule height 2.0pt\relax
+        \vspace{2mm}%
+        \noindent\usebox0%
+    }%
+    \endgroup
+    \end{flushright}
+    \clearpage
+}
+
+\newcommand{\VCAAendsectionA}{\VCAAendsection{A}}
+
+\newcommand{\VCAAendexamination}{%
+    \par\vfill
+    \begin{flushright}
+    \begingroup
+    \sbox0{\textbf{\large\sffamily End of examination questions}}%
+    \parbox{\wd0}{%
+        \hrule height 2.0pt\relax
+        \vspace{2mm}%
+        \noindent\usebox0%
+    }%
+    \endgroup
+    \end{flushright}
+}
+
+\newcommand{\VCAAendassessment}{%
+    \par\vfill
+    \begin{flushright}
+    \begingroup
+    \sbox0{\textbf{\large\sffamily End of assessment}}%
+    \parbox{\wd0}{%
+        \hrule height 2.0pt\relax
+        \vspace{2mm}%
+        \noindent\usebox0%
+    }%
+    \endgroup
+    \end{flushright}
+}
+
+\newcommand{\VCAAend}{\VCAAendexamination}
+
+\newcommand{\vcaasectionheader}[3]{%
+    \par\addvspace{5mm}%
+    \noindent{\Large\sffamily\bfseries #1\if\relax\detokenize{#2}\relax\else\ --- #2\fi}%
+    \if\relax\detokenize{#3}\relax\else\hfill{\normalfont\normalsize\sffamily [#3]}\fi\par
+    \vspace{2.5mm}%
+    \noindent\rule{\linewidth}{0.5mm}\par
+    \vspace{6mm}%
+}
+
+\newcommand{\SectionAHeader}{\vcaasectionheader{Section A}{Multiple-choice questions}{}}
+\newcommand{\SectionBHeader}{\vcaasectionheader{Section B}{}{}}
+
+\newcommand{\SectionAHeaderWithInstructions}{%
+    \noindent{\Large\sffamily\bfseries Section A -- Multiple-choice questions}\par
+    \vspace{6mm}
+    \noindent{\large\sffamily\bfseries Instructions}\par
+    \vspace{\dimexpr 6mm - \baselineskip \relax}%
+    \begin{vcaainstructions}
+        \item \vcaainstructfont Answer \textbf{all} questions in pencil on your Multiple-Choice Answer Sheet.
+        \item \vcaainstructfont Choose the response that is \textbf{correct} for the question.
+        \item \vcaainstructfont A correct answer scores 1; an incorrect answer scores 0.
+        \item \vcaainstructfont Marks will \textbf{not} be deducted for incorrect answers.
+        \item \vcaainstructfont No marks will be given if more than one answer is completed for any question.
+        \item \vcaainstructfont Unless otherwise indicated, the diagrams in this book are \textbf{not} drawn to scale.
+    \end{vcaainstructions}
+    \vspace{\dimexpr 5.5mm - \baselineskip \relax}% 
+    \noindent\rule{\linewidth}{0.5mm}\par
+    \vspace{\dimexpr 10mm - \baselineskip \relax}
+}
+
+\newcommand{\SectionBHeaderWithInstructions}{%
+    \noindent{\Large\sffamily\bfseries Section B}\par
+    \vspace{6mm}
+    \noindent{\large\sffamily\bfseries Instructions}\par
+    \vspace{\dimexpr 6mm - \baselineskip \relax}%
+    \begin{vcaainstructions}
+        \item \vcaainstructfont Answer \textbf{all} questions in the spaces provided.
+        \item \vcaainstructfont Write your responses in English.
+        \item \vcaainstructfont In questions where a numerical answer is required, an \textbf{exact} value must be given unless otherwise specified.
+        \item \vcaainstructfont In questions where more than one mark is available, appropriate working \textbf{must} be shown.
+        \item \vcaainstructfont Unless otherwise indicated, the diagrams in this book are \textbf{not} drawn to scale.
+    \end{vcaainstructions}
+    \vspace{\dimexpr 5.5mm - \baselineskip \relax}% 
+    \noindent\rule{\linewidth}{0.5mm}\par
+}
+
+% ==========================================
+% DUAL-ENGINE GRAPHICS & BRANDING SUITE
+% ==========================================
+\ifusetikz
+  \newcommand{\vcaagraph}[6]{%
+      \vspace{0.3cm}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.75, x=1cm, y=1cm]
+          \draw[step=0.5cm, gray!80, very thin] (#1,#3) grid (#2,#4);
+          \draw[thick, ->] (#1-0.5,0) -- (#2+0.5,0) node[right, font=\rmfamily] {#5};
+          \draw[thick, ->] (0,#3-0.5) -- (0,#4+0.5) node[above, font=\rmfamily] {#6};
+          \foreach \x in {#1,...,#2} {
+              \ifnum\x=0\else
+                  \draw[thick] (\x,0.1) -- (\x,-0.1) node[below, font=\rmfamily] {\x};
+              \fi
+          }
+          \foreach \y in {#3,...,#4} {
+              \ifnum\y=0\else
+                  \draw[thick] (0.1,\y) -- (-0.1,\y) node[left, font=\rmfamily] {\y};
+              \fi
+          }
+          \node[below left, font=\rmfamily] at (0,0) {$O$};
+      \end{tikzpicture}
+      \end{center}
+      \vspace{0.3cm}
+  }
+\newlength{\coverlabelwidth}   % Dynamic label width for the cover page
+
+% Branding Colors
+\definecolor{brandorange}{HTML}{FFAD21}
+\definecolor{branddarkblue}{HTML}{003172}
+\definecolor{brandmedblue}{HTML}{004AAD}
+\definecolor{branddot}{HTML}{0048A2}
+\definecolor{logotextblue}{HTML}{004990}
+
+% Semantic Fonts
+\newcommand{\covertitlefont}{\sffamily\fontsize{26}{30}\selectfont}
+\newcommand{\coversubtitlefont}{\sffamily\fontsize{16}{20}\selectfont}
+\newcommand{\coverlogofont}{\sffamily\bfseries\fontsize{12}{10.2}\selectfont\color{logotextblue}}
+
+% ==========================================
+% TIKZ SHADINGS FOR LOGO
+% ==========================================
+\definecolor{shieldcenter}{HTML}{3970B6}
+\definecolor{shieldmid}{HTML}{00539A}
+\definecolor{shieldedge}{HTML}{004B92}
+\definecolor{goldcenter}{HTML}{FCE291}
+\definecolor{goldmid}{HTML}{e2c34b}
+\definecolor{goldedge}{HTML}{D3B013}
+\definecolor{wavecyan}{HTML}{00AEEF}
+\definecolor{golddark}{HTML}{C59B15}
+
+\pgfdeclareradialshading{shieldrad}{\pgfpoint{0cm}{0cm}}{
+    color(0cm)=(shieldcenter);
+    color(0.5cm)=(shieldmid);
+    color(2cm)=(shieldedge)
+}
+\pgfdeclareradialshading{pillarrad}{\pgfpoint{0cm}{-0.1cm}}{
+    color(0cm)=(goldcenter);
+    color(0.7cm)=(goldedge);
+    color(1.3cm)=(goldedge)
+}
+\pgfdeclarehorizontalshading{barhoriz}{100bp}{
+    color(0bp)=(goldedge);
+    color(42bp)=(goldedge);
+    color(50bp)=(goldcenter);
+    color(58bp)=(goldedge);
+    color(100bp)=(goldedge)
+}
+
+% ==========================================
+% SCHOOL LOGO & BANNER MACROS
+% ==========================================
+\newcommand{\schoolbanner}{%
+    \noindent\resizebox{\linewidth}{!}{%
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \pgfmathsetmacro{\bannerH}{1.6}
+            \pgfmathsetmacro{\bannerW}{17.97}
+            \pgfmathsetmacro{\orangeDrop}{0.61} 
+            \pgfmathsetmacro{\orangeBottom}{\bannerH - \orangeDrop}
+            \pgfmathsetmacro{\xTopLeft}{10.508}
+            \pgfmathsetmacro{\xBotPoint}{14.283}
+            \pgfmathsetmacro{\xTopRight}{15.882} 
+
+            \coordinate (TopLeft) at (0, \bannerH);
+            \coordinate (TopRight) at (\bannerW, \bannerH);
+            \coordinate (BotRight) at (\bannerW, 0);
+            \coordinate (TriTopLeft) at (\xTopLeft, \bannerH);
+            \coordinate (TriBot) at (\xBotPoint, 0);
+            \coordinate (TriTopRight) at (\xTopRight, \bannerH);
+            \coordinate (OrangeInt) at ($(TriTopLeft)!{\orangeDrop/\bannerH}!(TriBot)$);
+            \coordinate (OrangeLeft) at (0, \orangeBottom);
+
+            \clip (0,0) rectangle (\bannerW, \bannerH);
+            \fill[brandorange] (TopLeft) -- (TriTopLeft) -- (OrangeInt) -- (OrangeLeft) -- cycle;
+            \fill[brandmedblue] (TriBot) -- (BotRight) -- (TopRight) -- (TriTopRight) -- cycle;
+            \fill[branddarkblue, draw=branddarkblue, line width=0.15pt] 
+                (TriTopLeft) -- (TriBot) -- (TriTopRight) -- cycle;
+
+            \pgfmathsetmacro{\dotRadius}{0.189}
+            \pgfmathsetmacro{\dotSpacing}{0.116}
+            \pgfmathsetmacro{\dotStep}{2*\dotRadius + \dotSpacing}
+            \pgfmathsetmacro{\diagOffset}{\dotRadius + \dotSpacing}
+            \pgfmathsetmacro{\yStart}{\bannerW - 6*\dotStep - \xBotPoint - \diagOffset*sqrt(2)}
+            
+            \begin{scope}
+                \clip (TriBot) -- (BotRight) -- (TopRight) -- (TriTopRight) -- cycle;
+                \foreach \i in {0, 1, ..., 7} {
+                    \foreach \j in {0, 1, 2} {
+                        \pgfmathtruncatemacro{\sumidx}{\i + \j}
+                        \ifnum\sumidx<7
+                            \pgfmathsetmacro{\cx}{\bannerW - \i*\dotStep}
+                            \pgfmathsetmacro{\cy}{\yStart + \j*\dotStep}
+                            \fill[branddot] (\cx, \cy) circle (\dotRadius);
+                        \fi
+                    }
+                }
+            \end{scope}
+        \end{tikzpicture}%
+    }%
+}
+
+% Raw TikZ shield saved to a box so its height can be mathematically queried
+\newcommand{\schoolshield}{%
+    \resizebox{1.6cm}{!}{%
+        \begin{tikzpicture}
+            \path[shading=shieldrad] 
+                (2.8596, 20.1225) .. controls (3.8931, 19.2411) and (5.0247, 18.5402) .. (6.7258, 18.5402) .. controls (8.427, 18.5402) and (9.9375, 19.0453) .. (11.7305, 19.0453) .. controls (13.5234, 19.0453) and (14.3966, 18.8301) .. (15.5211, 18.3025) -- (15.5211, 13.021) .. controls (15.5211, 10.4673) and (13.2275, 6.9756) .. (9.2108, 6.9756) .. controls (5.1942, 6.9756) and (2.8596, 10.4648) .. (2.8596, 13.0257) -- cycle;
+            \path[fill=golddark] (11.8614, 21.7589) ellipse (1.319cm and 0.7484cm);
+            \path[fill=golddark] (8.7538, 22.5072) arc (270.0006:179.9982:1.319 and -0.7484) arc (179.9978:89.9994:1.319 and -0.7484) arc (89.786:55.6808:1.319 and -0.7484) arc (124.9804:179.8677:1.319 and -0.7484) arc (180.1444:236.0407:1.319 and -0.7484) arc (305.1105:270.0227:1.319 and -0.7484) -- cycle;
+            \path[fill=golddark] (6.5451, 22.4917) arc (281.6829:270.0728:1.3519 and -0.7484) arc (270.0006:179.9982:1.3519 and -0.7484) arc (179.9978:89.9994:1.3519 and -0.7484) arc (89.7989:65.6897:1.3519 and -0.7484) arc (100.2446:179.8826:1.1858 and -0.7484) arc (180.1014:245.5573:1.1858 and -0.7484) -- cycle;
+            \path[fill=wavecyan] 
+                (3.3723, 20.0041) .. controls (4.2436, 19.6411) and (5.6454, 19.513) .. (6.6276, 19.513) .. controls (7.7782, 19.513) and (10.36, 20.0322) .. (11.5761, 20.0322) .. controls (12.7922, 20.0322) and (13.7323, 19.8217) .. (14.9437, 18.8395) .. controls (13.4015, 19.2929) and (12.8248, 19.3306) .. (11.679, 19.3306) .. controls (10.5333, 19.3306) and (7.9433, 18.8301) .. (6.7025, 18.8301) .. controls (5.4616, 18.8301) and (4.3672, 19.1464) .. (3.3723, 20.0041) -- cycle;
+            \path[shading=pillarrad, even odd rule] 
+                (12.0976, 16.1735) -- (12.0976, 15.8437) -- (11.7445, 15.8437) -- (11.7445, 13.7063) -- (12.4601, 13.5402) -- (12.4601, 12.8456) -- (12.0509, 12.8456) .. controls (12.0509, 12.2446) and (12.8243, 11.5536) .. (12.9898, 11.5536) -- (12.9898, 11.7138) -- (13.1781, 11.8517) -- (13.668, 11.8517) -- (13.875, 11.7021) -- (13.875, 10.6357) -- (13.1839, 10.6357) .. controls (12.8252, 10.6357) and (12.0259, 10.8865) .. (11.1528, 10.8865) -- (11.1528, 12.3943) .. controls (10.8301, 12.4629) and (10.272, 12.482) .. (10.0116, 12.482) -- (10.0116, 12.8059) -- (11.1528, 12.8059) -- (11.1528, 12.9696) -- (9.8596, 12.9696) -- (9.8596, 13.7063) -- (10.919, 13.7063) -- (10.919, 15.6099) -- (7.503, 15.6099) -- (7.503, 13.7063) -- (8.5624, 13.7063) -- (8.5624, 12.9696) -- (7.2692, 12.9696) -- (7.2692, 12.8059) -- (8.4104, 12.8059) -- (8.4104, 12.482) .. controls (8.15, 12.482) and (7.5919, 12.4629) .. (7.2692, 12.3943) -- (7.2692, 10.8865) .. controls (6.3961, 10.8865) and (5.5968, 10.6357) .. (5.2381, 10.6357) -- (4.547, 10.6357) -- (4.547, 11.7021) -- (4.754, 11.8517) -- (5.2439, 11.8517) -- (5.4322, 11.7138) -- (5.4322, 11.5536) .. controls (5.5977, 11.5536) and (6.3711, 12.2446) .. (6.3711, 12.8456) -- (5.9619, 12.8456) -- (5.9619, 13.5402) -- (6.6775, 13.7063) -- (6.6775, 15.8437) -- (6.3244, 15.8437) -- (6.3244, 16.1735) -- cycle
+                (10.919, 15.7198) -- (10.919, 15.8437) -- (7.503, 15.8437) -- (7.503, 15.7198) -- cycle;
+            \path[shading=barhoriz] 
+                (6.0905, 16.5407) -- (12.3315, 16.5407) -- (12.3315, 16.3746) -- (6.0905, 16.3746) -- cycle
+                (6.729, 17.2586) -- (11.693, 17.2586) -- (11.693, 17.0331) -- (11.5691, 17.0331) -- (11.5691, 16.7324) -- (6.8529, 16.7324) -- (6.8529, 17.0331) -- (6.729, 17.0331) -- cycle;
+            \path[fill=goldedge] 
+                (8.133, 10.7924) -- (10.289, 10.7924) -- (10.289, 10.2194) -- (8.133, 10.2194) -- cycle
+                (8.2885, 11.5103) -- (10.1335, 11.5103) -- (10.1335, 10.9303) -- (8.2885, 10.9303) -- cycle
+                (8.4104, 12.2446) -- (10.0116, 12.2446) -- (10.0116, 11.667) -- (8.4104, 11.667) -- cycle
+                (8.5624, 12.9696) -- (9.8596, 12.9696) -- (9.8596, 12.3943) -- (8.5624, 12.3943) -- cycle;
+        \end{tikzpicture}%
+    }%
+}
+% The combined Logo & Text block (Clean TeX box structure without nested tikzpicture, using \mbox so SANDRINGHAM never wraps)
+\newcommand{\schoollogo}{%
+    \begin{tabular}{@{}c@{}}
+        \schoolshield \\[2.5mm]
+        {\coverlogofont \mbox{SANDRINGHAM}} \\[0.8mm]
+        {\coverlogofont \mbox{COLLEGE}}
+    \end{tabular}%
+}
+
+% ==========================================
+% EXAM COVER PAGE MACRO
+% ==========================================
+\newcommand{\BuildSchoolCover}[5]{
+    \thispagestyle{empty}
+    
+    % 1. Render mathematical banner
+    \schoolbanner\par
+    
+    % 2. Spacing below banner
+    \nointerlineskip
+    \vspace*{4mm}
+    
+    % Dynamically calculate the label width based on the subtitle font size
+    \settowidth{\coverlabelwidth}{\coversubtitlefont Student Name\hspace{4mm}}
+    
+    
+    % 3. Logo Block (Top Left)
+    \noindent
+    \schoollogo\par
+    
+    \vspace{0mm} % The vertical gap between the logo and the names
+    
+    % 4. Names Block (Below logo, pushed flush right)
+    \noindent\hfill
+    \begin{minipage}{0.6\linewidth}
+        \coversubtitlefont
+        \makebox[\coverlabelwidth][l]{Student Name}\hrulefill\par
+        \vspace{4mm} 
+        \makebox[\coverlabelwidth][l]{Teacher Name}\hrulefill
+    \end{minipage}\par
+
+    \vspace{25mm}
+    
+    % 5. Title Block
+    {\covertitlefont #1\par}
+    \vspace{2mm}
+    {\coversubtitlefont #2\par}
+    
+    \vspace{10mm} 
+    \noindent\rule{\dimexpr\linewidth - 19.85mm\relax}{0.8pt}\par
+    \vspace{4mm}
+    
+    \begin{coveritemize}
+        \item \sffamily Reading time is \textbf{#3}
+        \item \sffamily Writing time is \textbf{#4}
+    \end{coveritemize}
+    
+    \vspace{4mm}
+    \noindent{\sffamily\large\bfseries Approved materials for this part}\par
+    \vspace{2mm}
+    \begin{coveritemize}
+        \item \sffamily Protractors, set squares, and aids for curve sketching
+        \item \sffamily One bound reference
+    \end{coveritemize}
+    
+    \vspace{4mm}
+    \noindent{\sffamily\large\bfseries Materials supplied}\par
+    \vspace{2mm}
+    \begin{coveritemize}
+        \item \sffamily Question and Answer Book
+    \end{coveritemize}
+    
+    \vspace{4mm}
+    \begin{list}{}{%
+        \setlength{\leftmargin}{0pt}%
+        \setlength{\rightmargin}{19.85mm}%
+        \setlength{\topsep}{0pt}%
+        \setlength{\parsep}{2mm}%
+        \setlength{\itemsep}{0pt}%
+    }
+        \item[] \sffamily Students are \textbf{not} permitted to bring mobile phones and/or any unauthorised electronic devices into the room.
+    \end{list}
+    
+    \vspace{2mm} 
+    \noindent\rule{\dimexpr\linewidth - 19.85mm\relax}{0.8pt}\par
+    \vspace{4mm}
+    
+    \noindent\makebox[\dimexpr\linewidth - 19.85mm\relax][s]{\sffamily\large\bfseries Contents}\par
+    \vspace{4mm}
+    
+    \noindent{\sffamily #5}\par
+    \clearpage
+}
+
+
+% ==========================================
+% GRAPHMAKER MATHEMATICS MACRO SUITE
+% ==========================================
+
+% =========================================================
+% GRAPHMAKER MACRO SUITE
+% =========================================================
+
+% ---------------------------------------------------------
+% 1. ARROW DEFINITION
+% ---------------------------------------------------------
+\pgfdeclarearrow{
+  name=GraphMakerArrow,
+  parameters={\the\pgfarrowlength, \the\pgfarrowwidth},
+  setup code={
+    \pgfarrowssettipend{0pt}
+    \pgfarrowssetlineend{-0.8\pgfarrowlength}
+    \pgfarrowshullpoint{0pt}{0pt}
+    \pgfarrowshullpoint{-\pgfarrowlength}{0.5\pgfarrowwidth}
+    \pgfarrowshullpoint{-\pgfarrowlength}{-0.5\pgfarrowwidth}
+    \pgfarrowssavethe\pgfarrowlength
+    \pgfarrowssavethe\pgfarrowwidth
+  },
+  drawing code={
+    \pgfpathmoveto{\pgfpoint{0pt}{0pt}}
+    \pgfpathlineto{\pgfpoint{-\pgfarrowlength}{0.5\pgfarrowwidth}}
+    \pgfpathlineto{\pgfpoint{-\pgfarrowlength}{-0.5\pgfarrowwidth}}
+    \pgfpathclose
+    \pgfusepathqfill
+  }
+}
+
+% ---------------------------------------------------------
+% 2. CONFIGURATION KEYS
+% ---------------------------------------------------------
+\pgfkeys{
+  /graphmaker/.is family,
+  /graphmaker/.cd,
+  xmin/.initial=-4, xmax/.initial=4,
+  ymin/.initial=-4, ymax/.initial=4,
+  xstep/.initial=1, ystep/.initial=1,
+  xticks/.initial={}, yticks/.initial={},
+  axis thickness/.initial=1pt, tick thickness/.initial=1pt,
+  tick length/.initial=8pt, major grid thickness/.initial=0.5pt,
+  minor grid thickness/.initial=0.25pt, grid color/.initial=black!30,
+  axis color/.initial=black,
+  arrow length/.initial=8pt, arrow width/.initial=6pt,
+  axis extension/.initial=15pt, label background opacity/.initial=1.0,
+  label padding/.initial=1pt, x label/.initial=$x$, y label/.initial=$y$,
+  % Layout & Border Controls
+  show x axis/.initial=true, show y axis/.initial=true,
+  xaxis at/.initial=0, yaxis at/.initial=0,
+  xtick style/.initial=crossing, ytick style/.initial=crossing,
+  xtick label pos/.initial=below, ytick label pos/.initial=left,
+  show border/.initial=false, border thickness/.initial=1pt,
+  % Origin Controls
+  show origin/.initial=false, origin label/.initial=$O$,
+  origin xshift/.initial=-4pt, origin yshift/.initial=-4pt,
+  % Asymptote Controls
+  asymptote color/.initial=black, asymptote gap color/.initial=white,
+  asymptote thickness/.initial=1pt,
+  asymptote dash length/.initial=4pt, asymptote gap length/.initial=3pt,
+  % Point & Endpoint Controls
+  point size/.initial=2.2pt, point color/.initial=black,
+  open point border/.initial=0.5pt, open point color/.initial=black,
+  open point fill/.initial=white,
+  % Shading Controls
+  shade color/.initial=black!15, shade opacity/.initial=1.0,
+  shade border color/.initial=none, shade border width/.initial=0pt,
+  % Tangent & Normal Controls
+  tangent color/.initial=black, tangent thickness/.initial=0.8pt,
+  tangent on/.initial=4pt, tangent off/.initial=3pt,
+  right angle size/.initial=5pt
+}
+
+% ---------------------------------------------------------
+% 3. BASE RENDER MACROS
+% ---------------------------------------------------------
+\newcommand{\graphmakerbackground}{%
+  \pgfmathsetmacro{\minorxstep}{0.5*\pgfkeysvalueof{/graphmaker/xstep}}%
+  \pgfmathsetmacro{\minorystep}{0.5*\pgfkeysvalueof{/graphmaker/ystep}}%
+  \draw[line width=\pgfkeysvalueof{/graphmaker/minor grid thickness}, draw=\pgfkeysvalueof{/graphmaker/grid color}, draw opacity=0.5, xstep=\minorxstep, ystep=\minorystep] (\pgfkeysvalueof{/graphmaker/xmin},\pgfkeysvalueof{/graphmaker/ymin}) grid (\pgfkeysvalueof{/graphmaker/xmax},\pgfkeysvalueof{/graphmaker/ymax});
+  \draw[line width=\pgfkeysvalueof{/graphmaker/major grid thickness}, draw=\pgfkeysvalueof{/graphmaker/grid color}, xstep=\pgfkeysvalueof{/graphmaker/xstep}, ystep=\pgfkeysvalueof{/graphmaker/ystep}] (\pgfkeysvalueof{/graphmaker/xmin},\pgfkeysvalueof{/graphmaker/ymin}) grid (\pgfkeysvalueof{/graphmaker/xmax},\pgfkeysvalueof{/graphmaker/ymax});
+  \pgfkeysgetvalue{/graphmaker/show border}{\gmshowborder}%
+  \def\gmtrue{true}%
+  \ifx\gmshowborder\gmtrue
+    \draw[line width=\pgfkeysvalueof{/graphmaker/border thickness}, color=\pgfkeysvalueof{/graphmaker/axis color}] 
+      (\pgfkeysvalueof{/graphmaker/xmin}, \pgfkeysvalueof{/graphmaker/ymin}) rectangle (\pgfkeysvalueof{/graphmaker/xmax}, \pgfkeysvalueof{/graphmaker/ymax});
+  \fi
+}
+
+\newcommand{\graphmakerclip}{%
+  \clip (\pgfkeysvalueof{/graphmaker/xmin}, \pgfkeysvalueof{/graphmaker/ymin}) rectangle (\pgfkeysvalueof{/graphmaker/xmax}, \pgfkeysvalueof{/graphmaker/ymax});
+}
+
+\newcommand{\graphmakerforeground}{%
+  \tikzset{
+    gm label/.style={fill=white, fill opacity=\pgfkeysvalueof{/graphmaker/label background opacity}, text opacity=1, inner sep=0pt, font=\rmfamily},
+    gm tick label/.style={gm label, inner sep=\pgfkeysvalueof{/graphmaker/label padding}},
+    axis style/.style={line width=\pgfkeysvalueof{/graphmaker/axis thickness}, color=\pgfkeysvalueof{/graphmaker/axis color}},
+    tick style/.style={line width=\pgfkeysvalueof{/graphmaker/tick thickness}, color=\pgfkeysvalueof{/graphmaker/axis color}}
+  }%
+  \pgfkeysgetvalue{/graphmaker/show x axis}{\gmshowx}%
+  \pgfkeysgetvalue{/graphmaker/show y axis}{\gmshowy}%
+  \pgfkeysgetvalue{/graphmaker/xaxis at}{\gmxaxisat}%
+  \pgfkeysgetvalue{/graphmaker/yaxis at}{\gmyaxisat}%
+  \def\gmtrue{true}%
+  \ifx\gmshowx\gmtrue
+    \path (\pgfkeysvalueof{/graphmaker/xmax}, \gmxaxisat) ++(\pgfkeysvalueof{/graphmaker/axis extension}, 0) coordinate (gmXEnd);
+    \draw[axis style, -{GraphMakerArrow[length=\pgfkeysvalueof{/graphmaker/arrow length}, width=\pgfkeysvalueof{/graphmaker/arrow width}]}] (\pgfkeysvalueof{/graphmaker/xmin}, \gmxaxisat) -- (gmXEnd) node[right, gm label, xshift=2pt] {\pgfkeysvalueof{/graphmaker/x label}};
+  \fi
+  \ifx\gmshowy\gmtrue
+    \path (\gmyaxisat, \pgfkeysvalueof{/graphmaker/ymax}) ++(0, \pgfkeysvalueof{/graphmaker/axis extension}) coordinate (gmYEnd);
+    \draw[axis style, -{GraphMakerArrow[length=\pgfkeysvalueof{/graphmaker/arrow length}, width=\pgfkeysvalueof{/graphmaker/arrow width}]}] (\gmyaxisat, \pgfkeysvalueof{/graphmaker/ymin}) -- (gmYEnd) node[above, gm label, yshift=2pt] {\pgfkeysvalueof{/graphmaker/y label}};
+  \fi
+  \pgfkeysgetvalue{/graphmaker/show origin}{\gmshoworigin}%
+  \ifx\gmshoworigin\gmtrue
+    \node[gm tick label, below left] at (\gmyaxisat, \gmxaxisat) [xshift=\pgfkeysvalueof{/graphmaker/origin xshift}, yshift=\pgfkeysvalueof{/graphmaker/origin yshift}] {\pgfkeysvalueof{/graphmaker/origin label}};
+  \fi
+  \pgfmathsetmacro{\halfTick}{\pgfkeysvalueof{/graphmaker/tick length}/2}%
+  \pgfmathsetmacro{\fullTick}{\pgfkeysvalueof{/graphmaker/tick length}}%
+  \def\gmempty{} \def\gmbottom{bottom} \def\gmtop{top} \def\gmleft{left} \def\gmright{right}%
+  \pgfkeysgetvalue{/graphmaker/xtick style}{\gmxtickstyle}%
+  \pgfkeysgetvalue{/graphmaker/xtick label pos}{\gmxlabelpos}%
+  \pgfkeysgetvalue{/graphmaker/xticks}{\gmxticks}%
+  \ifx\gmxticks\gmempty\else
+    \foreach \xpos/\xlabel in \gmxticks {
+      \ifx\gmxtickstyle\gmbottom
+        \path (\xpos, \gmxaxisat) ++(0, -\fullTick pt) coordinate (gmTBot);
+        \draw[tick style] (\xpos, \gmxaxisat) -- (gmTBot);
+      \else\ifx\gmxtickstyle\gmtop
+        \path (\xpos, \gmxaxisat) ++(0, \fullTick pt) coordinate (gmTTop);
+        \draw[tick style] (\xpos, \gmxaxisat) -- (gmTTop);
+      \else
+        \path (\xpos, \gmxaxisat) ++(0, \halfTick pt) coordinate (gmTTop);
+        \path (\xpos, \gmxaxisat) ++(0, -\halfTick pt) coordinate (gmTBot);
+        \draw[tick style] (gmTTop) -- (gmTBot);
+      \fi\fi
+      \ifx\gmxlabelpos\gmtop
+        \node[gm tick label, above=4pt] at (\xpos, \gmxaxisat) {$\xlabel$};
+      \else
+        \node[gm tick label, below=4pt] at (\xpos, \gmxaxisat) {$\xlabel$};
+      \fi
+    }
+  \fi
+  \pgfkeysgetvalue{/graphmaker/ytick style}{\gmytickstyle}%
+  \pgfkeysgetvalue{/graphmaker/ytick label pos}{\gmylabelpos}%
+  \pgfkeysgetvalue{/graphmaker/yticks}{\gmyticks}%
+  \ifx\gmyticks\gmempty\else
+    \foreach \ypos/\ylabel in \gmyticks {
+      \ifx\gmytickstyle\gmleft
+        \path (\gmyaxisat, \ypos) ++(-\fullTick pt, 0) coordinate (gmTLeft);
+        \draw[tick style] (\gmyaxisat, \ypos) -- (gmTLeft);
+      \else\ifx\gmytickstyle\gmright
+        \path (\gmyaxisat, \ypos) ++(\fullTick pt, 0) coordinate (gmTRight);
+        \draw[tick style] (\gmyaxisat, \ypos) -- (gmTRight);
+      \else
+        \path (\gmyaxisat, \ypos) ++(\halfTick pt, 0) coordinate (gmTRight);
+        \path (\gmyaxisat, \ypos) ++(-\halfTick pt, 0) coordinate (gmTLeft);
+        \draw[tick style] (gmTRight) -- (gmTLeft);
+      \fi\fi
+      \ifx\gmylabelpos\gmright
+        \node[gm tick label, right=4pt] at (\gmyaxisat, \ypos) {$\ylabel$};
+      \else
+        \node[gm tick label, left=4pt] at (\gmyaxisat, \ypos) {$\ylabel$};
+      \fi
+    }
+  \fi
+}
+
+% ---------------------------------------------------------
+% 4. ASYMPTOTE MACROS (DOUBLE-PASS KNOCKOUT)
+% ---------------------------------------------------------
+\tikzset{
+  gm asymptote gap/.style={
+    draw=\pgfkeysvalueof{/graphmaker/asymptote gap color},
+    line width=\pgfkeysvalueof{/graphmaker/asymptote thickness}
+  },
+  gm asymptote dash/.style={
+    draw=\pgfkeysvalueof{/graphmaker/asymptote color},
+    line width=\pgfkeysvalueof{/graphmaker/asymptote thickness},
+    dash pattern=on \pgfkeysvalueof{/graphmaker/asymptote dash length} off \pgfkeysvalueof{/graphmaker/asymptote gap length}
+  },
+  gm asymptote label/.style={
+    fill=white, fill opacity=\pgfkeysvalueof{/graphmaker/label background opacity},
+    text opacity=1, inner sep=1.5pt, font=\rmfamily\small
+  }
+}
+
+\newcommand{\gmasymptoteV}[3][pos=0.88, right=2pt]{%
+  \draw[gm asymptote gap] (#2, \pgfkeysvalueof{/graphmaker/ymin}) -- (#2, \pgfkeysvalueof{/graphmaker/ymax});
+  \draw[gm asymptote dash] (#2, \pgfkeysvalueof{/graphmaker/ymin}) -- (#2, \pgfkeysvalueof{/graphmaker/ymax})
+    node[gm asymptote label, #1] {$#3$};
+}
+
+\newcommand{\gmasymptoteH}[3][pos=0.15, above=2pt]{%
+  \draw[gm asymptote gap] (\pgfkeysvalueof{/graphmaker/xmin}, #2) -- (\pgfkeysvalueof{/graphmaker/xmax}, #2);
+  \draw[gm asymptote dash] (\pgfkeysvalueof{/graphmaker/xmin}, #2) -- (\pgfkeysvalueof{/graphmaker/xmax}, #2)
+    node[gm asymptote label, #1] {$#3$};
+}
+
+\newcommand{\gmasymptotePlot}[5][]{%
+  \draw[gm asymptote gap] plot[domain=#2, #1] (\x, {#3});
+  \draw[gm asymptote dash] plot[domain=#2, #1] (\x, {#3})
+    node[gm asymptote label, #4] {$#5$};
+}
+
+% ---------------------------------------------------------
+% 5. POINT & OPEN CIRCLE MACROS
+% ---------------------------------------------------------
+\tikzset{
+  gm point/.style={
+    circle, fill=\pgfkeysvalueof{/graphmaker/point color},
+    draw=\pgfkeysvalueof{/graphmaker/point color}, line width=0pt,
+    inner sep=0pt, minimum size=2*\pgfkeysvalueof{/graphmaker/point size}
+  },
+  gm open point/.style={
+    circle, fill=\pgfkeysvalueof{/graphmaker/open point fill},
+    draw=\pgfkeysvalueof{/graphmaker/open point color},
+    line width=\pgfkeysvalueof{/graphmaker/open point border},
+    inner sep=0pt, minimum size=2*\pgfkeysvalueof{/graphmaker/point size} - \pgfkeysvalueof{/graphmaker/open point border}
+  },
+  gm point label/.style={
+    fill=white, fill opacity=\pgfkeysvalueof{/graphmaker/label background opacity},
+    text opacity=1, inner sep=1pt, font=\rmfamily\small
+  }
+}
+
+\newcommand{\gmpoint}[4][]{%
+  \node[gm point, #1] at #2 {};
+  \if\relax\detokenize{#3}\relax\else
+    \node[gm point label, #4] at #2 {$#3$};
+  \fi
+}
+
+\newcommand{\gmopenpoint}[4][]{%
+  \node[gm open point, #1] at #2 {};
+  \if\relax\detokenize{#3}\relax\else
+    \node[gm point label, #4] at #2 {$#3$};
+  \fi
+}
+
+% ---------------------------------------------------------
+% 6. SHADED REGIONS
+% ---------------------------------------------------------
+\tikzset{
+  gm shade/.style={
+    fill=\pgfkeysvalueof{/graphmaker/shade color},
+    fill opacity=\pgfkeysvalueof{/graphmaker/shade opacity},
+    draw=\pgfkeysvalueof{/graphmaker/shade border color},
+    line width=\pgfkeysvalueof{/graphmaker/shade border width}
+  }
+}
+
+\newcommand{\gmshadeArea}[5][samples=80]{%
+  \fill[gm shade] (#2, #5) -- 
+    plot[domain=#2:#3, #1] (\x, {#4}) -- 
+    (#3, #5) -- cycle;
+}
+
+\newcommand{\gmshadeBetween}[5][samples=80]{%
+  \fill[gm shade] 
+    plot[domain=#2:#3, #1] (\x, {#4}) -- 
+    plot[domain=#3:#2, #1] (\x, {#5}) -- cycle;
+}
+
+% ---------------------------------------------------------
+% 7. TANGENT, NORMAL & RIGHT-ANGLE MACROS
+% ---------------------------------------------------------
+\tikzset{
+  gm tangent/.style={
+    draw=\pgfkeysvalueof{/graphmaker/tangent color},
+    line width=\pgfkeysvalueof{/graphmaker/tangent thickness},
+    dash pattern=on \pgfkeysvalueof{/graphmaker/tangent on} off \pgfkeysvalueof{/graphmaker/tangent off}
+  },
+  gm curve label/.style={
+    fill=white, fill opacity=\pgfkeysvalueof{/graphmaker/label background opacity},
+    text opacity=1, inner sep=1pt, font=\rmfamily\small
+  }
+}
+
+\newcommand{\gmtangent}[6][]{%
+  \draw[gm tangent, #1] 
+    ({#2 - (#5)}, {#3 - (#4)*(#5)}) -- 
+    ({#2 + (#6)}, {#3 + (#4)*(#6)});
+}
+
+\newcommand{\gmrightangle}[3][]{%
+  \draw[line width=0.5pt, draw=black, #1] 
+    #2 ++(#3:\pgfkeysvalueof{/graphmaker/right angle size}) -- 
+    ++({#3+90}:\pgfkeysvalueof{/graphmaker/right angle size}) -- 
+    ++({#3+180}:\pgfkeysvalueof{/graphmaker/right angle size});
+}
+
+
+% ==========================================
+% GEOMETRY & DIAGRAM MACRO SUITE
+% ==========================================
+
+% =========================================================
+% DOMAIN-SPECIFIC GEOMETRY & DIAGRAM MACRO SUITE
+% =========================================================
+
+% Safe math-mode label wrapper: wraps in $...$ only if #1 does not already contain $
+\ExplSyntaxOn
+\providecommand{\altlabel}[1]{%
+  \tl_if_in:nnTF {#1} {$} {#1} {$#1$}%
+}
+\ExplSyntaxOff
+
+% ---------------------------------------------------------
+% 1. RIGHT-TRIANGLE GEOMETRY MACRO
+% Syntax: \altRightTriangle[scale]{base}{height}{base_label}{height_label}{hyp_label}{angle_deg}{angle_label}
+% Example: \altRightTriangle{8}{6}{8\text{ m}}{6\text{ m}}{\text{rope}}{36.87}{\theta}
+\newcommand{\altRightTriangle}[8][1.0]{%
+  \begin{tikzpicture}[scale=#1, baseline={(0,0)}]
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (#2, 0);
+    \coordinate (C) at (#2, #3);
+    
+    % Triangle boundary
+    \draw[line width=1.1pt, black] (A) -- (B) -- (C) -- (A);
+    
+    % Knockout labels for sides (only if non-empty)
+    \if\relax\detokenize{#4}\relax\else
+      \path (A) -- (B) node[midway, below=3.5pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#4}};
+    \fi
+    \if\relax\detokenize{#5}\relax\else
+      \path (B) -- (C) node[midway, right=4pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#5}};
+    \fi
+    \if\relax\detokenize{#6}\relax\else
+      \path (C) -- (A) node[midway, above left=2.5pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#6}};
+    \fi
+    
+    % Right-angle square marker at vertex B with dynamic proportional sizing
+    \pgfmathsetmacro{\raSize}{min(0.4, min(#2*0.15, #3*0.15))}
+    \draw[line width=0.6pt, black] 
+      ($(B)+(-\raSize,0)$) -- ($(B)+(-\raSize,\raSize)$) -- ($(B)+(0,\raSize)$);
+    
+    % Optional angle arc and label at vertex A
+    \if\relax\detokenize{#8}\relax\else
+      \pgfmathsetmacro{\hypAngle}{atan((#3)/(#2))}
+      \pgfmathsetmacro{\arcRad}{min(0.9, #2*0.35)}
+      \draw[line width=0.6pt, black] (\arcRad,0) arc (0:\hypAngle:\arcRad);
+      \node at ({0.5*\hypAngle}:{\arcRad + 0.38}) [fill=white, inner sep=1pt, font=\small\rmfamily] {\altlabel{#8}};
+    \fi
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------
+% 2. CIRCULAR SECTOR MACRO
+% Syntax: \altSector[scale]{radius}{angle_deg}{radius_label}{arc_label}{angle_label}{fill_color}
+% Example: \altSector{3}{60}{r = 3\text{ cm}}{s}{\theta}{black!10}
+% ---------------------------------------------------------
+\newcommand{\altSector}[7][1.0]{%
+  \begin{tikzpicture}[scale=#1, baseline={(0,0)}]
+    \if\relax\detokenize{#7}\relax
+      \draw[line width=1.1pt, black] (0,0) -- (#2,0) arc (0:#3:#2) -- cycle;
+    \else
+      \fill[#7] (0,0) -- (#2,0) arc (0:#3:#2) -- cycle;
+      \draw[line width=1.1pt, black] (0,0) -- (#2,0) arc (0:#3:#2) -- cycle;
+    \fi
+    
+    % Radius label on bottom edge
+    \if\relax\detokenize{#4}\relax\else
+      \node[below=2.5pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] at ({0.5*#2}, 0) {\altlabel{#4}};
+    \fi
+    
+    % Arc length label along outer curved boundary
+    \if\relax\detokenize{#5}\relax\else
+      \node[fill=white, inner sep=1.5pt, font=\small\rmfamily] at ({0.5*#3}:{1.18*#2}) {\altlabel{#5}};
+    \fi
+    
+    % Angle arc and label at vertex
+    \if\relax\detokenize{#6}\relax\else
+      \pgfmathsetmacro{\secArcRad}{min(0.7, #2*0.4)}
+      \draw[line width=0.6pt, black] (\secArcRad,0) arc (0:#3:\secArcRad);
+      \node[fill=white, inner sep=1pt, font=\small\rmfamily] at ({0.5*#3}:{\secArcRad + 0.32}) {\altlabel{#6}};
+    \fi
+    
+    % Vertex center point
+    \fill[black] (0,0) circle (1.5pt);
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------
+% 3. ANNULUS & CIRCLE MACROS
+% Syntax: \altAnnulus[scale]{r_inner}{r_outer}{inner_label}{outer_label}{fill_color}
+% Example: \altAnnulus{2}{4}{2\text{ m}}{4\text{ m}}{black!15}
+% ---------------------------------------------------------
+\newcommand{\altAnnulus}[6][1.0]{%
+  \begin{tikzpicture}[scale=#1, baseline={(0,0)}]
+    \if\relax\detokenize{#6}\relax
+      \fill[black!12, even odd rule] (0,0) circle (#3) (0,0) circle (#2);
+    \else
+      \fill[#6, even odd rule] (0,0) circle (#3) (0,0) circle (#2);
+    \fi
+    \draw[line width=1.1pt, black] (0,0) circle (#3);
+    \draw[line width=1.1pt, black] (0,0) circle (#2);
+    \fill[black] (0,0) circle (1.5pt);
+    
+    % Inner radius arrow (drawn at 145 degrees to avoid collision)
+    \if\relax\detokenize{#4}\relax\else
+      \draw[line width=0.7pt, -{Stealth[scale=0.8]}, black] (0,0) -- (145:#2)
+        node[midway, above left, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#4}};
+    \fi
+    
+    % Outer radius arrow (drawn at 35 degrees to avoid collision)
+    \if\relax\detokenize{#5}\relax\else
+      \draw[line width=0.7pt, -{Stealth[scale=0.8]}, black] (0,0) -- (35:#3)
+        node[midway, above right, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#5}};
+    \fi
+  \end{tikzpicture}%
+}
+
+% Simple Circle with radius
+% Syntax: \altCircle[scale]{radius}{radius_label}{center_label}{fill_color}
+\newcommand{\altCircle}[5][1.0]{%
+  \begin{tikzpicture}[scale=#1, baseline={(0,0)}]
+    \if\relax\detokenize{#5}\relax\else
+      \fill[#5] (0,0) circle (#2);
+    \fi
+    \draw[line width=1.1pt, black] (0,0) circle (#2);
+    \fill[black] (0,0) circle (1.5pt);
+    \if\relax\detokenize{#4}\relax
+      \node[below left=1pt, font=\small\rmfamily] at (0,0) {$O$};
+    \else
+      \node[below left=1pt, font=\small\rmfamily] at (0,0) {\altlabel{#4}};
+    \fi
+    \if\relax\detokenize{#3}\relax\else
+      \draw[line width=0.7pt, -{Stealth[scale=0.8]}, black] (0,0) -- (30:#2)
+        node[midway, above left=1pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#3}};
+    \fi
+  \end{tikzpicture}%
+}
+
+% Circle with Diameter Macro (supports 2, 3, or 4 brace args: {radius}{diam_label} or {radius}{angle_deg}{diam_label}{fill_color})
+% Syntax: \altCircleDiam[scale]{radius}{angle_deg}{diam_label}{fill_color}
+% Example: \altCircleDiam[0.85]{2}{125}{11.5\text{ m}}{}
+\NewDocumentCommand{\altCircleDiam}{O{1.0} m m g g}{%
+  \begin{tikzpicture}[scale=#1, baseline={(0,0)}]
+    \IfValueTF{#4}{%
+      \IfValueT{#5}{%
+        \if\relax\detokenize{#5}\relax\else
+          \fill[#5] (0,0) circle (#2);
+        \fi
+      }%
+      \draw[line width=1.1pt, black] (0,0) circle (#2);
+      \draw[dashed, line width=0.9pt, black] (#3:#2) -- ({#3+180}:#2);
+      \fill[black] (0,0) circle (1.8pt);
+      \if\relax\detokenize{#4}\relax\else
+        \node[above right=2.5pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] at (0,0) {\altlabel{#4}};
+      \fi
+    }{%
+      \draw[line width=1.1pt, black] (0,0) circle (#2);
+      \draw[dashed, line width=0.9pt, black] (125:#2) -- (305:#2);
+      \fill[black] (0,0) circle (1.8pt);
+      \if\relax\detokenize{#3}\relax\else
+        \node[above right=2.5pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] at (0,0) {\altlabel{#3}};
+      \fi
+    }%
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------
+% 4. SMART COLLISION-FREE DIMENSION LINES
+% Syntax: \altdimline[offset_pt]{(x1, y1)}{(x2, y2)}{label}
+% Example: \altdimline[12pt]{(0,0)}{(5,3)}{115\text{ m}}
+% ---------------------------------------------------------
+\newcommand{\altdimline}[4][10pt]{%
+  \draw[line width=0.5pt, draw=black!80, <->, >=Stealth] 
+    ($#2!#1!90:#3$) -- ($#3!#1!-90:#2$)
+    node[midway, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#4}};
+}
+
+% Horizontal dimension with extension ticks
+% Syntax: \altdimH[offset]{x1}{x2}{y}{label}
+\newcommand{\altdimH}[5][6pt]{%
+  \draw[line width=0.35pt, draw=black!50] (#2, #4) -- (#2, {#4 + #1});
+  \draw[line width=0.35pt, draw=black!50] (#3, #4) -- (#3, {#4 + #1});
+  \draw[line width=0.5pt, draw=black!80, <->, >=Stealth] (#2, {#4 + #1}) -- (#3, {#4 + #1})
+    node[midway, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#5}};
+}
+
+% Vertical dimension with extension ticks
+% Syntax: \altdimV[offset]{y1}{y2}{x}{label}
+\newcommand{\altdimV}[5][6pt]{%
+  \draw[line width=0.35pt, draw=black!50] (#4, #2) -- ({#4 + #1}, #2);
+  \draw[line width=0.35pt, draw=black!50] (#4, #3) -- ({#4 + #1}, #3);
+  \draw[line width=0.5pt, draw=black!80, <->, >=Stealth] ({#4 + #1}, #2) -- ({#4 + #1}, #3)
+    node[midway, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#5}};
+}
+
+% ---------------------------------------------------------
+% 5. 3D SOLIDS & COMPOSITE TRIGONOMETRY MACROS
+% ---------------------------------------------------------
+
+% Cylinder Macro
+% Syntax: \altCylinder[scale]{radius}{height}{radius_label}{height_label}
+% Example: \altCylinder[0.85]{2}{3.2}{8\text{ cm}}{15\text{ cm}}
+\newcommand{\altCylinder}[5][1.0]{%
+  \begin{tikzpicture}[scale=#1, baseline={(0,0)}]
+    \pgfmathsetmacro{\cylRy}{0.32*#2}
+    % Bottom back dashed arc
+    \draw[dashed, line width=0.8pt, black!60] (#2, 0) arc (0:180:{#2} and {\cylRy});
+    % Bottom front solid arc
+    \draw[line width=1.1pt, black] (-#2, 0) arc (180:360:{#2} and {\cylRy});
+    % Vertical walls
+    \draw[line width=1.1pt, black] (-#2, 0) -- (-#2, #3);
+    \draw[line width=1.1pt, black] (#2, 0) -- (#2, #3);
+    % Top ellipse
+    \draw[line width=1.1pt, black] (0, #3) ellipse ({#2} and {\cylRy});
+    % Top center dot and radius line (collision-free from bottom dashed arc)
+    \fill[black] (0, #3) circle (1.5pt);
+    \if\relax\detokenize{#4}\relax\else
+      \draw[dashed, line width=0.8pt, black] (0, #3) -- (#2, #3)
+        node[midway, above=2pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#4}};
+    \fi
+    % Offset vertical height dimension on right
+    \if\relax\detokenize{#5}\relax\else
+      \altdimV[0.45]{0}{#3}{#2}{#5}
+    \fi
+  \end{tikzpicture}%
+}
+
+% Triangular Prism Macro
+% Syntax: \altTriPrism[scale]{base}{height}{length}{base_lbl}{height_lbl}{length_lbl}{hyp_lbl}
+% Example: \altTriPrism[0.65]{3.2}{2.4}{3.8}{8\text{ cm}}{6\text{ cm}}{12\text{ cm}}{10\text{ cm}}
+\newcommand{\altTriPrism}[8][1.0]{%
+  \begin{tikzpicture}[scale=#1, baseline={(0,0)}]
+    \pgfmathsetmacro{\tpDx}{#4*0.65*cos(28)}
+    \pgfmathsetmacro{\tpDy}{#4*0.65*sin(28)}
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (#2, 0);
+    \coordinate (C) at (0, #3);
+    \coordinate (Ap) at (\tpDx, \tpDy);
+    \coordinate (Bp) at ({#2+\tpDx}, \tpDy);
+    \coordinate (Cp) at (\tpDx, {#3+\tpDy});
+    
+    % Hidden back edges
+    \draw[dashed, red!70!black, line width=0.8pt] (A) -- (Ap) -- (Bp);
+    \draw[dashed, red!70!black, line width=0.8pt] (Ap) -- (Cp);
+    
+    % Right-angle marker at front vertex A
+    \pgfmathsetmacro{\raSize}{min(0.35, min(#2*0.14, #3*0.14))}
+    \draw[line width=0.6pt, black] (0, \raSize) -- (\raSize, \raSize) -- (\raSize, 0);
+    
+    % Visible front face and receding edges
+    \draw[line width=1.1pt, black] (A) -- (B) -- (C) -- cycle;
+    \draw[line width=1.1pt, black] (B) -- (Bp) -- (Cp) -- (C);
+    
+    % Outer dimension labels
+    \if\relax\detokenize{#5}\relax\else
+      \path (A) -- (B) node[midway, below=3pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#5}};
+    \fi
+    \if\relax\detokenize{#6}\relax\else
+      \path (A) -- (C) node[midway, left=3pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#6}};
+    \fi
+    \if\relax\detokenize{#7}\relax\else
+      \path (B) -- (Bp) node[midway, below right=2pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#7}};
+    \fi
+    \if\relax\detokenize{#8}\relax\else
+      \path (Cp) -- (Bp) node[midway, above right=2pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#8}};
+    \fi
+  \end{tikzpicture}%
+}
+
+% Rectangular Prism / Box Macro
+% Syntax: \altRectPrism[scale]{width}{depth}{height}{w_lbl}{d_lbl}{h_lbl}
+% Example: \altRectPrism[0.75]{4}{2.5}{2.8}{10\text{ cm}}{6\text{ cm}}{7\text{ cm}}
+\newcommand{\altRectPrism}[7][1.0]{%
+  \begin{tikzpicture}[scale=#1, baseline={(0,0)}]
+    \pgfmathsetmacro{\rpDx}{#3*0.6*cos(32)}
+    \pgfmathsetmacro{\rpDy}{#3*0.6*sin(32)}
+    % Hidden back edges
+    \draw[dashed, black!55, line width=0.8pt] (0,0) -- (\rpDx, \rpDy);
+    \draw[dashed, black!55, line width=0.8pt] (\rpDx, \rpDy) -- ({#2+\rpDx}, \rpDy);
+    \draw[dashed, black!55, line width=0.8pt] (\rpDx, \rpDy) -- (\rpDx, {#4+\rpDy});
+    % Visible front and receding faces
+    \draw[line width=1.1pt, black] (0,0) rectangle (#2, #4);
+    \draw[line width=1.1pt, black] (0,#4) -- (\rpDx, {#4+\rpDy}) -- ({#2+\rpDx}, {#4+\rpDy}) -- (#2,#4);
+    \draw[line width=1.1pt, black] (#2,0) -- ({#2+\rpDx}, \rpDy) -- ({#2+\rpDx}, {#4+\rpDy});
+    % Dimension labels
+    \if\relax\detokenize{#5}\relax\else
+      \path (0,0) -- (#2,0) node[midway, below=3pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#5}};
+    \fi
+    \if\relax\detokenize{#6}\relax\else
+      \path (#2,0) -- ({#2+\rpDx}, \rpDy) node[midway, below right=2pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#6}};
+    \fi
+    \if\relax\detokenize{#7}\relax\else
+      \path ({#2+\rpDx}, \rpDy) -- ({#2+\rpDx}, {#4+\rpDy}) node[midway, right=3pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#7}};
+    \fi
+  \end{tikzpicture}%
+}
+
+% Nested / Double Right-Triangle Macro (supports up to 10 brace args + optional scale)
+% Syntax: \altNestedRightTriangles[scale]{b_inner}{b_outer}{height}{b_in_lbl}{b_out_lbl}{h_lbl}{hyp_in_lbl}{hyp_out_lbl}{ang_in_lbl}{ang_out_lbl}
+\newcommand{\altNestedRightTriangles}[7][1.0]{%
+  \def\altNRTscale{#1}%
+  \def\altNRTbin{#2}%
+  \def\altNRTbout{#3}%
+  \def\altNRTh{#4}%
+  \def\altNRTbinlbl{#5}%
+  \def\altNRTboutlbl{#6}%
+  \def\altNRThlbl{#7}%
+  \altNestedRightTrianglesCont
+}
+\NewDocumentCommand{\altNestedRightTrianglesCont}{g g g g g}{%
+  \begin{tikzpicture}[scale=\altNRTscale, baseline={(0,0)}]
+    \pgfmathsetmacro{\xOut}{max(\altNRTbin, \altNRTbout)}
+    \pgfmathsetmacro{\xIn}{min(\altNRTbin, \altNRTbout)}
+    \pgfmathsetmacro{\xMid}{\xOut - \xIn}
+    \coordinate (Aout) at (0, 0);
+    \coordinate (Ain) at (\xMid, 0);
+    \coordinate (B) at (\xOut, 0);
+    \coordinate (C) at (\xOut, \altNRTh);
+    
+    % Outer triangle and inner hypotenuse
+    \draw[line width=1.1pt, black] (Aout) -- (B) -- (C) -- (Aout);
+    \draw[line width=1.1pt, black] (Ain) -- (C);
+    
+    % Right-angle marker at B
+    \pgfmathsetmacro{\raSize}{min(0.38, min(\xIn*0.18, \altNRTh*0.15))}
+    \draw[line width=0.6pt, black] ($(B)+(-\raSize,0)$) -- ($(B)+(-\raSize,\raSize)$) -- ($(B)+(0,\raSize)$);
+    
+    % Inner base label
+    \expandafter\if\expandafter\relax\detokenize\expandafter{\altNRTbinlbl}\relax\else
+      \path (Ain) -- (B) node[midway, below=3pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{\altNRTbinlbl}};
+    \fi
+    
+    % Outer base label (offset below if inner base label is also shown)
+    \expandafter\if\expandafter\relax\detokenize\expandafter{\altNRTboutlbl}\relax\else
+      \expandafter\if\expandafter\relax\detokenize\expandafter{\altNRTbinlbl}\relax
+        \path (Aout) -- (B) node[midway, below=3pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{\altNRTboutlbl}};
+      \else
+        \altdimH[-0.55]{0}{\xOut}{0}{\altNRTboutlbl}
+      \fi
+    \fi
+    
+    % Vertical height label
+    \expandafter\if\expandafter\relax\detokenize\expandafter{\altNRThlbl}\relax\else
+      \path (B) -- (C) node[midway, right=3.5pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{\altNRThlbl}};
+    \fi
+    
+    % Inner hypotenuse label (#1)
+    \IfValueT{#1}{%
+      \if\relax\detokenize{#1}\relax\else
+        \path (Ain) -- (C) node[midway, above left=1.5pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#1}};
+      \fi
+    }%
+    
+    % Outer hypotenuse label (#2)
+    \IfValueT{#2}{%
+      \if\relax\detokenize{#2}\relax\else
+        \path (Aout) -- (C) node[midway, above left=2.5pt, fill=white, inner sep=1.5pt, font=\small\rmfamily] {\altlabel{#2}};
+      \fi
+    }%
+    
+    % Inner angle arc & label (#3) at Ain
+    \IfValueT{#3}{%
+      \if\relax\detokenize{#3}\relax\else
+        \pgfmathsetmacro{\angIn}{atan((\altNRTh)/(\xIn))}
+        \pgfmathsetmacro{\radIn}{min(0.65, \xIn*0.35)}
+        \draw[line width=0.6pt, black] ($(Ain)+(\radIn,0)$) arc (0:\angIn:\radIn);
+        \node at ($(Ain)+({0.5*\angIn}:{\radIn + 0.34})$) [fill=white, inner sep=1pt, font=\small\rmfamily] {\altlabel{#3}};
+      \fi
+    }%
+    
+    % Outer angle arc & label (#4) at Aout
+    \IfValueT{#4}{%
+      \if\relax\detokenize{#4}\relax\else
+        \pgfmathsetmacro{\angOut}{atan((\altNRTh)/(\xOut))}
+        \pgfmathsetmacro{\radOut}{min(0.75, \xMid*0.42)}
+        \draw[line width=0.6pt, black] ($(Aout)+(\radOut,0)$) arc (0:\angOut:\radOut);
+        \node at ($(Aout)+({0.5*\angOut}:{\radOut + 0.36})$) [fill=white, inner sep=1pt, font=\small\rmfamily] {\altlabel{#4}};
+      \fi
+    }%
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------
+% 6. STANDARD VCE SECTION DIVIDERS & TERMINATORS
+% ---------------------------------------------------------
+% Standard VCE section header style for all sections (A, B, C, D, etc.)
+% Syntax: \vcaasectionheader{Section A}{Multiple-choice questions}{8 marks}
+\providecommand{\vcaasectionheader}[3]{%
+  \par\addvspace{5mm}%
+  \noindent{\Large\sffamily\bfseries #1\if\relax\detokenize{#2}\relax\else\ --- #2\fi}%
+  \if\relax\detokenize{#3}\relax\else\hfill{\normalfont\normalsize\sffamily [#3]}\fi\par
+  \vspace{2.5mm}%
+  \noindent\rule{\linewidth}{0.5mm}\par
+  \vspace{6mm}%
+}
+
+% Standard VCE section terminator (e.g. End of Section A, End of Section B)
+\providecommand{\VCAAendsection}[1]{%
+  \par\vfill
+  \begin{flushright}
+  \begingroup
+  \sbox0{\textbf{\normalsize\sffamily End of Section #1}}%
+  \parbox{\wd0}{%
+    \hrule height 2.0pt\relax
+    \vspace{2mm}%
+    \noindent\usebox0%
+  }%
+  \endgroup
+  \end{flushright}
+  \clearpage
+}
+
+% Aliases for backward compatibility:
+\providecommand{\altsectionbanner}[3]{\vcaasectionheader{#1}{#2}{#3}}
+\providecommand{\generalsectionbanner}[3]{\vcaasectionheader{#1}{#2}{#3}}
+
+
+
+  \NewDocumentCommand{\altCartesianGrid}{O{0.65} O{0.65} m m m m m m g}{%
+    \begin{center}
+    \begin{tikzpicture}[x=#1cm, y=#2cm]
+      \pgfkeys{
+        /graphmaker/.cd,
+        xmin=#3, xmax=#4, ymin=#5, ymax=#6,
+        xstep=#7, ystep=#8,
+        show origin=true, origin label=$O$,
+        xticks={#9},
+        yticks={}
+      }
+      \graphmakerbackground
+      \graphmakerforeground
+    \end{tikzpicture}
+    \end{center}
+  }
+\else
+  % ==========================================
+  % LUAPDF VECTOR FALLBACK ENGINE (AI SANDBOX)
+  % ==========================================
+  \newlength{\coverlabelwidth}
+  \definecolor{brandorange}{HTML}{FFAD21}
+  \definecolor{branddarkblue}{HTML}{003172}
+  \definecolor{brandmedblue}{HTML}{004AAD}
+  \definecolor{branddot}{HTML}{0048A2}
+  \definecolor{logotextblue}{HTML}{004990}
+  \newcommand{\covertitlefont}{\sffamily\fontsize{26}{30}\selectfont}
+  \newcommand{\coversubtitlefont}{\sffamily\fontsize{16}{20}\selectfont}
+  \newcommand{\coverlogofont}{\sffamily\bfseries\fontsize{12}{10.2}\selectfont\color{logotextblue}}
+  \newcommand{\putatbp}[3]{\rlap{\kern #1bp\raise #2bp\hbox{#3}}}
+
+  \begin{luacode*}
+BANNER_PDF_STREAM = [[q 1.03514 0 0 1.03514 0 0 cm q 0 G 0 g 0.39851 w q q Q q Q q Q q Q q Q q Q q Q q Q 0.0 0.0 m 0.0 0.0 m 0.0 45.35448 l 509.38564 45.35448 l 509.38564 0.0 l h 509.38564 45.35448 m W n q 1 0.67844 0.12941 rg 1 0.67844 0.12941 RG 0.0 45.35448 m 297.8643 45.35448 l 338.65526 28.06557 l 0.0 28.06314 l h f 0 g 0 G Q q 0 0.2902 0.67844 rg 0 0.2902 0.67844 RG 404.8724 0.0 m 509.38564 0.0 l 509.38564 45.35448 l 450.19833 45.35448 l h f 0 g 0 G Q q 0 0.19217 0.44707 rg 0 0.19217 0.44707 RG 0 0.19217 0.44707 RG 0.14944 w 297.8643 45.35448 m 404.8724 0.0 l 450.19833 45.35448 l h B 0 g 0 G Q q 404.8724 0.0 m 509.38564 0.0 l 509.38564 45.35448 l 450.19833 45.35448 l h W n q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 509.38564 8.27002 m 514.74297 8.27002 m 514.74297 11.22882 512.34444 13.62735 509.38564 13.62735 c 506.42683 13.62735 504.0283 11.22882 504.0283 8.27002 c 504.0283 5.31122 506.42683 2.91269 509.38564 2.91269 c 512.34444 2.91269 514.74297 5.31122 514.74297 8.27002 c h 509.38564 8.27002 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 509.38564 22.27283 m 514.74297 22.27283 m 514.74297 25.23163 512.34444 27.63016 509.38564 27.63016 c 506.42683 27.63016 504.0283 25.23163 504.0283 22.27283 c 504.0283 19.31403 506.42683 16.91548 509.38564 16.91548 c 512.34444 16.91548 514.74297 19.31403 514.74297 22.27283 c h 509.38564 22.27283 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 509.38564 36.27562 m 514.74297 36.27562 m 514.74297 39.23442 512.34444 41.63297 509.38564 41.63297 c 506.42683 41.63297 504.0283 39.23442 504.0283 36.27562 c 504.0283 33.31683 506.42683 30.91829 509.38564 30.91829 c 512.34444 30.91829 514.74297 33.31683 514.74297 36.27562 c h 509.38564 36.27562 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 495.38283 8.27002 m 500.74017 8.27002 m 500.74017 11.22882 498.34163 13.62735 495.38283 13.62735 c 492.42403 13.62735 490.0255 11.22882 490.0255 8.27002 c 490.0255 5.31122 492.42403 2.91269 495.38283 2.91269 c 498.34163 2.91269 500.74017 5.31122 500.74017 8.27002 c h 495.38283 8.27002 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 495.38283 22.27283 m 500.74017 22.27283 m 500.74017 25.23163 498.34163 27.63016 495.38283 27.63016 c 492.42403 27.63016 490.0255 25.23163 490.0255 22.27283 c 490.0255 19.31403 492.42403 16.91548 495.38283 16.91548 c 498.34163 16.91548 500.74017 19.31403 500.74017 22.27283 c h 495.38283 22.27283 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 495.38283 36.27562 m 500.74017 36.27562 m 500.74017 39.23442 498.34163 41.63297 495.38283 41.63297 c 492.42403 41.63297 490.0255 39.23442 490.0255 36.27562 c 490.0255 33.31683 492.42403 30.91829 495.38283 30.91829 c 498.34163 30.91829 500.74017 33.31683 500.74017 36.27562 c h 495.38283 36.27562 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 481.38004 8.27002 m 486.73737 8.27002 m 486.73737 11.22882 484.33882 13.62735 481.38004 13.62735 c 478.42123 13.62735 476.02269 11.22882 476.02269 8.27002 c 476.02269 5.31122 478.42123 2.91269 481.38004 2.91269 c 484.33882 2.91269 486.73737 5.31122 486.73737 8.27002 c h 481.38004 8.27002 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 481.38004 22.27283 m 486.73737 22.27283 m 486.73737 25.23163 484.33882 27.63016 481.38004 27.63016 c 478.42123 27.63016 476.02269 25.23163 476.02269 22.27283 c 476.02269 19.31403 478.42123 16.91548 481.38004 16.91548 c 484.33882 16.91548 486.73737 19.31403 486.73737 22.27283 c h 481.38004 22.27283 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 481.38004 36.27562 m 486.73737 36.27562 m 486.73737 39.23442 484.33882 41.63297 481.38004 41.63297 c 478.42123 41.63297 476.02269 39.23442 476.02269 36.27562 c 476.02269 33.31683 478.42123 30.91829 481.38004 30.91829 c 484.33882 30.91829 486.73737 33.31683 486.73737 36.27562 c h 481.38004 36.27562 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 467.37723 8.27002 m 472.73456 8.27002 m 472.73456 11.22882 470.33603 13.62735 467.37723 13.62735 c 464.41843 13.62735 462.01988 11.22882 462.01988 8.27002 c 462.01988 5.31122 464.41843 2.91269 467.37723 2.91269 c 470.33603 2.91269 472.73456 5.31122 472.73456 8.27002 c h 467.37723 8.27002 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 467.37723 22.27283 m 472.73456 22.27283 m 472.73456 25.23163 470.33603 27.63016 467.37723 27.63016 c 464.41843 27.63016 462.01988 25.23163 462.01988 22.27283 c 462.01988 19.31403 464.41843 16.91548 467.37723 16.91548 c 470.33603 16.91548 472.73456 19.31403 472.73456 22.27283 c h 467.37723 22.27283 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 467.37723 36.27562 m 472.73456 36.27562 m 472.73456 39.23442 470.33603 41.63297 467.37723 41.63297 c 464.41843 41.63297 462.01988 39.23442 462.01988 36.27562 c 462.01988 33.31683 464.41843 30.91829 467.37723 30.91829 c 470.33603 30.91829 472.73456 33.31683 472.73456 36.27562 c h 467.37723 36.27562 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 453.37442 8.27002 m 458.73177 8.27002 m 458.73177 11.22882 456.33322 13.62735 453.37442 13.62735 c 450.41562 13.62735 448.01709 11.22882 448.01709 8.27002 c 448.01709 5.31122 450.41562 2.91269 453.37442 2.91269 c 456.33322 2.91269 458.73177 5.31122 458.73177 8.27002 c h 453.37442 8.27002 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 453.37442 22.27283 m 458.73177 22.27283 m 458.73177 25.23163 456.33322 27.63016 453.37442 27.63016 c 450.41562 27.63016 448.01709 25.23163 448.01709 22.27283 c 448.01709 19.31403 450.41562 16.91548 453.37442 16.91548 c 456.33322 16.91548 458.73177 19.31403 458.73177 22.27283 c h 453.37442 22.27283 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 453.37442 36.27562 m 458.73177 36.27562 m 458.73177 39.23442 456.33322 41.63297 453.37442 41.63297 c 450.41562 41.63297 448.01709 39.23442 448.01709 36.27562 c 448.01709 33.31683 450.41562 30.91829 453.37442 30.91829 c 456.33322 30.91829 458.73177 33.31683 458.73177 36.27562 c h 453.37442 36.27562 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 439.37163 8.27002 m 444.72896 8.27002 m 444.72896 11.22882 442.33041 13.62735 439.37163 13.62735 c 436.41283 13.62735 434.01428 11.22882 434.01428 8.27002 c 434.01428 5.31122 436.41283 2.91269 439.37163 2.91269 c 442.33041 2.91269 444.72896 5.31122 444.72896 8.27002 c h 439.37163 8.27002 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 439.37163 22.27283 m 444.72896 22.27283 m 444.72896 25.23163 442.33041 27.63016 439.37163 27.63016 c 436.41283 27.63016 434.01428 25.23163 434.01428 22.27283 c 434.01428 19.31403 436.41283 16.91548 439.37163 16.91548 c 442.33041 16.91548 444.72896 19.31403 444.72896 22.27283 c h 439.37163 22.27283 m f 0 g 0 G Q q 0 0.28235 0.63528 rg 0 0.28235 0.63528 RG 425.36882 8.27002 m 430.72615 8.27002 m 430.72615 11.22882 428.32762 13.62735 425.36882 13.62735 c 422.41002 13.62735 420.01147 11.22882 420.01147 8.27002 c 420.01147 5.31122 422.41002 2.91269 425.36882 2.91269 c 428.32762 2.91269 430.72615 5.31122 430.72615 8.27002 c h 425.36882 8.27002 m f 0 g 0 G Q Q Q n Q Q]]
+SHIELD_PDF_STREAM = [[ .09335 0 0 .09335 0 0 cm 1 0 0 1 -81.06 -197.734 cm q 0 G 0 g 0.39851 w q q 81.0596 570.40126 m 110.35547 545.41689 142.43248 525.54895 190.65251 525.54895 c 238.87553 525.54895 281.6928 539.86664 332.51794 539.86664 c 383.34052 539.86664 408.0926 533.76619 439.96808 518.81096 c 439.96808 369.09894 l 439.96808 296.71075 374.9524 197.7335 261.09343 197.7335 c 147.23708 197.7335 81.0596 296.63982 81.0596 369.23216 c h 0.0 0.325 0.604 rg f Q q 0.77255 0.60783 0.08235 rg 336.22864 616.78734 m 373.61761 616.78734 m 373.61761 628.50388 356.87827 638.00175 336.22864 638.00175 c 315.57901 638.00175 298.83966 628.50388 298.83966 616.78734 c 298.83966 605.07079 315.57901 595.57292 336.22864 595.57292 c 356.87827 595.57292 373.61761 605.07079 373.61761 616.78734 c h 336.22864 616.78734 m f Q q 0.77255 0.60783 0.08235 rg 248.13908 637.99916 m 234.78345 637.99916 222.43758 633.9551 215.75977 627.39229 c 212.47935 624.16818 210.75069 620.50706 210.75069 616.78445 c 210.75125 605.06985 227.49289 595.57101 248.13908 595.57101 c 255.61049 595.58655 262.90788 596.87427 269.07852 599.26418 c 259.10715 603.22276 253.15273 609.69174 253.12479 616.59703 c 253.15558 623.63438 259.34048 630.20792 269.62793 634.13899 c 263.33806 636.64835 255.82785 637.9979 248.13852 637.99951 c h f Q q 0.77255 0.60783 0.08235 rg 185.53046 637.55971 m 182.9956 637.84975 180.40755 637.998 177.81949 637.99962 c 164.13074 637.99962 151.47697 633.95555 144.6326 627.39273 c 141.27036 624.16864 139.49857 620.50752 139.49857 616.7849 c 139.49915 605.0703 156.65834 595.57147 177.81949 595.57147 c 183.21194 595.58182 188.54596 596.22377 193.46011 597.45255 c 177.48842 599.27403 165.8579 608.04097 165.82507 618.28465 c 165.84816 626.58867 173.55191 634.1236 185.52966 637.55942 c h f Q q 0 0.68234 0.93726 rg 95.5927 567.04523 m 120.29117 556.7553 160.02704 553.12419 187.86873 553.12419 c 220.48425 553.12419 293.66917 567.84154 328.14116 567.84154 c 362.61356 567.84154 389.26189 561.87474 423.60062 534.03264 c 379.88501 546.8849 363.53745 547.95369 331.05815 547.95369 c 298.58145 547.95369 225.16426 533.76619 189.99202 533.76619 c 154.81676 533.76619 123.79468 542.73216 95.5927 567.04523 c h f Q q q 342.92381 458.461 m 342.92381 449.11269 l 332.91501 449.11269 l 332.91501 388.52484 l 353.19948 383.81673 l 353.19948 364.12698 l 341.60027 364.12698 l 341.60027 347.09082 363.52316 327.50359 368.21484 327.50359 c 368.21484 332.04475 l 373.55229 335.95355 l 387.43918 335.95355 l 393.30692 331.71301 l 393.30692 301.48418 l 373.71666 301.48418 l 363.54869 301.48418 340.89134 308.59372 316.14226 308.59372 c 316.14226 351.33441 l 306.99463 353.27907 291.17476 353.82018 283.79317 353.82018 c 283.79317 363.00153 l 316.14226 363.00153 l 316.14226 367.64218 l 279.48471 367.64218 l 279.48471 388.52484 l 309.515 388.52484 l 309.515 442.48499 l 212.68353 442.48499 l 212.68353 388.52484 l 242.7134 388.52484 l 242.7134 367.64218 l 206.05585 367.64218 l 206.05585 363.00153 l 238.40494 363.00153 l 238.40494 353.82018 l 231.02335 353.82018 215.20348 353.27907 206.05585 351.33441 c 206.05585 308.59372 l 181.30678 308.59372 158.64943 301.48418 148.48146 301.48418 c 128.89119 301.48418 l 128.89119 331.71301 l 134.75893 335.95355 l 148.64581 335.95355 l 153.98369 332.04475 l 153.98369 327.50359 l 158.67496 327.50359 180.59785 347.09082 180.59785 364.12698 c 168.99863 364.12698 l 168.99863 383.81673 l 189.28354 388.52484 l 189.28354 449.11269 l 179.2743 449.11269 l 179.2743 458.461 l h 309.515 445.60052 m 309.515 449.11269 l 212.68353 449.11269 l 212.68353 445.60052 l h 0.827 0.690 0.075 rg f* Q Q q 172.64403 468.86989 m 349.5541 468.86989 l 349.5541 464.16177 l 172.64403 464.16177 l h 190.74333 489.22012 m 331.45477 489.22012 l 331.45477 482.82773 l 327.94304 482.82773 l 327.94304 474.30423 l 194.2555 474.30423 l 194.2555 482.82773 l 190.74333 482.82773 l h 0.890 0.765 0.294 rg f Q q 0.82745 0.6902 0.07451 rg 230.54152 305.92628 m 291.6566 305.92628 l 291.6566 289.68382 l 230.54152 289.68382 l h 234.94945 326.27608 m 287.24867 326.27608 l 287.24867 309.83507 l 234.94945 309.83507 l h 238.40494 347.09082 m 283.79317 347.09082 l 283.79317 330.71817 l 238.40494 330.71817 l h 242.7134 367.64218 m 279.48471 367.64218 l 279.48471 351.33441 l 242.7134 351.33441 l h f Q Q n Q 1 0 0 1 81.06 197.734 cm]]
+
+  function pdf_lit(s)
+    local n = node.new("whatsit", "pdf_literal")
+    n.mode = 0
+    n.data = s
+    node.write(n)
+  end
+
+  function draw_dn_circle(r_bp)
+    local k = 0.55228475 * r_bp
+    local s = string.format(
+      "q 0.298 0.329 0.314 rg 0 0 0 RG 0.9 w %.2f 0 m %.2f %.2f %.2f %.2f 0 %.2f c %.2f %.2f %.2f %.2f %.2f 0 c %.2f %.2f %.2f %.2f 0 %.2f c %.2f %.2f %.2f %.2f %.2f 0 c B Q",
+      r_bp, r_bp, k, k, r_bp, r_bp, -k, r_bp, -r_bp, k, -r_bp, -r_bp, -k, -k, -r_bp, -r_bp, k, -r_bp, r_bp, -k, r_bp
+    )
+    pdf_lit(s)
+  end
+
+  function render_banner(target_w_bp)
+    local sc = target_w_bp / 527.287
+    pdf_lit(string.format("q %.5f 0 0 %.5f 0 0 cm %s Q", sc, sc, BANNER_PDF_STREAM))
+  end
+
+  function render_shield(target_h_bp)
+    local sc = target_h_bp / 41.102
+    pdf_lit(string.format("q %.5f 0 0 %.5f 0 0 cm %s Q", sc, sc, SHIELD_PDF_STREAM))
+  end
+
+  function draw_cartesian_box(xmin, xmax, ymin, ymax, xstep, ystep, ux_cm, uy_cm)
+    local ux = ux_cm * 28.3464567
+    local uy = uy_cm * 28.3464567
+    local w = (xmax - xmin) * ux
+    local h = (ymax - ymin) * uy
+    local ox = -xmin * ux
+    local oy = -ymin * uy
+    local s = {"q"}
+    table.insert(s, "0.85 0.85 0.85 RG 0.25 w")
+    local mx = 0.5 * xstep
+    for x = xmin, xmax + 0.0001, mx do
+      local px = (x - xmin) * ux
+      table.insert(s, string.format("%.2f 0 m %.2f %.2f l S", px, px, h))
+    end
+    local my = 0.5 * ystep
+    for y = ymin, ymax + 0.0001, my do
+      local py = (y - ymin) * uy
+      table.insert(s, string.format("0 %.2f m %.2f %.2f l S", py, w, py))
+    end
+    table.insert(s, "0.70 0.70 0.70 RG 0.50 w")
+    for x = xmin, xmax + 0.0001, xstep do
+      local px = (x - xmin) * ux
+      table.insert(s, string.format("%.2f 0 m %.2f %.2f l S", px, px, h))
+    end
+    for y = ymin, ymax + 0.0001, ystep do
+      local py = (y - ymin) * uy
+      table.insert(s, string.format("0 %.2f m %.2f %.2f l S", py, w, py))
+    end
+    table.insert(s, "0 0 0 RG 0 0 0 rg 0.90 w")
+    if ymin <= 0 and ymax >= 0 then
+      table.insert(s, string.format("-4 %.2f m %.2f %.2f l S", oy, w + 8, oy))
+      table.insert(s, string.format("%.2f %.2f m %.2f %.2f l %.2f %.2f l h f", w+10, oy, w+4, oy+2.5, w+4, oy-2.5))
+      for x = xmin, xmax + 0.0001, xstep do
+        if math.abs(x) > 0.001 then
+          local px = (x - xmin) * ux
+          table.insert(s, string.format("%.2f %.2f m %.2f %.2f l S", px, oy - 2.5, px, oy + 2.5))
+        end
+      end
+    end
+    if xmin <= 0 and xmax >= 0 then
+      table.insert(s, string.format("%.2f -4 m %.2f %.2f l S", ox, ox, h + 8))
+      table.insert(s, string.format("%.2f %.2f m %.2f %.2f l %.2f %.2f l h f", ox, h+10, ox-2.5, h+4, ox+2.5, h+4))
+      for y = ymin, ymax + 0.0001, ystep do
+        if math.abs(y) > 0.001 then
+          local py = (y - ymin) * uy
+          table.insert(s, string.format("%.2f %.2f m %.2f %.2f l S", ox - 2.5, py, ox + 2.5, py))
+        end
+      end
+    end
+    table.insert(s, "Q")
+    pdf_lit(table.concat(s, " "))
+  end
+
+  function render_full_cartesian(xmin, xmax, ymin, ymax, xstep, ystep, ux_cm, uy_cm, xl, yl)
+    local ux = ux_cm * 28.3464567
+    local uy = uy_cm * 28.3464567
+    local ox = -xmin * ux
+    local oy = -ymin * uy
+    local w = (xmax - xmin) * ux
+    local h = (ymax - ymin) * uy
+    tex.sprint(string.format("\\hbox to %.2fbp{\\vbox to %.2fbp{\\vss\\hbox{", w + 20, h + 20))
+    tex.sprint(string.format("\\directlua{draw_cartesian_box(%g, %g, %g, %g, %g, %g, %g, %g)}", xmin, xmax, ymin, ymax, xstep, ystep, ux_cm, uy_cm))
+    tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\rmfamily\\scriptsize $O$}", ox - 9, oy - 9))
+    tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\rmfamily\\footnotesize %s}", w + 12, oy - 2.5, xl))
+    tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\rmfamily\\footnotesize %s}", ox - 3, h + 13, yl))
+    for x = xmin, xmax + 0.0001, xstep do
+      if math.abs(x) > 0.001 then
+        local px = (x - xmin) * ux
+        tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\hbox to 0pt{\\hss\\rmfamily\\scriptsize $%g$\\hss}}", px, oy - 10, x))
+      end
+    end
+    for y = ymin, ymax + 0.0001, ystep do
+      if math.abs(y) > 0.001 then
+        local py = (y - ymin) * uy
+        tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\hbox to 0pt{\\hss\\rmfamily\\scriptsize $%g$}}", ox - 4, py - 2.5, y))
+      end
+    end
+    tex.sprint("}\\vspace{6bp}}\\hss}")
+  end
+
+  function draw_right_tri(sc, b, h)
+    local u = sc * 28.3464567
+    local bw = b * u
+    local hw = h * u
+    local ra = math.min(0.4, math.min(b*0.15, h*0.15)) * u
+    local s = {"q 0 0 0 RG 1.1 w"}
+    table.insert(s, string.format("0 0 m %.2f 0 l %.2f %.2f l h S", bw, bw, hw))
+    table.insert(s, string.format("0.6 w %.2f 0 m %.2f %.2f l %.2f %.2f l S", bw - ra, bw - ra, ra, bw, ra))
+    local ang = math.atan2(h, b)
+    local ar = math.min(0.9, b*0.35) * u
+    local x1 = ar
+    local y1 = 0
+    local xm = ar * math.cos(ang/2)
+    local ym = ar * math.sin(ang/2)
+    local x2 = ar * math.cos(ang)
+    local y2 = ar * math.sin(ang)
+    table.insert(s, string.format("%.2f %.2f m %.2f %.2f l %.2f %.2f l S Q", x1, y1, xm, ym, x2, y2))
+    pdf_lit(table.concat(s, " "))
+  end
+
+  function render_full_right_tri(sc, b, h, blbl, hlbl, hyplbl, anglbl)
+    local u = sc * 28.3464567
+    local bw = b * u
+    local hw = h * u
+    tex.sprint(string.format("\\hbox to %.2fbp{\\vbox to %.2fbp{\\vss\\hbox{", bw + 36, hw + 22))
+    tex.sprint(string.format("\\directlua{draw_right_tri(%g, %g, %g)}", sc, b, h))
+    if blbl ~= "" then
+      tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\hbox to 0pt{\\hss\\rmfamily\\small $%s$\\hss}}", bw/2, -13, blbl))
+    end
+    if hlbl ~= "" then
+      tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\rmfamily\\small $%s$}", bw + 5, hw/2 - 3, hlbl))
+    end
+    if hyplbl ~= "" then
+      tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\hbox to 0pt{\\hss\\rmfamily\\small $%s$}}", bw/2 - 6, hw/2 + 4, hyplbl))
+    end
+    if anglbl ~= "" then
+      local ang = math.atan2(h, b)
+      local ar = (math.min(0.9, b*0.35) + 0.38) * u
+      tex.sprint(string.format("\\putatbp{%.2f}{%.2f}{\\hbox to 0pt{\\hss\\rmfamily\\small $%s$\\hss}}", ar*math.cos(ang/2), ar*math.sin(ang/2) - 3, anglbl))
+    end
+    tex.sprint("}\\vspace{12bp}}\\hss}")
+  end
+  \end{luacode*}
+
+  \makeatletter
+  \newcommand{\schoolbanner}{%
+    \noindent\hbox to \linewidth{\vbox to 45.35bp{\vss\directlua{render_banner(\strip@pt\linewidth * 0.996264)}}}%
+  }
+  \makeatother
+
+  \newcommand{\schoolshield}{%
+    \hbox to 45.35bp{\vbox to 54.8bp{\vss\directlua{render_shield(54.8)}}}%
+  }
+
+  \newcommand{\schoollogo}{%
+    \begin{tabular}{@{}c@{}}
+      \schoolshield \\[2.5mm]
+      {\coverlogofont \mbox{SANDRINGHAM}} \\[0.8mm]
+      {\coverlogofont \mbox{COLLEGE}}
+    \end{tabular}%
+  }
+
+  \newcommand{\BuildSchoolCover}[5]{%
+    \thispagestyle{empty}%
+    \schoolbanner\par
+    \nointerlineskip
+    \vspace*{4mm}%
+    \settowidth{\coverlabelwidth}{\coversubtitlefont Student Name\hspace{4mm}}%
+    \noindent\schoollogo\par
+    \vspace{0mm}%
+    \noindent\hfill
+    {\coversubtitlefont\begin{minipage}{0.6\linewidth}
+      \makebox[\coverlabelwidth][l]{Student Name}\hrulefill\par
+      \vspace{4mm}
+      \makebox[\coverlabelwidth][l]{Teacher Name}\hrulefill
+    \end{minipage}}\par
+    \vspace{25mm}%
+    {\covertitlefont #1\par}
+    \vspace{2mm}
+    {\coversubtitlefont #2\par}
+    \vspace{10mm}
+    \noindent\rule{\dimexpr\linewidth - 19.85mm\relax}{0.8pt}\par
+    \vspace{4mm}
+    \begin{coveritemize}
+      \item \sffamily Reading time is \textbf{#3}
+      \item \sffamily Writing time is \textbf{#4}
+    \end{coveritemize}
+    \vspace{4mm}
+    \noindent{\sffamily\large\bfseries Approved materials for this part}\par
+    \vspace{2mm}
+    \begin{coveritemize}
+      \item \sffamily Protractors, set squares, and aids for curve sketching
+      \item \sffamily One bound reference
+    \end{coveritemize}
+    \vspace{4mm}
+    \noindent{\sffamily\large\bfseries Materials supplied}\par
+    \vspace{2mm}
+    \begin{coveritemize}
+      \item \sffamily Question and Answer Book
+    \end{coveritemize}
+    \vspace{4mm}
+    \begin{list}{}{%
+      \setlength{\leftmargin}{0pt}\setlength{\rightmargin}{19.85mm}%
+      \setlength{\topsep}{0pt}\setlength{\parsep}{2mm}\setlength{\itemsep}{0pt}%
+    }
+      \item[] \sffamily Students are \textbf{not} permitted to bring mobile phones and/or any unauthorised electronic devices into the room.
+    \end{list}
+    \vspace{2mm}
+    \noindent\rule{\dimexpr\linewidth - 19.85mm\relax}{0.8pt}\par
+    \vspace{4mm}
+    \noindent\makebox[\dimexpr\linewidth - 19.85mm\relax][s]{\sffamily\large\bfseries Contents}\par
+    \vspace{4mm}
+    \noindent{\sffamily #5}\par
+    \clearpage
+  }
+
+  \newcommand{\vcaagraph}[6]{%
+    \vspace{0.2cm}
+    \begin{center}
+      \directlua{render_full_cartesian(#1, #2, #3, #4, 1, 1, 0.75, 0.75, [[\unexpanded{#5}]], [[\unexpanded{#6}]])}
+    \end{center}
+    \vspace{0.2cm}
+  }
+
+  \NewDocumentCommand{\altCartesianGrid}{O{0.65} O{0.65} m m m m m m g}{%
+    \vspace{0.2cm}
+    \begin{center}
+      \directlua{render_full_cartesian(#3, #4, #5, #6, #7, #8, #1, #2, "$x$", "$y$")}
+    \end{center}
+    \vspace{0.2cm}
+  }
+
+  \newcommand{\altRightTriangle}[8][1.0]{%
+    \directlua{render_full_right_tri(#1, #2, #3, [[\unexpanded{#4}]], [[\unexpanded{#5}]], [[\unexpanded{#6}]], [[\unexpanded{#8}]])}%
+  }
+\fi
+
+% ==========================================
+% HEADER/FOOTER SETUP FOR INNER PAGES
+% ==========================================
+\newif\ifhascover
+\hascovertrue
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[RO]{\vcaacontinues}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[RO]{\vcaacontinues}%
+}
+
+\fancyhead[C]{%
+  \ifnum\value{page}>1
+    \noindent\begin{minipage}{\textwidth}
+      \sffamily\small
+      \ifodd\value{page}
+        \the\year\ Sandringham College ALT \hfill Page \thepage\ of \pageref{LastExamPage}%
+      \else
+        Page \thepage\ of \pageref{LastExamPage} \hfill \the\year\ Sandringham College ALT%
+      \fi
+      \par\vspace{1.5mm}\hrule height 0.5pt
+    \end{minipage}%
+  \fi
+}
+
+% ==========================================
+% DOCUMENT CONTENT (AI EDITS BELOW THIS LINE)
+% ==========================================
+\begin{document}
+\BuildSchoolCover{Sandringham College ALT}{Sandringham College ALT}{15 minutes}{2 hours}{5 questions (26 marks)}
+
+\par\addvspace{\dimexpr \vcaaQtopgap - \baselineskip \relax}
+\noindent\begin{minipage}{\linewidth}
+\hrule height 0pt
+\firstquestion{1}{4}{%
+Expand and simplify the expressions below.%
+}
+
+\partquestion{%
+$4(5x + 1) + 3x(x + 2)$%
+}{1 mark}{
+    \sublines{3}
+}
+\end{minipage}\par
+\setQmark{1}
+
+\partquestion{%
+$2(3a - 4) - 5(a - 2)$%
+}{1 mark}{
+    \sublines{3}
+}
+\setQmark{1}
+
+\partquestion{%
+$(2x + 3)(x - 5)$%
+}{2 marks}{
+    \sublines{4}
+}
+\setQmark{1}
+
+\Qfinish
+
+\addvspace{6mm}
+
+\checkFirstPartSpace{71mm}
+
+\par\addvspace{\dimexpr \vcaaQtopgap - \baselineskip \relax}
+\noindent\begin{minipage}{\linewidth}
+\hrule height 0pt
+\examquestion{2}{6}{%
+Factorise the following algebraic expressions completely.%
+}
+
+\partquestion{%
+$12x^2y - 18xy^2$%
+}{2 marks}{
+    \sublines{3}
+}
+\end{minipage}\par
+\setQmark{2}
+
+\partquestion{%
+$x^2 + 7x + 12$%
+}{2 marks}{
+    \sublines{3}
+}
+\setQmark{2}
+
+\partquestion{%
+$4x^2 - 49$%
+}{2 marks}{
+    \sublines{3}
+}
+\setQmark{2}
+
+\Qfinish
+
+\addvspace{6mm}
+
+\checkFirstPartSpace{80mm}
+
+\par\addvspace{\dimexpr \vcaaQtopgap - \baselineskip \relax}
+\noindent\begin{minipage}{\linewidth}
+\hrule height 0pt
+\examquestion{3}{5}{%
+Solve the following algebraic equations for $x$.%
+}
+
+\partquestion{%
+$3(2x - 1) = 4x + 9$%
+}{2 marks}{
+    \sublines{4}
+}
+\end{minipage}\par
+\setQmark{3}
+
+\partquestion{%
+$\dfrac{2x - 1}{3} - \dfrac{x + 2}{4} = 2$%
+}{3 marks}{
+    \sublines{5}
+}
+\setQmark{3}
+
+\Qfinish
+
+\addvspace{6mm}
+
+\checkFirstPartSpace{80mm}
+
+\par\addvspace{\dimexpr \vcaaQtopgap - \baselineskip \relax}
+\noindent\begin{minipage}{\linewidth}
+\hrule height 0pt
+\examquestion{4}{5}{%
+Consider the linear equation $3x + 2y = 12$.%
+}
+
+\partquestion{%
+Find the $x$-intercept and $y$-intercept of the line.%
+}{2 marks}{
+    \sublines{4}
+}
+\end{minipage}\par
+\setQmark{4}
+
+\partquestion{%
+State the gradient of the line in exact fractional form.%
+}{1 mark}{
+    \sublines{3}
+}
+\setQmark{4}
+
+\partquestion{%
+Sketch the line on the Cartesian plane provided below, clearly labelling all axial intercepts.%
+}{2 marks}{
+    \vcaagraph{-4}{6}{-2}{8}{$x$}{$y$}
+    \vcaagraph{-2}{2}{-2}{2}{$x$}{$y$}
+}
+\setQmark{4}
+
+\Qfinish
+
+\addvspace{6mm}
+
+\checkFirstPartSpace{80mm}
+
+\par\addvspace{\dimexpr \vcaaQtopgap - \baselineskip \relax}
+\noindent\begin{minipage}{\linewidth}
+\hrule height 0pt
+\examquestion{5}{6}{%
+A rectangular garden has a length of $(2x + 3)\text{ metres}$ and a width of $(x - 1)\text{ metres}$.%
+}
+
+\partquestion{%
+Write an expression for the perimeter of the garden in terms of $x$ in simplest expanded form.%
+}{2 marks}{
+    \sublines{3}
+}
+\end{minipage}\par
+\setQmark{5}
+
+\partquestion{%
+Show that the area of the garden is given by $A = 2x^2 + x - 3$.%
+}{2 marks}{
+    \sublines{4}
+}
+\setQmark{5}
+
+\partquestion{%
+Given that the area of the garden is $52\text{ m}^2$, solve for $x$ and determine the actual dimensions of the garden.%
+}{2 marks}{
+    \sublines{5}
+}
+\setQmark{5}
+
+\Qfinish
+
+\addvspace{6mm}
+
+\VCAAend
+
+\label{LastExamPage}
+
+\end{document}

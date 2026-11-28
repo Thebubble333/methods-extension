@@ -1,0 +1,80 @@
+{
+ "number": 1,
+ "slug": "ch01",
+ "short_title": "Chapter 1 Extension",
+ "heading": "Chapter 1 Extension: Functions and Graphs",
+ "subtitle": "Year 12 Mathematical Methods. Work through the skills alongside Jacaranda Chapter 1.",
+ "textbook": "Jacaranda",
+ "storage_key": "ch1ext",
+ "file_prefix": "12MM_Ch01_Extension",
+ "pdf_student": "12MM_Ch01_Extension_Notes.pdf",
+ "pdf_solutions": "12MM_Ch01_Extension_Worked_Solutions.pdf",
+ "latex_files": [
+  "b0",
+  "b1",
+  "b2",
+  "b3",
+  "b4"
+ ],
+ "skills_files": [
+  "b1",
+  "b2",
+  "b3"
+ ],
+ "back_file": "b4",
+ "groups": [
+  {
+   "name": "Linear systems and quadratics",
+   "sections": "Jacaranda 1.2&ndash;1.4",
+   "views": [
+    "skill-1",
+    "skill-2",
+    "skill-3",
+    "skill-4"
+   ]
+  },
+  {
+   "name": "Polynomials",
+   "sections": "Jacaranda 1.5&ndash;1.6",
+   "views": [
+    "skill-5",
+    "skill-6",
+    "skill-7"
+   ]
+  },
+  {
+   "name": "Other functions and combinations",
+   "sections": "Jacaranda 1.7&ndash;1.8",
+   "views": [
+    "skill-8",
+    "skill-9",
+    "skill-10"
+   ]
+  },
+  {
+   "name": "Modelling",
+   "sections": "Jacaranda 1.9",
+   "views": [
+    "skill-11"
+   ]
+  },
+  {
+   "name": "Exam practice",
+   "sections": "Tech-active",
+   "views": [
+    "mcq",
+    "summary"
+   ]
+  }
+ ],
+ "notes": {
+  "skill-3": [
+   "Question 3, in Skill 4, practises this skill.",
+   "skill-4-practise"
+  ],
+  "skill-8": [
+   "MCQ 4 in the exam practice practises this skill.",
+   "mcq"
+  ]
+ }
+}
