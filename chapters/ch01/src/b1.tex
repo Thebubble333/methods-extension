@@ -136,62 +136,16 @@ where $k, m \in \mathbb{R}$.}\label{q2}
    Solution set: $\{(t - 1,\; 3 - 2t,\; t) : t \in \mathbb{R}\}$.}
 
 % ==============================================================================
-% SKILL 3: WHEN THE x^2 COEFFICIENT CAN BE 0
-% ==============================================================================
-\newpage\label{sk3}
-\NotesSectionHeading{Skill 3: When the $x^2$ coefficient can be $0$ (1.4)}
-
-\KeyIdea{The discriminant only works for a quadratic, so the $x^2$ term must really be there.\par\vspace{1.2mm}
-If the $x^2$ coefficient contains $k$, one value of $k$ turns the equation into a \textbf{straight line}.\par\vspace{1.2mm}
-Always check that value of $k$ separately, before using $\Delta$.}
-
-\WorkedModelBox{Example 3}{%
-  \setlength{\baselineskip}{1.2\baselineskip}%
-  Consider the equation
-  \[ (k - 2)x^2 + 4x + 1 = 0 \]
-  where $k \in \mathbb{R}$.\par\vspace{1mm}
-  Find the values of $k$ for which the equation has exactly one real solution.
-}
-
-\begin{MethodTable}
-  \MethodHead{STEPS}{EXAMPLE 3 WORKING}
-  \MethodRow{1}{Check when the $x^2$ coefficient is $0$}{%
-    Find the value of $k$ that makes the $x^2$ coefficient $0$.\par
-    The equation becomes linear.\par
-    A linear equation $bx + c = 0$ with $b \neq 0$ has exactly one solution.}{%
-    $k - 2 = 0$, so $k = 2$.\par
-    The equation becomes $4x + 1 = 0$, so $x = -\frac{1}{4}$.\par
-    That is exactly one solution, so $k = 2$ \textbf{works}.}
-  \MethodRow{2}{Use the discriminant for every other $k$}{%
-    For every other $k$ the equation is a quadratic.\par
-    One solution means $\Delta = 0$.}{%
-    \vspace{-3mm}\[ \begin{aligned}
-      \Delta &= 4^2 - 4(k - 2)(1) \\
-      &= 24 - 4k
-    \end{aligned} \]
-    $24 - 4k = 0$, so $k = 6$.}
-  \MethodRow{3}{Combine the cases}{%
-    Give every value from Steps 1 and 2.}{%
-    $k \in \{2, 6\}$}
-\end{MethodTable}
-
-\WatchOut[Watch out --- the missing case]{%
-  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
-  The most common answer to Example 3 is $k = 6$ only.\par
-  That misses $k = 2$, where the equation is a straight line with exactly one solution.\par
-  The same check matters for ``$\Delta < 0$'' questions: at $k = 2$ the graph is a line, which always crosses the $x$-axis.}
-
-% ==============================================================================
 % SKILL 4: POINTS COMMON TO EVERY GRAPH IN A FAMILY
 % ==============================================================================
-\newpage\label{sk4}
-\NotesSectionHeading{Skill 4: Points common to every graph in a family (1.4)}
+\newpage\label{sk3}
+\NotesSectionHeading{Skill 3: Points common to every graph in a family (1.4)}
 
 \KeyIdea{A point that lies on \textbf{every} graph in a family must lie on any two of them.\par\vspace{1.2mm}
 So pick two easy graphs from the family and find where they meet.\par\vspace{1.2mm}
 Then check that those points really work for every value of $k$.}
 
-\WorkedModelBox{Example 4}{%
+\WorkedModelBox{Example 3}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
   Consider the family of graphs
   \[ y = (k + 1)x^2 - kx + 1 \]
@@ -200,7 +154,7 @@ Then check that those points really work for every value of $k$.}
 }
 
 \begin{MethodTable}
-  \MethodHead{STEPS}{EXAMPLE 4 WORKING}
+  \MethodHead{STEPS}{EXAMPLE 3 WORKING}
   \MethodRow{1}{Pick two easy values of $k$}{%
     Choose values that make the rule simple.\par
     $k = 0$ is often easy.\par
@@ -232,10 +186,10 @@ Then check that those points really work for every value of $k$.}
   If a question asks you to ``show'' there is a common point, Step 3 is the working that earns the marks.}
 
 % ------------------------------------------------------------------------------
-% QUESTION 3 (SKILLS 3 AND 4)
+% QUESTION 3
 % ------------------------------------------------------------------------------
 \newpage
-\NotesSectionHeading{Skills 3 and 4: Question}
+\NotesSectionHeading{Skill 3: Question}
 
 \Question{3}{8 marks}{Tech-free}{%
 For each $k \in \mathbb{R}$, define the function $f_k : \mathbb{R} \to \mathbb{R}$ by
@@ -247,8 +201,8 @@ For each $k \in \mathbb{R}$, define the function $f_k : \mathbb{R} \to \mathbb{R
    Check: $f_k(1) = (k - 1) - 2k + (k + 2) = 1$ for every $k$. So every graph passes through $(1, 1)$, and no other point.}
 
 \Part{b.}{Find \textbf{all} values of $k$ for which the equation $f_k(x) = 0$ has exactly one real solution.}{2 marks}{5}
-  {\textbf{Skill 3, Step 1:} $k = 1$ makes the $x^2$ coefficient $0$: $-2x + 3 = 0$, so $x = \frac{3}{2}$. One solution, so $k = 1$ works.\newline
-   \textbf{Step 2} ($k \neq 1$): $\Delta = (-2k)^2 - 4(k - 1)(k + 2) = -4(k - 2)$. \ $\Delta = 0 \implies k = 2$.\newline
+  {\textbf{Leading coefficient first (Skill 1, Watch out):} $k = 1$ makes the $x^2$ coefficient $0$: $-2x + 3 = 0$, so $x = \frac{3}{2}$. One solution, so $k = 1$ works.\newline
+   \textbf{Discriminant} ($k \neq 1$): $\Delta = (-2k)^2 - 4(k - 1)(k + 2) = -4(k - 2)$. \ $\Delta = 0 \implies k = 2$.\newline
    $k \in \{1, 2\}$}
 
 \Part{c.}{Find all values of $k$ for which $f_k(x) > 0$ for all $x \in \mathbb{R}$.}{2 marks}{5}

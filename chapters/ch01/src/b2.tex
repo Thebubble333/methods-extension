@@ -1,8 +1,8 @@
 % ==============================================================================
 % SKILL 5: REPEATED ROOTS AND THE SHAPE AT EACH x-INTERCEPT
 % ==============================================================================
-\newpage\label{sk5}
-\NotesSectionHeading{Skill 5: Repeated roots and counting $x$-intercepts (1.5--1.6)}
+\newpage\label{sk4}
+\NotesSectionHeading{Skill 4: Repeated roots and counting $x$-intercepts (1.5--1.6)}
 
 \KeyIdea{A degree-$n$ polynomial has \textbf{at most} $n$ different $x$-intercepts.\par\vspace{1.2mm}
 It has fewer when two factors give the \textbf{same} root, or when a factor has no real roots.\par\vspace{1.2mm}
@@ -27,7 +27,7 @@ The power of a repeated factor tells you what the graph does at that intercept.}
   \textbf{Odd power:} the factor changes sign, so the graph \textbf{crosses} the $x$-axis.\par
   \textbf{Even power:} the factor does not change sign, so the graph \textbf{touches} the $x$-axis and turns back.}
 
-\WorkedModelBox{Example 5}{%
+\WorkedModelBox{Example 4}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
   Consider the family of functions $p_k : \mathbb{R} \to \mathbb{R}$,
   \[ p_k(x) = (x^2 - k)(x - 2)(x - k) \]
@@ -39,7 +39,7 @@ The power of a repeated factor tells you what the graph does at that intercept.}
 }
 
 \begin{MethodTable}
-  \MethodHead{STEPS}{EXAMPLE 5 WORKING}
+  \MethodHead{STEPS}{EXAMPLE 4 WORKING}
   \MethodRow{1}{List the possible roots}{%
     Use the null factor law on each factor.\par
     Check whether each factor gives real roots.}{%
@@ -110,8 +110,8 @@ where $a \in \mathbb{R}$.}\label{q4}
 % ==============================================================================
 % SKILL 6: QUADRATICS IN x^2
 % ==============================================================================
-\newpage\label{sk6}
-\NotesSectionHeading{Skill 6: Equations like $x^4 + bx^2 + c = 0$ (1.6)}
+\newpage\label{sk5}
+\NotesSectionHeading{Skill 5: Equations like $x^4 + bx^2 + c = 0$ (1.6)}
 
 \KeyIdea{Substitute $u = x^2$ to turn the equation into a quadratic in $u$.\par\vspace{1.2mm}
 But $x^2$ can never be negative, so only $u$-roots that are $\ge 0$ give real $x$-values.\par\vspace{1.2mm}
@@ -123,37 +123,54 @@ So you need the \textbf{signs} of the $u$-roots, not just how many there are.}
   Product positive: the roots have the \textbf{same sign}. Then a positive sum means both are positive, and a negative sum means both are negative.\par
   Product negative: one root is positive and one is negative.}
 
-\WorkedModelBox{Example 6}{%
+\WorkedModelBox{Example 5}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
-  Find the number of distinct $x$-intercepts of the graph of
-  \[ y = x^4 - 5x^2 + 4. \]
+  Consider the equation
+  \[ x^4 + kx^2 + 4 = 0 \]
+  where $k \in \mathbb{R}$.\par\vspace{1mm}
+  Find the values of $k$ for which the equation has
+  \QPart{a.}{four distinct real solutions}
+  \QPart{b.}{exactly two distinct real solutions}
+  \QPart{c.}{no real solutions.}
 }
 
 \begin{MethodTable}
-  \MethodHead{STEPS}{EXAMPLE 6 WORKING}
+  \MethodHead{STEPS}{EXAMPLE 5 WORKING}
   \MethodRow{1}{Substitute $u = x^2$}{%
     Write the equation as a quadratic in $u$.}{%
-    $x^4 - 5x^2 + 4 = 0$ becomes $u^2 - 5u + 4 = 0$.}
+    $x^4 + kx^2 + 4 = 0$ becomes $u^2 + ku + 4 = 0$.}
   \MethodRow{2}{Count the $u$-roots}{%
-    Use the discriminant $\Delta_u$.}{%
-    $\Delta_u = (-5)^2 - 4(1)(4) = 9 > 0$, so there are two different $u$-roots.}
+    Use the discriminant $\Delta_u$.\par
+    Find where it is positive, zero and negative.}{%
+    $\Delta_u = k^2 - 4(1)(4) = k^2 - 16 = (k - 4)(k + 4)$.\par
+    $\Delta_u > 0$ when $k < -4$ or $k > 4$.\par
+    $\Delta_u = 0$ when $k = \pm 4$.\par
+    $\Delta_u < 0$ when $-4 < k < 4$: no $u$-roots, so no solutions.}
   \MethodRow{3}{Find the signs of the $u$-roots}{%
     Product $u_1u_2 = c$.\par
     Sum $u_1 + u_2 = -b$.}{%
-    Product $= 4 > 0$: same sign.\par
-    Sum $= 5 > 0$: both $u$-roots are positive.}
+    Product $= 4 > 0$: the $u$-roots have the same sign, and neither is $0$.\par
+    Sum $= -k$.\par
+    $k \le -4$: sum $> 0$, so the $u$-roots are positive.\par
+    $k \ge 4$: sum $< 0$, so the $u$-roots are negative.}
   \MethodRow{4}{Convert back to $x$}{%
     Each $u > 0$ gives two $x$-values, $x = \pm\sqrt{u}$.\par
     $u = 0$ gives one, $x = 0$.\par
     Each $u < 0$ gives none.}{%
-    Two positive $u$-roots give \textbf{4} $x$-intercepts.\par
-    Check: $(u - 1)(u - 4) = 0$, so $u = 1, 4$ and $x = \pm 1, \pm 2$.}
+    $k < -4$: two different positive $u$-roots, so \textbf{4} solutions.\par
+    $k = -4$: $(u - 2)^2 = 0$, so $u = 2$ and $x = \pm\sqrt{2}$: \textbf{2} solutions.\par
+    $k \ge 4$: negative $u$-roots only, so \textbf{0} solutions.}
+  \MethodRow{5}{Collect the answers}{%
+    Combine the cases from Steps 2 and 4.}{%
+    \textbf{a.} \ $k < -4$ \qquad \textbf{b.} \ $k = -4$ \qquad \textbf{c.} \ $k > -4$}
 \end{MethodTable}
 
 \WatchOut[Watch out --- $\Delta_u > 0$ is not enough]{%
   \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
-  Two $u$-roots do not always mean four $x$-intercepts.\par
-  For $y = x^4 + 2x^2 - 3$: $(u + 3)(u - 1) = 0$, but $u = -3$ gives no real $x$. There are only \textbf{2} intercepts, $x = \pm 1$.}
+  Two $u$-roots do not always mean four $x$-solutions.\par
+  In Example 5, $k = 5$ gives $\Delta_u = 9 > 0$.\par
+  But $u^2 + 5u + 4 = (u + 1)(u + 4)$, so $u = -1$ or $u = -4$.\par
+  Neither is a value of $x^2$, so there are \textbf{no} solutions at all.}
 
 \NotesSubHeading{Summary table (use it to check your reasoning, not to memorise)}
 \input{u_table.tex}
@@ -194,69 +211,89 @@ Find the values of $k \in \mathbb{R}$ for which the equation
 has two distinct real solutions.\par
 ($x^{\frac{1}{3}}$ is the cube root of $x$, so it is defined for all real $x$.)}\label{q6}
 
-\Part{}{Let $u = x^{\frac{1}{3}}$. Explain how this substitution is different from $u = x^2$ in Skill 6, and answer the question.}{2 marks}{5}
+\Part{}{Let $u = x^{\frac{1}{3}}$. Explain how this substitution is different from $u = x^2$ in Skill 5, and answer the question.}{2 marks}{5}
   {Unlike $u = x^2$, the cube root can be negative: every real $u$ gives exactly one $x = u^3$.\newline
    So two different real $u$-roots give two solutions: $\Delta_u = k^2 - 4 > 0$, so $k \in (-\infty, -2) \cup (2, \infty)$.}
 
 % ==============================================================================
 % SKILL 7: FACTOR AND REMAINDER THEOREMS WITH UNKNOWN CONSTANTS
 % ==============================================================================
-\newpage\label{sk7}
-\NotesSectionHeading{Skill 7: Factor and remainder theorems with unknowns (1.5)}
+\newpage\label{sk6}
+\NotesSectionHeading{Skill 6: A factor that works for every $k$ (1.5)}
 
-\KeyIdea{If $(x - a)$ is a factor of $P(x)$, then $P(a) = 0$.\par\vspace{1.2mm}
-The remainder when $P(x)$ is divided by $(x - a)$ is $P(a)$.\par\vspace{1.2mm}
-Each fact gives you one equation. Two unknowns need two equations.}
+\KeyIdea{If $P(a) = 0$ for \textbf{every} value of $k$, then $(x - a)$ is a factor of every polynomial in the family.\par\vspace{1.2mm}
+Find that factor first. What is left is a quadratic, and you can count its roots with $\Delta$.\par\vspace{1.2mm}
+When you count \textbf{distinct} solutions, check whether the quadratic can share the root $x = a$.}
 
-\WorkedModelBox{Example 7}{%
+\WorkedModelBox{Example 6}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
-  Let $P(x) = 2x^3 + ax^2 + bx - 4$, where $a, b \in \mathbb{R}$.\par
-  $(x - 2)$ is a factor of $P(x)$, and the remainder when $P(x)$ is divided by $(x + 1)$ is $-6$.
-  \QPart{a.}{Find the values of $a$ and $b$.}
-  \QPart{b.}{Hence factorise $P(x)$.}
+  Let $P(x) = x^3 + (k - 2)x^2 - kx - 2k$, where $k \in \mathbb{R}$.\par\vspace{1mm}
+  Find the values of $k$ for which the equation $P(x) = 0$ has
+  \QPart{a.}{exactly one real solution}
+  \QPart{b.}{exactly two distinct real solutions}
+  \QPart{c.}{three distinct real solutions.}
 }
 
 \begin{MethodTable}
-  \MethodHead{STEPS}{EXAMPLE 7 WORKING}
-  \MethodRow{1}{Use the factor theorem}{%
-    $(x - a)$ is a factor, so $P(a) = 0$.}{%
-    $P(2) = 16 + 4a + 2b - 4 = 0$\par
-    $2a + b = -6$}
-  \MethodRow{2}{Use the remainder theorem}{%
-    Dividing by $(x - c)$ leaves remainder $P(c)$.\par
-    Dividing by $(x + 1)$ means $c = -1$.}{%
-    $P(-1) = -2 + a - b - 4 = -6$\par
-    $a - b = 0$}
-  \MethodRow{3}{Solve simultaneously}{%
-    Solve the two equations from Steps 1 and 2.}{%
-    Adding: $3a = -6$, so $a = -2$ and $b = -2$.}
-  \MethodRow{4}{Factorise using the known factor}{%
-    Divide by the known factor, or compare coefficients.}{%
-    $P(x) = 2x^3 - 2x^2 - 2x - 4 = 2(x - 2)(x^2 + x + 1)$}
+  \MethodHead{STEPS}{EXAMPLE 6 WORKING}
+  \MethodRow{1}{Find a root that works for every $k$}{%
+    Write out $P(x)$ for two easy values of $k$.\par
+    Look for a root they share.\par
+    Then check it for every $k$.}{%
+    $k = 0$: \ $x^3 - 2x^2 = x^2(x - 2)$\par
+    $k = 1$: \ $x^3 - x^2 - x - 2 = (x - 2)(x^2 + x + 1)$\par
+    Shared root: $x = 2$.\par
+    Check: $P(2) = 8 + 4(k - 2) - 2k - 2k = 0$ for every $k$.}
+  \MethodRow{2}{Factorise}{%
+    Divide by the factor, or compare coefficients.}{%
+    $P(x) = (x - 2)(x^2 + kx + k)$}
+  \MethodRow{3}{Count the roots of the quadratic}{%
+    Use the discriminant of the quadratic factor.}{%
+    $\Delta = k^2 - 4k = k(k - 4)$\par
+    $\Delta < 0$ for $0 < k < 4$.\par
+    $\Delta = 0$ for $k = 0$ or $k = 4$.\par
+    $\Delta > 0$ for $k < 0$ or $k > 4$.}
+  \MethodRow{4}{Check for a shared root}{%
+    Substitute the known root into the quadratic.\par
+    If it gives $0$, the known root is repeated.}{%
+    $2^2 + 2k + k = 0$, so $k = -\frac{4}{3}$.\par
+    Then $P(x) = (x - 2)^2\left(x + \frac{2}{3}\right)$: only \textbf{2} distinct solutions.}
+  \MethodRow{5}{Collect the cases}{%
+    Count the distinct solutions in each case.}{%
+    $0 < k < 4$: only $x = 2$, so \textbf{1}.\par
+    $k = 0$: $x^2(x - 2)$, so \textbf{2}. \ $k = 4$: $(x - 2)(x + 2)^2$, so \textbf{2}.\par
+    \textbf{a.} \ $0 < k < 4$\par
+    \textbf{b.} \ $k \in \left\{-\frac{4}{3}, 0, 4\right\}$\par
+    \textbf{c.} \ $k \in (-\infty, 0) \cup (4, \infty)$, \ $k \neq -\frac{4}{3}$}
 \end{MethodTable}
 
-\WatchOut[Watch out --- two common slips]{%
+\WatchOut[Watch out --- ``exactly two'' means a repeated root]{%
   \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
-  Dividing by $(x + 1)$ means substituting $x = -1$, not $x = 1$.\par
-  If the coefficients of $P(x)$ contain a parameter $k$, look for a root that works for \textbf{every} $k$.\par
-  Use the same trick as Skill 4: write out $P(x)$ for two easy values of $k$, and find a root they share.}
+  A cubic has three roots when you count repeats, and non-real roots come in pairs.\par
+  So if a cubic has exactly two distinct real solutions, one of them must be \textbf{repeated}.\par
+  There are two ways this can happen: the quadratic factor has $\Delta = 0$ (Step 3), or it shares the known root (Step 4).\par
+  Students often find the first way and miss the second.}
 
 % ------------------------------------------------------------------------------
 % QUESTIONS 7 AND 8
 % ------------------------------------------------------------------------------
-\Question{7}{4 marks}{Tech-free}{%
-Let $P(x) = x^3 + ax^2 + bx - 6$, where $a, b \in \mathbb{R}$.\par
-$(x - 2)$ is a factor of $P(x)$, and the remainder when $P(x)$ is divided by $(x + 1)$ is $-12$.}\label{q7}
+\Question{7}{5 marks}{Tech-free}{%
+Let $P(x) = x^3 + ax + b$, where $a, b \in \mathbb{R}$.\par
+$(x - 1)^2$ is a factor of $P(x)$.}\label{q7}
 
-\Part{a.}{Find the values of $a$ and $b$.}{2 marks}{5}
-  {$P(2) = 0$: \ $8 + 4a + 2b - 6 = 0$, so $2a + b = -1$.\newline
-   $P(-1) = -12$: \ $-1 + a - b - 6 = -12$, so $a - b = -5$.\newline
-   Adding: $3a = -6$, so $a = -2$ and $b = 3$.}
+\Part{a.}{By writing $P(x) = (x - 1)^2(x + c)$, find the values of $a$ and $b$.}{2 marks}{5}
+  {$(x - 1)^2(x + c) = x^3 + (c - 2)x^2 + (1 - 2c)x + c$.\newline
+   $P(x)$ has no $x^2$ term, so $c - 2 = 0$ and $c = 2$.\newline
+   Then $a = 1 - 2c = -3$ and $b = c = 2$.}
 
-\Part{b.}{Hence show that the graph of $y = P(x)$ has exactly one $x$-intercept.}{2 marks}{5}
-  {$P(x) = x^3 - 2x^2 + 3x - 6 = (x - 2)(x^2 + 3)$.\newline
-   $x^2 + 3 \ge 3 > 0$ for all $x$, so it has no real roots.\newline
-   The only $x$-intercept is $(2, 0)$.}
+\Part{b.}{Hence state the solutions of $P(x) = 0$.}{1 mark}{2}
+  {$P(x) = (x - 1)^2(x + 2)$, so $x = 1$ or $x = -2$.}
+
+\Part{c.}{\textit{(Unscaffolded)} Find all values of $b$ for which the equation $x^3 - 3x + b = 0$ has exactly two distinct real solutions.}{2 marks}{6}
+  {Exactly two distinct real solutions means one root is repeated: $x^3 - 3x + b = (x - r)^2(x + s)$.\newline
+   No $x^2$ term: $s - 2r = 0$, so $s = 2r$ and $(x - r)^2(x + 2r) = x^3 - 3r^2x + 2r^3$.\newline
+   Matching: $-3r^2 = -3$, so $r = \pm 1$, and $b = 2r^3 = \pm 2$.\newline
+   $b \in \{-2, 2\}$. \ Check: $b = -2$ gives $(x + 1)^2(x - 2)$.}
 
 \Question{8}{4 marks}{Tech-free}{%
 \textit{(Unscaffolded exam-style question)}\par

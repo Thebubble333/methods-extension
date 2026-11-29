@@ -1,17 +1,19 @@
 % ==============================================================================
-% PAGE 2: MODULE E1 --- LINEAR SYSTEMS WITH A PARAMETER (v5 rewrite, two-column)
+% SKILL 1: LINEAR SYSTEMS WITH A PARAMETER (extension version: vertical lines, CAS trap)
 % ==============================================================================
 \NotesSectionHeading{Skill 1: Linear systems with a parameter (1.2--1.3)}
 
-\KeyIdea{Two straight lines meet at exactly one point, \emph{unless} they are \textbf{parallel} (no solution) or the \textbf{same line} (infinitely many solutions).\par\vspace{1.2mm}
-So every question like this is really asking: \emph{for which values of $k$ are the lines parallel, or the same line?}}
+\KeyIdea{You already know the basic method: parallel lines give \textbf{no solution}, and the same line gives \textbf{infinitely many solutions}.\par\vspace{1.2mm}
+Harder exam questions hide two traps.\par\vspace{1.2mm}
+A $y$-coefficient can be $0$ for some $k$. That line is \textbf{vertical}, so it has no gradient to compare.\par\vspace{1.2mm}
+And CAS can \textbf{cancel} a special value of $k$, so it never shows up in its answer.}
 
 \WorkedModelBox{Example 1}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
   Consider the simultaneous linear equations
   \[ \begin{aligned}
-    kx + 3y &= k^2 \\
-    2x + (k + 5)y &= k + 1
+    kx + (k - 2)y &= k + 1 \\
+    2x + (k^2 - k - 2)y &= 4
   \end{aligned} \]
   where $k \in \mathbb{R}$.\par\vspace{1mm}
   Find the values of $k$ for which the system has
@@ -23,74 +25,68 @@ So every question like this is really asking: \emph{for which values of $k$ are 
 \begin{MethodTable}
   \MethodHead{STEPS}{EXAMPLE 1 WORKING}
   \MethodRow{1}{Check for vertical lines}{%
-    If a $y$-coefficient contains $k$, find the value of $k$ that makes it $0$.\par
-    That line has no $y$ term, so it is vertical ($x = $ a number).\par
-    It \textbf{cannot} be written as $y = mx + c$.\par
-    Substitute that $k$ into both equations and decide what happens.}{%
-    The second $y$-coefficient is $k + 5$, which is $0$ when $k = -5$.\par
-    At $k = -5$ the equations are $-5x + 3y = 25$ (a sloping line) and $2x = -4$, i.e.\ $x = -2$ (a vertical line).\par
-    A vertical line and a sloping line always cross once.\par
-    So $k = -5$ gives a \textbf{unique solution}.}
+    Find every value of $k$ that makes a $y$-coefficient $0$.\par
+    Factorise first, because there may be more than one.\par
+    Substitute each value into \textbf{both} equations and decide what happens.}{%
+    $k - 2 = 0$ when $k = 2$.\par
+    $k^2 - k - 2 = (k - 2)(k + 1) = 0$ when $k = 2$ or $k = -1$.\par
+    \CaseWithGraph{$k = 2$: \ $2x = 3$ \ and \ $2x = 4$.\par
+      These are $x = \frac{3}{2}$ and $x = 2$.\par
+      Two parallel vertical lines, so \textbf{no solution}.}{\GMOneVert}
+    \CaseWithGraph{$k = -1$: \ $-x - 3y = 0$ \ and \ $2x = 4$.\par
+      A sloping line and the vertical line $x = 2$.\par
+      They cross once, so a \textbf{unique solution}.}{\GMOneVertCross}}
   \MethodRow{2}{Rearrange}{%
     For every other value of $k$, rearrange both equations into the form $y = mx + c$.}{%
-    For $k \neq -5$:
-    \[ y = -\frac{k}{3}x + \frac{k^2}{3} \qquad\text{and}\qquad y = -\frac{2}{k + 5}x + \frac{k + 1}{k + 5} \]}
-  \MethodRow{3}{Equate gradients}{%
-    Solve $m_1 = m_2$.\par
-    The answers are the \textbf{critical values} of $k$.}{%
-    \vspace{-3mm}\[ \begin{aligned}
-      -\frac{k}{3} &= -\frac{2}{k + 5} \\
-      k(k + 5) &= 6 \\
-      (k - 1)(k + 6) &= 0
-    \end{aligned} \]
-    Critical values: $k = 1$ and $k = -6$.\par
-    {\footnotesize Multiplying by $k + 5$ is safe, because Step 1 already dealt with $k = -5$.}}
+    For $k \neq 2$ and $k \neq -1$:
+    \[ y = -\frac{k}{k - 2}x + \frac{k + 1}{k - 2} \]
+    \[ y = -\frac{2}{(k - 2)(k + 1)}x + \frac{4}{(k - 2)(k + 1)} \]}
 \end{MethodTable}
-\vspace{2mm}
 
 \newpage
 \NotesSectionHeading{Skill 1: Example 1 (continued)}
 \begin{MethodTable}
   \MethodHead{STEPS}{EXAMPLE 1 WORKING (CONTINUED)}
+  \MethodRow{3}{Equate gradients}{%
+    Solve $m_1 = m_2$.\par
+    The answers are the \textbf{critical values} of $k$.}{%
+    \vspace{-3mm}\[ \begin{aligned}
+      \frac{k}{k - 2} &= \frac{2}{(k - 2)(k + 1)} \\
+      k(k + 1) &= 2 \\
+      (k + 2)(k - 1) &= 0
+    \end{aligned} \]
+    Critical values: $k = -2$ and $k = 1$.\par
+    {\footnotesize Multiplying by $(k - 2)(k + 1)$ is safe, because Step 1 already dealt with $k = 2$ and $k = -1$.}}
   \MethodRow{4}{Check the $y$-intercepts}{%
     Substitute each critical value into both lines.\par
     Same $y$-intercept: same line, so \textbf{infinitely many solutions}.\par
     Different $y$-intercepts: parallel, so \textbf{no solution}.}{%
-    \CaseWithGraph{$k = 1$: \par $y = -\frac{1}{3}x + \frac{1}{3}$ \ and \ $y = -\frac{1}{3}x + \frac{1}{3}$.\par
+    \CaseWithGraph{$k = 1$: \par $y = x - 2$ \ and \ $y = x - 2$.\par
       Same line, so \textbf{infinitely many solutions}.}{\GMOneInf}
-    \CaseWithGraph{$k = -6$: \par $y = 2x + 12$ \ and \ $y = 2x + 5$.\par
+    \CaseWithGraph{$k = -2$: \par $y = -\frac{1}{2}x + \frac{1}{4}$ \ and \ $y = -\frac{1}{2}x + 1$.\par
       Same gradient, different $y$-intercepts.\par
       Parallel, so \textbf{no solution}.}{\GMOneNone}}
-  \MethodRow{5}{Everything else}{%
-    Every other value of $k$ gives a \textbf{unique solution}.}{%
-    \CaseWithGraph{\textbf{Unique solution} for $k \in \mathbb{R} \setminus \{-6, 1\}$.\par
-      This includes $k = -5$ from Step 1.\par
-      {\footnotesize Graph: $k = -1$, one example. The lines cross at $\left(-\frac{2}{5}, \frac{1}{5}\right)$.}}{\GMOneUnique}}
+  \MethodRow{5}{Collect the answers}{%
+    Every value of $k$ not listed in Steps 1 and 4 gives a \textbf{unique solution}.}{%
+    \textbf{a.} \ $k \in \mathbb{R} \setminus \{-2, 1, 2\}$ \ (this includes $k = -1$)\par
+    \textbf{b.} \ $k = 1$\par
+    \textbf{c.} \ $k \in \{-2, 2\}$ \ ($k = 2$ only comes from Step 1)}
 \end{MethodTable}
 \vspace{3mm}
 
-\WatchOut[Why Step 1 matters]{%
-  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
-  Consider the simultaneous linear equations
-  \[ \begin{aligned}
-    kx + (k - 2)y &= 4 \\
-    2x + (k - 2)y &= k
-  \end{aligned} \]\par
-  \textbf{Without Step 1:} equating gradients gives $-\dfrac{k}{k - 2} = -\dfrac{2}{k - 2}$, so $k = 2$.\par
-  But $k = 2$ makes both denominators $0$, so the gradient method falls apart.\par
-  It looks as if there is no critical value at all.\par
-  \textbf{With Step 1:} both $y$-coefficients are $0$ when $k = 2$.\par
-  The lines become $2x = 4$ and $2x = 2$, i.e.\ $x = 2$ and $x = 1$.\par
-  These are two parallel vertical lines, so there is \textbf{no solution} when $k = 2$.}
-
-
-
 \WatchOut[Watch out --- trusting the CAS denominator]{%
   \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
-  For Example 1, CAS \textsf{solve} gives \ $x = \dfrac{k^2 + 6k + 3}{k + 6}$, \ $y = -\dfrac{k}{k + 6}$.\par
-  Only $k = -6$ appears in the denominator.\par
+  For Example 1, CAS \textsf{solve} gives \ $x = \dfrac{k + 3}{k + 2}$, \ $y = \dfrac{2}{(k - 2)(k + 2)}$.\par
+  The denominators only warn you about $k = 2$ and $k = -2$.\par
   CAS has \textbf{cancelled} a factor of $(k - 1)$ from the top and bottom.\par
   But at $k = 1$ there are infinitely many solutions, not one.\par
   \textbf{Rule:} find the critical values yourself using Steps 1--5.\par
   Use CAS to check your answer, not to decide it.}
 
+\WatchOut[Watch out --- the same trap in quadratics]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  If the $x^2$ coefficient contains $k$, one value of $k$ turns the quadratic into a straight line. The discriminant does not apply to that value.\par
+  For example, find the values of $k$ for which $(k - 2)x^2 + 4x + 1 = 0$ has exactly one real solution.\par
+  $\Delta = 4^2 - 4(k - 2)(1) = 24 - 4k$, and $\Delta = 0$ gives $k = 6$.\par
+  But $k = 2$ gives $4x + 1 = 0$, which also has exactly one solution. So $k \in \{2, 6\}$.\par
+  \textbf{Rule:} check the value of $k$ that makes the leading coefficient $0$ first, just like Step 1.}

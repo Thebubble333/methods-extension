@@ -129,20 +129,23 @@
 \end{tikzpicture}}}
 
 % ----- Example 9: sliding a horizontal line across a parabola -----
-\newcommand{\GMNine}{{\footnotesize\begin{tikzpicture}[x=0.72cm, y=0.72cm]
-  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-0.5, xmax=4.5, ymin=-2, ymax=3,
-    xticks={1/{1},2/{2},3/{3},4/{4}}, yticks={-2/{-2},-1/{-1},1/{1},2/{2},3/{3}}}
+\newcommand{\GMNine}{{\footnotesize\begin{tikzpicture}[x=0.72cm, y=0.62cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1.5, xmax=3.5, ymin=-2, ymax=4,
+    xticks={-1/{-1},1/{1},2/{2},3/{3}}, yticks={-1/{-1},1/{1},2/{2},3/{3},4/{4}}}
   \graphmakerbackground\graphmakerforeground
   \begin{scope}\graphmakerclip
-    \draw[gmcurve] plot[domain=-0.5:4.5, samples=80] (\x,{(\x-1)*(\x-3)});
-    \draw[gmdash] (-0.5,1.5) -- (4.5,1.5);
-    \draw[gmdash] (-0.5,-1) -- (4.5,-1);
-    \draw[gmdash] (-0.5,-1.6) -- (4.5,-1.6);
+    \draw[gmcurve] plot[domain=-1:3, samples=80] (\x,{\x*\x-2*\x});
+    \draw[gmdash] (-1.5,3) -- (3.5,3);
+    \draw[gmdash] (-1.5,1.5) -- (3.5,1.5);
+    \draw[gmdash] (-1.5,-1) -- (3.5,-1);
+    \draw[gmdash] (-1.5,-1.6) -- (3.5,-1.6);
   \end{scope}
-  \gmpoint{(2,-1)}{}{}\gmpoint{(0.419,1.5)}{}{}\gmpoint{(3.581,1.5)}{}{}
-  \node[gmlab, anchor=west] at (4.6,1.5) {2 solutions};
-  \node[gmlab, anchor=west] at (4.6,-0.95) {1 solution};
-  \node[gmlab, anchor=west] at (4.6,-1.65) {0 solutions};
+  \gmpoint{(-1,3)}{}{}\gmopenpoint{(3,3)}{}{}
+  \gmpoint{(1,-1)}{}{}\gmpoint{(-0.581,1.5)}{}{}\gmpoint{(2.581,1.5)}{}{}
+  \node[gmlab, anchor=west] at (3.6,3.05) {1 solution};
+  \node[gmlab, anchor=west] at (3.6,1.5) {2 solutions};
+  \node[gmlab, anchor=west] at (3.6,-0.95) {1 solution};
+  \node[gmlab, anchor=west] at (3.6,-1.65) {0 solutions};
 \end{tikzpicture}}}
 
 % ----- Question 10: hybrid function axes (blank) and solution -----

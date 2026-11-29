@@ -29,33 +29,25 @@
    "views": [
     "skill-1",
     "skill-2",
-    "skill-3",
-    "skill-4"
+    "skill-3"
    ]
   },
   {
    "name": "Polynomials",
    "sections": "Jacaranda 1.5&ndash;1.6",
    "views": [
+    "skill-4",
     "skill-5",
-    "skill-6",
-    "skill-7"
+    "skill-6"
    ]
   },
   {
    "name": "Other functions and combinations",
    "sections": "Jacaranda 1.7&ndash;1.8",
    "views": [
+    "skill-7",
     "skill-8",
-    "skill-9",
-    "skill-10"
-   ]
-  },
-  {
-   "name": "Modelling",
-   "sections": "Jacaranda 1.9",
-   "views": [
-    "skill-11"
+    "skill-9"
    ]
   },
   {
@@ -68,11 +60,7 @@
   }
  ],
  "notes": {
-  "skill-3": [
-   "Question 3, in Skill 4, practises this skill.",
-   "skill-4-practise"
-  ],
-  "skill-8": [
+  "skill-7": [
    "MCQ 4 in the exam practice practises this skill.",
    "mcq"
   ]

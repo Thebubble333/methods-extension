@@ -3,7 +3,8 @@
 # To add a graph: define its macro in macros.tex, add a line here, run scripts/build.py ch01 --graphs.
 GMOneInf               \GMOneInf
 GMOneNone              \GMOneNone
-GMOneUnique            \GMOneUnique
+GMOneVert              \GMOneVert
+GMOneVertCross         \GMOneVertCross
 GMPowA                 \GMPow{(\x-1)}
 GMPowB                 \GMPow{(\x-1)*(\x-1)}
 GMPowC                 \GMPow{(\x-1)*(\x-1)*(\x-1)}

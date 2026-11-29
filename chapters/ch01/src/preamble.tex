@@ -2425,33 +2425,42 @@
     axis extension=8pt, axis thickness=0.7pt, tick thickness=0.6pt,
     major grid thickness=0.35pt, minor grid thickness=0.2pt, grid color=black!25,
     point size=1.6pt, show origin=true, origin xshift=-1pt, origin yshift=-1pt}}
-\newcommand{\GMOneInf}{{\footnotesize\begin{tikzpicture}[x=0.62cm, y=0.62cm]
-  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-2, xmax=3, ymin=-1, ymax=2,
+\newcommand{\GMOneVert}{{\footnotesize\begin{tikzpicture}[x=0.6cm, y=0.6cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1, xmax=3, ymin=-1.5, ymax=2,
+    xticks={1/{1},2/{2},3/{3}}, yticks={-1/{-1},1/{1},2/{2}}}
+  \graphmakerbackground\graphmakerforeground
+  \draw[gmcurve] (1.5,-1.5) -- (1.5,2);
+  \draw[gmcurve] (2,-1.5) -- (2,2);
+  \node[font=\scriptsize, anchor=east, fill=white, inner sep=1pt] at (1.45,1.55) {$x = \frac{3}{2}$};
+  \node[font=\scriptsize, anchor=west, fill=white, inner sep=1pt] at (2.05,1.55) {$x = 2$};
+\end{tikzpicture}}}
+\newcommand{\GMOneVertCross}{{\footnotesize\begin{tikzpicture}[x=0.6cm, y=0.6cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1, xmax=3, ymin=-1.5, ymax=1.5,
+    xticks={1/{1},2/{2},3/{3}}, yticks={-1/{-1},1/{1}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-1:3] (\x,{-\x/3});
+  \end{scope}
+  \draw[gmcurve] (2,-1.5) -- (2,1.5);
+  \gmpoint{(2,-0.6667)}{}{}
+\end{tikzpicture}}}
+\newcommand{\GMOneInf}{{\footnotesize\begin{tikzpicture}[x=0.6cm, y=0.6cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1, xmax=3, ymin=-3, ymax=1,
+    xticks={1/{1},2/{2},3/{3}}, yticks={-3/{-3},-2/{-2},-1/{-1},1/{1}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-1:3] (\x,{\x-2});
+  \end{scope}
+  \gmpoint{(2,0)}{}{}\gmpoint{(0,-2)}{}{}
+\end{tikzpicture}}}
+\newcommand{\GMOneNone}{{\footnotesize\begin{tikzpicture}[x=0.6cm, y=0.6cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-2, xmax=3, ymin=-1.5, ymax=2,
     xticks={-2/{-2},-1/{-1},1/{1},2/{2},3/{3}}, yticks={-1/{-1},1/{1},2/{2}}}
   \graphmakerbackground\graphmakerforeground
   \begin{scope}\graphmakerclip
-    \draw[gmcurve] plot[domain=-2:3] (\x,{(1-\x)/3});
+    \draw[gmcurve] plot[domain=-2:3] (\x,{-\x/2+0.25});
+    \draw[gmcurve] plot[domain=-2:3] (\x,{-\x/2+1});
   \end{scope}
-  \gmpoint{(1,0)}{}{}\gmpoint{(0,0.3333)}{}{}
-\end{tikzpicture}}}
-\newcommand{\GMOneNone}{{\footnotesize\begin{tikzpicture}[x=0.42cm, y=0.19cm]
-  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-7, xmax=1, ymin=-2, ymax=14, xstep=1, ystep=4,
-    xticks={-6/{-6},-4/{-4},-2/{-2}}, yticks={4/{4},8/{8},12/{12}}}
-  \graphmakerbackground\graphmakerforeground
-  \begin{scope}\graphmakerclip
-    \draw[gmcurve] plot[domain=-7:1] (\x,{2*\x+12});
-    \draw[gmcurve] plot[domain=-7:1] (\x,{2*\x+5});
-  \end{scope}
-\end{tikzpicture}}}
-\newcommand{\GMOneUnique}{{\footnotesize\begin{tikzpicture}[x=0.55cm, y=0.55cm]
-  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-3, xmax=3, ymin=-2, ymax=2,
-    xticks={-2/{-2},2/{2}}, yticks={-2/{-2},-1/{-1},1/{1},2/{2}}}
-  \graphmakerbackground\graphmakerforeground
-  \begin{scope}\graphmakerclip
-    \draw[gmcurve] plot[domain=-3:3] (\x,{(1+\x)/3});
-    \draw[gmcurve] plot[domain=-3:3] (\x,{-\x/2});
-  \end{scope}
-  \gmpoint{(-0.4,0.2)}{}{}
 \end{tikzpicture}}}
 
 % ---------- v5 clarity macros ----------

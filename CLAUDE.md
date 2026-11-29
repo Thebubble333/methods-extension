@@ -18,7 +18,7 @@ chapters/ch01/
   src/preamble.tex    house "MCCC" guided-notes template + GraphMaker TikZ suite + layout macros
   src/macros.tex      booklet macros (\Question, \Part, \Sub, \VMCQ, \NeedSpace, \InfoBox) + chapter graphs
   src/b0.tex          cover and checklist
-  src/b1.tex..b3.tex  skills, examples and questions (b1 \inputs skill1.tex; b2 \inputs u_table.tex)
+  src/b1.tex..b3.tex  Skills 1-9 with examples and Q1-Q14 (b1 \inputs skill1.tex; b2 \inputs u_table.tex)
   src/b4.tex          MCQs, hint ladder, summary table, final answers  ("back_file")
   src/graphs.txt      one line per graph: <name> <LaTeX call>; each becomes svg/<name>.svg
   svg/                generated graph SVGs (committed)
@@ -85,7 +85,12 @@ After building, grep `docs/<ch>/index.html` for stray `\\[a-zA-Z]` outside maths
   - Marks go on the right.
   - MCQ options are listed vertically, A–E (`\VMCQ`).
 - **Graphs:** use the teacher's GraphMaker TikZ macros (`\graphmakerbackground`, `\graphmakerforeground`, `\gmpoint`, `\gmasymptoteH`, …). See `reference/Tikz_Graph_Macros.tex`.
-- **HTML reader:** keep it a clean reader. Contents open from a menu, one skill per view, nothing cluttered. Students are the audience.
+- **HTML reader:** keep it a clean reader. Contents open from a menu, one skill per view, nothing cluttered. Students are the audience. Both PDFs (questions booklet and worked solutions) are linked from the home view and the contents drawer.
+
+**What counts as a skill**
+- Every skill must be genuinely extension, not a standard textbook question. The worked example itself must carry the extension idea (usually a parameter $k$ and a trap), not just the practice questions.
+- Students are assumed to already do the basic version from the textbook. Don't re-teach it; lead with the trap.
+- Generic advice (e.g. "modelling: read the domain") is not a skill. Put a good context question under the skill whose idea it really tests.
 
 ## Adding a chapter
 
@@ -101,6 +106,6 @@ After building, grep `docs/<ch>/index.html` for stray `\\[a-zA-Z]` outside maths
 
 ## Open questions from the teacher (not yet answered)
 
-- **Sum and product of roots:** have students been taught this? Skill 6 keeps it, with a short derivation.
-- **Two methods to confirm:** the "two graphs" method for a common point of a family (Skill 4), and the CAS approach for three-variable systems (Skill 2). Both were implemented as written.
-- **Known PDF layout nits:** some near-empty pages where Q1e, Q4c and Q15c spill over.
+- **Sum and product of roots:** have students been taught this? Skill 5 keeps it, with a short derivation.
+- **Two methods to confirm:** the "two graphs" method for a common point of a family (Skill 3, also used in Skill 6), and the CAS approach for three-variable systems (Skill 2). Both were implemented as written.
+- **Known PDF layout nits:** some near-empty pages where long questions spill over (e.g. Q1e, Q4c).

@@ -16,12 +16,13 @@ h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
 p.sub{color:var(--muted);margin:0 0 32px}
 ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 li{display:flex;align-items:stretch;gap:8px}
+@media(max-width:560px){li{flex-wrap:wrap}li a:first-child{flex-basis:100%}a.pdf{max-width:none;flex:1;min-height:44px;justify-content:center}}
 li a{color:inherit;text-decoration:none}
 li a:first-child{flex:1;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 li a:first-child:hover{border-color:var(--accent)}
 li b{display:block;font-size:1.1rem}
 li span{color:var(--muted);font-size:.95rem}
-a.pdf{display:flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:600}
+a.pdf{display:flex;align-items:center;padding:0 14px;text-align:center;line-height:1.2;max-width:110px;border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:600}
 footer{color:var(--muted);font-size:.9rem;margin-top:40px}
 </style>
 </head>

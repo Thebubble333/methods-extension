@@ -10,7 +10,7 @@
 Inputs  : chapters/<ch>/chapter.json, chapters/<ch>/src/*.tex, chapters/<ch>/src/graphs.txt
 Outputs : chapters/<ch>/pdf/<prefix>_Notes.pdf and _Worked_Solutions.pdf
           chapters/<ch>/svg/<graph>.svg        (committed, so the site can be rebuilt without LaTeX graphs)
-          docs/<ch>/index.html + the student PDF (this is what GitHub Pages serves)
+          docs/<ch>/index.html + both PDFs (this is what GitHub Pages serves)
           docs/index.html                      (the list of chapters)
 Scratch : build/<ch>/                          (ignored by git; LaTeX logs live here)
 
@@ -130,9 +130,10 @@ def build_html(chdir, work, cfg):
     site = os.path.join(ROOT, 'docs', cfg['slug'])
     os.makedirs(site, exist_ok=True)
     shutil.copy(os.path.join(work, 'index.html'), os.path.join(site, 'index.html'))
-    pdf = os.path.join(chdir, 'pdf', cfg['pdf_student'])
-    if os.path.exists(pdf):
-        shutil.copy(pdf, os.path.join(site, cfg['pdf_student']))
+    for name in (cfg['pdf_student'], cfg['pdf_solutions']):
+        pdf = os.path.join(chdir, 'pdf', name)
+        if os.path.exists(pdf):
+            shutil.copy(pdf, os.path.join(site, name))
     print('  html       %s -> docs/%s/index.html' % (r.stdout.strip().split(' [')[0], cfg['slug']))
 
 
@@ -142,8 +143,9 @@ def build_landing():
     for path in sorted(glob.glob(os.path.join(ROOT, 'chapters', '*', 'chapter.json'))):
         c = json.load(open(path))
         if os.path.exists(os.path.join(ROOT, 'docs', c['slug'], 'index.html')):
-            cards.append('<li><a href="%s/"><b>%s</b><span>%s</span></a> <a class="pdf" href="%s/%s">PDF</a></li>'
-                         % (c['slug'], c['heading'], c['subtitle'], c['slug'], c['pdf_student']))
+            cards.append('<li><a href="%s/"><b>%s</b><span>%s</span></a>'
+                         '<a class="pdf" href="%s/%s">Questions PDF</a><a class="pdf" href="%s/%s">Solutions PDF</a></li>'
+                         % (c['slug'], c['heading'], c['subtitle'], c['slug'], c['pdf_student'], c['slug'], c['pdf_solutions']))
     tpl = open(os.path.join(SCRIPTS, 'landing_template.html')).read()
     open(os.path.join(ROOT, 'docs', 'index.html'), 'w').write(tpl.replace('%%CHAPTERS%%', '\n'.join(cards)))
     open(os.path.join(ROOT, 'docs', '.nojekyll'), 'w').write('')

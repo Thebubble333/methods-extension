@@ -1,14 +1,14 @@
 % ==============================================================================
 % SKILL 8: SQUARE-ROOT EQUATIONS WITH A PARAMETER
 % ==============================================================================
-\newpage\label{sk8}
-\NotesSectionHeading{Skill 8: Square-root equations with a parameter (1.7)}
+\newpage\label{sk7}
+\NotesSectionHeading{Skill 7: Square-root equations with a parameter (1.7)}
 
 \KeyIdea{Squaring both sides can create \textbf{fake} solutions (called \textbf{extraneous} solutions).\par\vspace{1.2mm}
 A square root is never negative, so whatever it equals can't be negative either.\par\vspace{1.2mm}
 Counting solutions needs two boundary values: where the curve's \textbf{endpoint} meets the line, and where the curve \textbf{touches} the line.}
 
-\WorkedModelBox{Example 8}{%
+\WorkedModelBox{Example 7}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
   Consider the equation
   \[ \sqrt{x - a} + 2 = x \]
@@ -20,7 +20,7 @@ Counting solutions needs two boundary values: where the curve's \textbf{endpoint
 }
 
 \begin{MethodTable}
-  \MethodHead{STEPS}{EXAMPLE 8 WORKING}
+  \MethodHead{STEPS}{EXAMPLE 7 WORKING}
   \MethodRow{1}{Isolate the square root}{%
     Get the square root on its own.\par
     The other side must be $\ge 0$.}{%
@@ -62,39 +62,45 @@ Counting solutions needs two boundary values: where the curve's \textbf{endpoint
 % ==============================================================================
 % SKILL 9: COUNTING SOLUTIONS WITH A HORIZONTAL LINE
 % ==============================================================================
-\newpage\label{sk9}
-\NotesSectionHeading{Skill 9: Counting solutions with a horizontal line (1.7--1.8)}
+\newpage\label{sk8}
+\NotesSectionHeading{Skill 8: Counting solutions with a sliding line (1.7--1.8)}
 
 \KeyIdea{The number of solutions of $f(x) = c$ is the number of times the line $y = c$ meets the graph of $y = f(x)$.\par\vspace{1.2mm}
 So sketch the graph, then slide a horizontal line up and down.\par\vspace{1.2mm}
 The count only changes at turning points, endpoints and asymptotes.}
 
-\WorkedModelBox{Example 9}{%
+\WorkedModelBox{Example 8}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
-  Consider the equation
-  \[ (x - 1)(x - 3) = c \]
-  where $c \in \mathbb{R}$.\par\vspace{1mm}
-  Find the values of $c$ for which the equation has
+  Let $f : [-1, 3) \to \mathbb{R}$, \ $f(x) = x^2 - 2x$.\par\vspace{1mm}
+  Find the values of $c$ for which the equation $f(x) = c$ has
   \QPart{a.}{two solutions}
   \QPart{b.}{one solution}
   \QPart{c.}{no solutions.}
 }
 
 \begin{MethodTable}
-  \MethodHead{STEPS}{EXAMPLE 9 WORKING}
-  \MethodRow{1}{Sketch $y = f(x)$}{%
-    Mark the key features: intercepts, turning points, endpoints and asymptotes.}{%
-    $y = (x - 1)(x - 3)$ is an upright parabola with $x$-intercepts $1$ and $3$.\par
-    By symmetry the vertex is at $x = 2$: \ $(2, -1)$.}
+  \MethodHead{STEPS}{EXAMPLE 8 WORKING}
+  \MethodRow{1}{Sketch $y = f(x)$ on its domain}{%
+    Mark the key features: turning points, endpoints and asymptotes.\par
+    A closed endpoint is on the graph. An open endpoint is not.}{%
+    $f(x) = x(x - 2)$ is an upright parabola with vertex $(1, -1)$.\par
+    Left endpoint: $f(-1) = 3$, closed, so $(-1, 3)$ is on the graph.\par
+    Right endpoint: $f(3) = 3$, open, so $(3, 3)$ is \textbf{not} on the graph.}
   \MethodRow{2}{Slide the line $y = c$}{%
     Count the intersections as $c$ changes.\par
-    The count changes at the key heights from Step 1.}{%
+    The count can only change at the key heights from Step 1.}{%
     \begin{center}\GMNine\end{center}
-    \textbf{a.} $c > -1$ \qquad \textbf{b.} $c = -1$ \qquad \textbf{c.} $c < -1$}
-  \MethodRow{3}{Check open points and asymptotes}{%
-    A graph never reaches its asymptote.\par
-    An open circle is not on the graph.}{%
-    A parabola has neither, so no adjustment is needed here.}
+    Key heights: $c = -1$ (vertex) and $c = 3$ (both endpoints).}
+  \MethodRow{3}{Check each key height exactly}{%
+    Count the points at exactly that height.\par
+    Don't count an open circle.}{%
+    $c = -1$: only the vertex, so \textbf{1} solution.\par
+    $c = 3$: $(-1, 3)$ counts, but $(3, 3)$ does not, so \textbf{1} solution.}
+  \MethodRow{4}{Collect the answers}{%
+    Combine the ranges and the key heights.}{%
+    \textbf{a.} \ $-1 < c < 3$\par
+    \textbf{b.} \ $c = -1$ or $c = 3$\par
+    \textbf{c.} \ $c < -1$ or $c > 3$}
 \end{MethodTable}
 
 \WatchOut[Watch out --- asymptotes are never reached]{%
@@ -102,6 +108,12 @@ The count only changes at turning points, endpoints and asymptotes.}
   $y = 1 + \frac{1}{x}$ gets closer and closer to $1$ but never equals $1$, so $1 + \frac{1}{x} = 1$ has \textbf{no solution}.\par
   The same goes for an \textbf{oblique asymptote}: a slanted line the graph gets closer to.\par
   For $y = x + \frac{4}{x}$, the $\frac{4}{x}$ part shrinks towards $0$, so the graph approaches the line $y = x$ but never touches it.}
+
+\WatchOut[Watch out --- the moving line doesn't have to be horizontal]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  For an equation like $f(x) = mx$, the line $y = mx$ swings around the origin as $m$ changes.\par
+  The same idea works: the count only changes when the line touches the curve, passes through an endpoint, or becomes parallel to an asymptote.\par
+  Question 12 uses a line like this.}
 
 % ------------------------------------------------------------------------------
 % QUESTIONS 9, 10 AND 11
@@ -185,51 +197,80 @@ Let $h(x) = x + \dfrac{4}{x}$, for $x \in \mathbb{R} \setminus \{0\}$.}\label{q1
    A real solution needs $m - 1 > 0$, so $m > 1$.\newline
    \textbf{Trap:} $m = 1$ is the oblique asymptote $y = x$, which the graph never reaches.}
 
+\Question{12}{6 marks}{Tech-free}{%
+The cross-section of a hill is modelled by
+\[ y = ax(x - 8)^2, \qquad 0 \le x \le 8 \]
+where $x$ and $y$ are measured in metres. The point $(2, 9)$ lies on the hill.\par
+\begin{center}\ifteacher\GMHillSol\else\GMHill\fi\end{center}}\label{q12}
+
+\Part{a.}{Find the value of $a$.}{1 mark}{2}
+  {$9 = a(2)(2 - 8)^2 = 72a$, so $a = \frac{1}{8}$.}
+
+\Part{b.}{\textit{(Unscaffolded)} A straight zip-line starts at the origin and follows the line $y = mx$, where $m > 0$.\par
+  Find all values of $m$ for which the zip-line meets the hill again within the model's domain, and state that meeting point in terms of $m$.}{3 marks}{7}
+  {$\frac{1}{8}x(x - 8)^2 = mx$. Meeting \textit{again} means $x > 0$, so divide by $x$: $(x - 8)^2 = 8m$, so $x = 8 \pm 2\sqrt{2m}$.\newline
+   \textbf{Domain trap:} $8 + 2\sqrt{2m} > 8$ is outside $[0, 8]$, so only $x = 8 - 2\sqrt{2m}$.\newline
+   It must be in $(0, 8)$: $8 - 2\sqrt{2m} > 0 \iff \sqrt{2m} < 4 \iff 0 < m < 8$.\newline
+   Meeting point $\left(8 - 2\sqrt{2m},\; m\left(8 - 2\sqrt{2m}\right)\right)$. \ (Graph: $m = 2$ meets at $(4, 8)$.)}
+
+\Part{c.}{Show that the line $y = 8x$ touches the hill at the origin, and explain what this means for zip-lines with gradient $m \ge 8$.}{2 marks}{5}
+  {$\frac{1}{8}x(x - 8)^2 - 8x = \frac{1}{8}x(x^2 - 16x) = \frac{1}{8}x^2(x - 16)$.\newline
+   The repeated factor $x^2$ gives a double root at $x = 0$, so $y = 8x$ touches the hill at the origin.\newline
+   On $(0, 8]$, $x - 16 < 0$, so the hill is below $y = 8x$: a zip-line with $m \ge 8$ never meets the hill again.}
+
 % ==============================================================================
 % SKILL 10: MAXIMAL DOMAINS
 % ==============================================================================
-\newpage\label{sk10}
-\NotesSectionHeading{Skill 10: Maximal domains (1.7--1.8)}
+\newpage\label{sk9}
+\NotesSectionHeading{Skill 9: Maximal domains (1.7--1.8)}
 
 \KeyIdea{The \textbf{maximal domain} is the largest set of $x$-values that give a real output.\par\vspace{1.2mm}
 Inside a square root must be $\ge 0$. A denominator must be $\ne 0$.\par\vspace{1.2mm}
 For a sum, difference or product of functions, the domain is where \textbf{both} functions are defined.}
 
-\WorkedModelBox{Example 10}{%
+\WorkedModelBox{Example 9}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
-  Find the maximal domain of
-  \[ f(x) = \sqrt{x^2 - 4} + \frac{1}{x - 3}. \]
+  Let $f$ be the function with maximal domain $D$ and rule
+  \[ f(x) = \sqrt{x^2 - 2kx + 4} + \frac{1}{x - k} \]
+  where $k \in \mathbb{R}$.\par\vspace{1mm}
+  Find $D$, in terms of $k$ where needed, when
+  \QPart{a.}{$-2 \le k \le 2$}
+  \QPart{b.}{$k > 2$.}
 }
 
 \begin{MethodTable}
-  \MethodHead{STEPS}{EXAMPLE 10 WORKING}
+  \MethodHead{STEPS}{EXAMPLE 9 WORKING}
   \MethodRow{1}{Write a condition for each part}{%
     Square root: inside $\ge 0$.\par
     Fraction: denominator $\ne 0$.}{%
-    $x^2 - 4 \ge 0$ \quad and \quad $x - 3 \ne 0$}
-  \MethodRow{2}{Solve each condition}{%
-    For a quadratic inequality, sketch the parabola.\par
-    Read off where it is on or above the $x$-axis.}{%
-    $y = x^2 - 4$ is an upright parabola with $x$-intercepts $\pm 2$.\par
-    It is on or above the axis for $x \le -2$ or $x \ge 2$.\par
-    The fraction needs $x \ne 3$.}
+    $x^2 - 2kx + 4 \ge 0$ \quad and \quad $x \ne k$}
+  \MethodRow{2}{Sort the parabola by its discriminant}{%
+    Picture $y = x^2 - 2kx + 4$.\par
+    Its shape is fixed (upright), but $\Delta$ changes with $k$.}{%
+    $\Delta = 4k^2 - 16 = 4(k - 2)(k + 2)$\par
+    $-2 \le k \le 2$: $\Delta \le 0$, so the parabola is never below the $x$-axis.\par
+    $k > 2$: $\Delta > 0$, with roots $x = k \pm \sqrt{k^2 - 4}$.\par
+    It is on or above the axis outside the roots.}
   \MethodRow{3}{Combine the conditions}{%
-    Keep only the $x$-values that satisfy every condition.}{%
-    $\big((-\infty, -2] \cup [2, \infty)\big) \setminus \{3\}$}
+    Keep only the $x$-values that pass every condition.\par
+    Check whether a removed point is already gone.}{%
+    \textbf{a.} \ The square root is fine for every $x$, so $D = \mathbb{R} \setminus \{k\}$.\par
+    \textbf{b.} \ $x = k$ is the vertex, which lies between the roots, so it is already excluded.\par
+    $D = \left(-\infty,\; k - \sqrt{k^2 - 4}\,\right] \cup \left[\,k + \sqrt{k^2 - 4},\; \infty\right)$}
 \end{MethodTable}
 
 \WatchOut[Watch out --- when the quadratic contains a parameter]{%
   \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
   For $\sqrt{kx^2 + \dots}$, the sign of $k$ decides whether the parabola is upright or upside down.\par
   The sign of $\Delta$ decides whether it crosses, touches or misses the $x$-axis.\par
-  And $k = 0$ is not a parabola at all (Skill 3), so check it separately.}
+  And $k = 0$ is not a parabola at all (see the quadratics Watch out in Skill 1), so check it separately.}
 
 % ------------------------------------------------------------------------------
 % QUESTIONS 12 AND 13
 % ------------------------------------------------------------------------------
-\Question{12}{12 marks}{Tech-free}{%
+\Question{13}{12 marks}{Tech-free}{%
 For each $k \in \mathbb{R}$, let $r_k$ be the function with maximal domain $D_k$ and rule
-\[ r_k(x) = \sqrt{kx^2 - 4x + k}. \]}\label{q12}
+\[ r_k(x) = \sqrt{kx^2 - 4x + k}. \]}\label{q13}
 
 \Part{a.}{Write $D_k$ as an inequality. Find $D_0$, and find the discriminant of $kx^2 - 4x + k$ for $k \ne 0$.}{2 marks}{4}
   {$D_k = \{x : kx^2 - 4x + k \ge 0\}$. \ At $k = 0$: $-4x \ge 0$, so $D_0 = (-\infty, 0]$.\newline
@@ -263,79 +304,20 @@ For each $k \in \mathbb{R}$, let $r_k$ be the function with maximal domain $D_k$
   {Need $-2 < k < 0$. \ $q - p = -\frac{2\sqrt{4 - k^2}}{k} = 2\sqrt{3}$, so $\sqrt{4 - k^2} = -\sqrt{3}\,k$.\newline
    Squaring: $4 - k^2 = 3k^2$, so $k^2 = 1$ and $k = -1$ (since $k < 0$).}
 
-\Question{13}{2 marks}{Tech-free}{%
-Find the maximal domain of
-\[ s(x) = \sqrt{4 - x} + \frac{1}{x - 1}. \]}\label{q13}
+\Question{14}{3 marks}{Tech-free}{%
+Let $s$ be the function with maximal domain $D$ and rule
+\[ s(x) = \sqrt{x - k} + \sqrt{6 - 2x} \]
+where $k \in \mathbb{R}$.}\label{q14}
 
-\Part{}{Show the domain of each part, then combine them.}{2 marks}{4}
-  {$\sqrt{4 - x}$ needs $x \le 4$. \ $\frac{1}{x - 1}$ needs $x \ne 1$.\newline
-   Maximal domain: $(-\infty, 4] \setminus \{1\}$.}
+\Part{a.}{For $k < 3$, write $D$ as an interval.}{1 mark}{3}
+  {$\sqrt{x - k}$ needs $x \ge k$. \ $\sqrt{6 - 2x}$ needs $6 - 2x \ge 0$, so $x \le 3$.\newline
+   $D = [k, 3]$.}
 
-% ==============================================================================
-% SKILL 11: MODELLING
-% ==============================================================================
-\newpage\label{sk11}
-\NotesSectionHeading{Skill 11: Modelling with a restricted domain (1.9)}
+\Part{b.}{Find the values of $k$ for which $D$ is
+  \Sub{i.}{a single point}
+  \Sub{ii.}{the empty set.}}{1 mark}{3}
+  {\textbf{i.} $k = 3$, giving $D = \{3\}$. \quad \textbf{ii.} $k > 3$: no $x$ is both $\ge k$ and $\le 3$.}
 
-\KeyIdea{In a modelling question, the context restricts the domain.\par\vspace{1.2mm}
-The algebra often gives more solutions than the situation allows.\par\vspace{1.2mm}
-Every answer must lie in the domain \textbf{and} make sense in the context.}
-
-\NotesSubHeading{Steps}
-\StepBlock{1}{Find the unknown constants}{Substitute the given points or conditions into the rule.\\[0.5mm]
-Each condition gives one equation.}
-\StepBlock{2}{Translate the question into an equation or inequality}{``Meets'' means solve an equation.\\[0.5mm]
-``At least'' or ``clearance'' means solve an inequality.}
-\StepBlock{3}{Solve, then reject what doesn't fit}{Throw out solutions outside the model's domain.\\[0.5mm]
-Throw out solutions that make no physical sense, such as a negative height.}
-\StepBlock{4}{Answer in context}{Give units, and answer the question that was asked.}
-\vspace{3mm}
-
-\WatchOut[Watch out --- read the domain first]{%
-  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
-  Before solving, write down the domain from the question, such as $0 \le x \le 8$.\par
-  Then check every solution against it at the end.\par
-  In Question 14, one of the two solutions lies outside the hill, and the question is designed to catch students who keep it.}
-
-% ------------------------------------------------------------------------------
-% QUESTIONS 14 AND 15
-% ------------------------------------------------------------------------------
-\Question{14}{6 marks}{Tech-free}{%
-The cross-section of a hill is modelled by
-\[ y = ax(x - 8)^2, \qquad 0 \le x \le 8 \]
-where $x$ and $y$ are measured in metres. The point $(2, 9)$ lies on the hill.\par
-\begin{center}\ifteacher\GMHillSol\else\GMHill\fi\end{center}}\label{q14}
-
-\Part{a.}{Find the value of $a$.}{1 mark}{2}
-  {$9 = a(2)(2 - 8)^2 = 72a$, so $a = \frac{1}{8}$.}
-
-\Part{b.}{\textit{(Unscaffolded)} A straight zip-line starts at the origin and follows the line $y = mx$, where $m > 0$.\par
-  Find all values of $m$ for which the zip-line meets the hill again within the model's domain, and state that meeting point in terms of $m$.}{3 marks}{7}
-  {$\frac{1}{8}x(x - 8)^2 = mx$. Meeting \textit{again} means $x > 0$, so divide by $x$: $(x - 8)^2 = 8m$, so $x = 8 \pm 2\sqrt{2m}$.\newline
-   \textbf{Domain trap:} $8 + 2\sqrt{2m} > 8$ is outside $[0, 8]$, so only $x = 8 - 2\sqrt{2m}$.\newline
-   It must be in $(0, 8)$: $8 - 2\sqrt{2m} > 0 \iff \sqrt{2m} < 4 \iff 0 < m < 8$.\newline
-   Meeting point $\left(8 - 2\sqrt{2m},\; m\left(8 - 2\sqrt{2m}\right)\right)$. \ (Graph: $m = 2$ meets at $(4, 8)$.)}
-
-\Part{c.}{Show that the line $y = 8x$ touches the hill at the origin, and explain what this means for zip-lines with gradient $m \ge 8$.}{2 marks}{5}
-  {$\frac{1}{8}x(x - 8)^2 - 8x = \frac{1}{8}x(x^2 - 16x) = \frac{1}{8}x^2(x - 16)$.\newline
-   The repeated factor $x^2$ gives a double root at $x = 0$, so $y = 8x$ touches the hill at the origin.\newline
-   On $(0, 8]$, $x - 16 < 0$, so the hill is below $y = 8x$: a zip-line with $m \ge 8$ never meets the hill again.}
-
-\Question{15}{4 marks}{Tech-free}{%
-A parabolic tunnel arch has base width $10$ m and height $H$ m, where $H > 0$. It is modelled by
-\[ y = ax(10 - x), \qquad 0 \le x \le 10 \]
-where $x$ is the horizontal distance from the left wall and $y$ is the height, both in metres.}\label{q15}
-
-\Part{a.}{Express $a$ in terms of $H$.}{1 mark}{3}
-  {By symmetry the highest point is at $x = 5$: $H = a(5)(5)$, so $a = \frac{H}{25}$.}
-
-\Part{b.}{A truck $4$ m wide and $3.6$ m high drives through the centre of the tunnel, so $3 \le x \le 7$.\par
-  Find the minimum value of $H$ so that there is at least $0.2$ m between the top of the truck and the arch at every point across the truck's width.}{1 mark}{4}
-  {Above the truck the arch is lowest at its edges, $x = 3$ and $x = 7$. Need $y \ge 3.8$ there:\newline
-   $\frac{H}{25}(3)(7) \ge \frac{19}{5}$, so $H \ge \frac{95}{21}$ m.}
-
-\Part{c.}{Let $H = 5$. A rectangular sign of width $2w$ m, where $0 < w < 5$, is centred in the tunnel. Its bottom edge is at $y = 3$ and its top corners are on the arch.\par
-  Express the height $s$ of the sign in terms of $w$, and find the possible values of $w$.}{2 marks}{5}
-  {$a = \frac{1}{5}$. At the top corners $x = 5 \pm w$: \ $y = \frac{1}{5}(5 - w)(5 + w) = 5 - \frac{w^2}{5}$.\newline
-   $s(w) = 5 - \frac{w^2}{5} - 3 = 2 - \frac{w^2}{5}$.\newline
-   $s > 0 \iff w^2 < 10$, so $w \in (0, \sqrt{10})$.}
+\Part{c.}{\textit{(Unscaffolded)} Find the values of $k$ for which $D$ contains exactly three integers.}{1 mark}{4}
+  {$D = [k, 3]$ must contain $1, 2, 3$ but not $0$.\newline
+   So $0 < k \le 1$.}
