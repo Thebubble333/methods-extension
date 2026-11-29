@@ -1,0 +1,170 @@
+% ==============================================================================
+% SKILL 4: CHORDS THAT CROSS (2F, 2H)
+% ==============================================================================
+\newpage\label{sk4}
+\NotesSectionHeading{Skill 4: Chords that cross (2F--2H)}
+
+\KeyIdea{When two chords $AB$ and $CD$ cross at $P$ inside a circle, the two pieces of each chord multiply to the same number:
+\[ AP \times PB = CP \times PD \]
+This is not one of the numbered circle theorems, but you can prove it yourself: circle theorem 3 gives equal angles, so two triangles are similar.\par\vspace{1.2mm}
+Then use it like any other rule. Often it gives an equation to solve.}
+
+\WorkedModelBox{Example 4}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Chords $AB$ and $CD$ of a circle cross at $P$.\par
+  \begin{center}\GSChords\end{center}
+  \QPart{a.}{Prove that $\triangle APC \sim \triangle DPB$.}
+  \QPart{b.}{Hence show that $AP \times PB = CP \times PD$.}
+  \QPart{c.}{$AP = 4$, $PB = 9$ and the chord $CD$ is $15$ long. Find $CP$ and $PD$.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 4 WORKING}
+  \MethodRow{1}{Find equal angles}{%
+    Look for two angles standing on the same arc (circle theorem 3).\par
+    Look for vertically opposite angles at $P$.}{%
+    $\angle CAB = \angle CDB$ \ (both stand on arc $CB$, circle theorem 3)\par
+    So $\angle CAP = \angle BDP$.\par
+    $\angle APC = \angle DPB$ \ (vertically opposite)}
+  \MethodRow{2}{State the similarity in matching order}{%
+    Two pairs of equal angles is enough (AAA).\par
+    List the vertices so equal angles line up.}{%
+    $A \leftrightarrow D$, \ $P \leftrightarrow P$, \ $C \leftrightarrow B$\par
+    $\triangle APC \sim \triangle DPB$ \ (AAA)}
+  \MethodRow{3}{Write the ratio of matching sides}{%
+    Then cross-multiply.}{%
+    \vspace{-3mm}\[ \begin{aligned}
+      \frac{AP}{DP} &= \frac{CP}{BP} \\
+      AP \times PB &= CP \times PD
+    \end{aligned} \]}
+  \MethodRow{4}{Use the rule}{%
+    Let one unknown piece be $x$.\par
+    Write the other piece in terms of $x$, then solve.}{%
+    Let $CP = x$, so $PD = 15 - x$.\par
+    \vspace{-3mm}\[ \begin{aligned}
+      x(15 - x) &= 4 \times 9 \\
+      x^2 - 15x + 36 &= 0 \\
+      (x - 3)(x - 12) &= 0
+    \end{aligned} \]
+    The pieces are $3$ and $12$: \ $CP = 3$ and $PD = 12$ (or the other way round).}
+\end{MethodTable}
+
+\WatchOut[Watch out --- match the angles, not the letters]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  The angle at $A$ matches the angle at $D$, not the angle at $B$.\par
+  Write the pairs of equal angles first, then write the similarity statement from them.\par
+  If the matching is wrong, the ratio gives $AP \times PD$, which is not true in general.}
+
+% ------------------------------------------------------------------------------
+% QUESTION 6
+% ------------------------------------------------------------------------------
+\Question{6}{}{Calculator}{%
+A circle has centre $O$ and radius $10$. The point $P$ is $6$ units from $O$.\par
+A chord at distance $d$ from $O$ has length $L = 2\sqrt{100 - d^2}$ (chord theorem 3 and Pythagoras).}\label{q6}
+
+\Part{a.}{The diameter through $P$ meets the circle at $A$ and $B$. Find $AP \times PB$.}{}{4}
+  {$AP = 10 - 6 = 4$ and $PB = 10 + 6 = 16$, so $AP \times PB = 64$.}
+
+\Part{b.}{Another chord $CD$ passes through $P$, with $CP = 8$. Find $PD$ and the length of $CD$.}{}{4}
+  {$8 \times PD = 64$, so $PD = 8$ and $CD = 16$.}
+
+\Part{c.}{Find $L$ when $d = 0$, $6$ and $8$. Describe what happens to $L$ as $d$ increases.}{}{4}
+  {$d = 0$: $20$. \ $d = 6$: $2\sqrt{64} = 16$. \ $d = 8$: $2\sqrt{36} = 12$.\newline
+   As the chord moves away from the centre it gets shorter, reaching $0$ at $d = 10$.}
+
+\Part{d.}{Explain why the chord $CD$ in part b is the \textbf{shortest} chord through $P$.}{}{5}
+  {$P$ is the midpoint of $CD$, so $OP \perp CD$ (chord theorem 4), and $CD$ is $6$ from $O$.\newline
+   Every other chord through $P$ is closer than $6$ to $O$, so by part c it is longer.}
+
+\Part{e.}{\textit{(Unscaffolded)} Show that every chord through a point $P$ inside a circle of radius $r$ is split into two pieces whose product is $r^2 - OP^2$.}{}{6}
+  {The diameter through $P$ is split into $r - OP$ and $r + OP$, with product $(r - OP)(r + OP) = r^2 - OP^2$.\newline
+   By the crossing-chords rule, every chord through $P$ has the same product as the diameter.}
+
+% ==============================================================================
+% SKILL 5: CIRCLES WITH A MOVING POINT (2G, 2H, 2I)
+% ==============================================================================
+\newpage\label{sk5}
+\NotesSectionHeading{Skill 5: Circles with a moving point (2G--2I)}
+
+\KeyIdea{If $\angle APB = 90^\circ$, then $P$ lies on the circle with diameter $AB$ (circle theorem 2, used backwards).\par\vspace{1.2mm}
+A tangent is perpendicular to the radius, so the radius, the tangent and the line to the centre make a right-angled triangle.\par\vspace{1.2mm}
+When a point moves, find what stays \textbf{fixed} (a length, an angle or a circle). Then decide where the thing you want is biggest.}
+
+\WorkedModelBox{Example 5}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Two fence posts $A$ and $B$ are $10$ m apart. Two straight fences run from $A$ and $B$ and meet at a point $P$ at a right angle.\par
+  \begin{center}\GSFence\end{center}
+  \QPart{a.}{Explain why $P$ must lie on the circle with diameter $AB$.}
+  \QPart{b.}{Find the largest possible area of $\triangle APB$.}
+  \QPart{c.}{$O$ is the midpoint of $AB$ and $\angle POB = \theta$. Show that $\angle PAB = \dfrac{\theta}{2}$, and find the fence lengths for the largest triangle.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 5 WORKING}
+  \MethodRow{1}{Find what stays fixed}{%
+    A right angle standing on $AB$ means a semicircle on $AB$.}{%
+    $\angle APB = 90^\circ$, and the angle in a semicircle is $90^\circ$.\par
+    So $P$ is on the circle with diameter $AB$: centre $O$, radius $5$ m.}
+  \MethodRow{2}{Write the area with a fixed base}{%
+    Use $AB$ as the base, which never changes.}{%
+    Area $= \frac{1}{2} \times 10 \times \text{height} = 5 \times \text{height}$}
+  \MethodRow{3}{Make the height as large as possible}{%
+    The highest point of a semicircle is directly above the centre.}{%
+    Largest height $=$ radius $= 5$ m.\par
+    Largest area $= 5 \times 5 = 25$ m$^2$.}
+  \MethodRow{4}{Use the angle at the centre}{%
+    Circle theorem 1: the angle at the centre is twice the angle at the circumference on the same arc.}{%
+    $\angle POB$ (centre) and $\angle PAB$ (circumference) both stand on arc $PB$, so $\angle PAB = \frac{\theta}{2}$.\par
+    At the top, $\theta = 90^\circ$, so $\angle PAB = 45^\circ$ and the triangle is isosceles.\par
+    $AP = PB = \frac{10}{\sqrt{2}} = 5\sqrt{2} \approx 7.07$ m.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- a fixed angle means a fixed circle]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  Students often try to choose a position for $P$ by guessing.\par
+  First find the path that $P$ must stay on. Here it is a semicircle, because the angle at $P$ never changes.\par
+  Then the question becomes ``which point on this path is best?'', which is much easier.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 7 AND 8
+% ------------------------------------------------------------------------------
+\Question{7}{}{Calculator}{%
+From a point $P$ at distance $d$ from the centre $O$ of a circle of radius $5$, two tangents $PA$ and $PB$ are drawn, each of length $t$.\par
+\begin{center}\GSTangents\end{center}}\label{q7}
+
+\Part{a.}{Show that $t = \sqrt{d^2 - 25}$. Find $t$ when $d = 13$.}{}{4}
+  {$\angle OAP = 90^\circ$ (tangent $\perp$ radius), so $t^2 + 5^2 = d^2$ and $t = \sqrt{d^2 - 25}$.\newline
+   $d = 13$: \ $t = \sqrt{144} = 12$.}
+
+\Part{b.}{How far from $O$ must $P$ be for the tangent to be as long as the radius? What is $\angle APB$ then?}{}{5}
+  {$\sqrt{d^2 - 25} = 5$, so $d^2 = 50$ and $d = 5\sqrt{2} \approx 7.07$.\newline
+   $OAPB$ has four equal sides and right angles at $A$ and $B$: it is a square, so $\angle APB = 90^\circ$.}
+
+\Part{c.}{Explain why $\angle APO = \frac{1}{2}\angle APB$. Find $d$ so that $\angle APB = 60^\circ$.}{}{5}
+  {$\triangle OAP \equiv \triangle OBP$ (RHS: right angles, common side $OP$, radii equal), so $\angle APO = \angle BPO$.\newline
+   $\angle APO = 30^\circ$: \ $\sin 30^\circ = \frac{5}{d}$, so $d = 10$.}
+
+\Part{d.}{Show that the area of the kite $OAPB$ is $5t$.}{}{3}
+  {Two congruent right-angled triangles, each $\frac{1}{2} \times 5 \times t$: \ area $= 5t$.}
+
+\Part{e.}{Describe what happens to $\angle APB$ as $P$ moves far away, and as $P$ moves towards the circle.}{}{4}
+  {Far away: $\sin \angle APO = \frac{5}{d}$ gets close to $0$, so $\angle APB$ shrinks towards $0^\circ$.\newline
+   Towards the circle: $\frac{5}{d}$ gets close to $1$, so $\angle APO \to 90^\circ$ and $\angle APB$ grows towards $180^\circ$.}
+
+\Question{8}{}{No calculator}{%
+$A$ and $B$ are fixed points on a circle with centre $O$, and $\angle AOB = 100^\circ$. The point $P$ moves around the circle. $Q$ is a point on the minor arc $AB$.\par
+\begin{center}\GSArc\end{center}}\label{q8}
+
+\Part{a.}{Find $\angle APB$ when $P$ is anywhere on the major arc. Give a reason.}{}{3}
+  {$\angle APB = \frac{1}{2} \times 100^\circ = 50^\circ$ (circle theorem 1). It is the same for every $P$ on the major arc (circle theorem 3).}
+
+\Part{b.}{Find $\angle AQB$. Give a reason.}{}{3}
+  {$APBQ$ is a cyclic quadrilateral, so $\angle AQB = 180^\circ - 50^\circ = 130^\circ$ (circle theorem 4).}
+
+\Part{c.}{Where on the major arc should $P$ be to make the area of $\triangle APB$ as large as possible? Explain.}{}{5}
+  {The base $AB$ is fixed, so the area is largest when the height from $P$ to $AB$ is largest.\newline
+   That is the point of the major arc furthest from $AB$: where the perpendicular bisector of $AB$ (through $O$) meets the major arc.}
+
+\Part{d.}{\textit{(Unscaffolded)} In that position, find $\angle PAB$.}{}{4}
+  {$P$ is on the perpendicular bisector of $AB$, so $PA = PB$ and the triangle is isosceles.\newline
+   $\angle APB = 50^\circ$, so $\angle PAB = \frac{180^\circ - 50^\circ}{2} = 65^\circ$.}

@@ -1,7 +1,9 @@
-# Year 12 Maths Methods extension booklets
+# Maths extension booklets (Year 12 Methods and Year 9 SEAL)
 
-Chapter-by-chapter extension work for Year 12 VCE Mathematical Methods (Units 3 & 4, VCAA study design 2023–2027).
-The material targets the hard VCAA exam questions and follows the Jacaranda textbook chapters.
+Chapter-by-chapter extension work for the teacher's classes, published as one website with a section per class.
+
+- **Year 12 VCE Mathematical Methods** (`chapters/methods/`): Units 3 & 4, VCAA study design 2023–2027. Targets the hard VCAA exam questions and follows the Jacaranda textbook chapters.
+- **Year 9 SEAL Mathematics** (`chapters/9seal/`): an accelerated Year 9 class. Chapter numbers and section letters (2A–2N) follow the class's own textbook and core notes ("9MAS" booklets). The class has learnt trigonometry. Same reader and house style, but no marks, no MCQs, and question tags are "Calculator" / "No calculator". Skills are parameter investigations: what happens as one quantity changes, where does the answer switch, when is it biggest.
 
 Students self-study. The teacher does not teach this material, so it has to make sense on its own.
 
@@ -13,13 +15,13 @@ Each chapter is published in two ways.
 ## Layout
 
 ```
-chapters/ch01/
-  chapter.json        title, textbook, contents groups, cross-reference notes, file list
+chapters/<class>/<ch>/   e.g. chapters/methods/ch01, chapters/9seal/ch02
+  chapter.json        class (course, course_title, course_order), title, textbook, contents groups, notes, file list
   src/preamble.tex    house "MCCC" guided-notes template + GraphMaker TikZ suite + layout macros
   src/macros.tex      booklet macros (\Question, \Part, \Sub, \VMCQ, \NeedSpace, \InfoBox) + chapter graphs
   src/b0.tex          cover and checklist
-  src/b1.tex..b3.tex  Skills 1-9 with examples and Q1-Q14 (b1 \inputs skill1.tex; b2 \inputs u_table.tex)
-  src/b4.tex          MCQs, hint ladder, summary table, final answers  ("back_file")
+  src/b1.tex..b3.tex  skills, examples and questions (methods/ch01: Skills 1-9, Q1-Q14; 9seal/ch02: Skills 1-8, Q1-Q12)
+  src/b4.tex          optional MCQs, then "% HINT LADDER AND SUMMARY", hint ladder, summary table, final answers ("back_file")
   src/graphs.txt      one line per graph: <name> <LaTeX call>; each becomes svg/<name>.svg
   svg/                generated graph SVGs (committed)
   pdf/                generated PDFs (committed)
@@ -30,24 +32,26 @@ scripts/
   page_template.html  the reader: top bar, slide-out contents, hash routing, reveal buttons, ticks and notes
   landing_template.html  docs/index.html, the list of chapters
 reference/            the teacher's own house files (GraphMaker macros, VCAA exam template) for reference
-docs/                 GitHub Pages site (generated; commit it)
+docs/                 GitHub Pages site (generated; commit it): docs/index.html lists classes,
+                      docs/<class>/<ch>/ holds each reader + PDFs. docs/ch01/ only redirects (old link).
 build/                scratch (git-ignored)
 ```
 
 ## Build
 
 ```
-python3 scripts/build.py ch01            # PDFs + HTML (+ graphs if an SVG is missing)
-python3 scripts/build.py ch01 --html     # HTML only (fast; no LaTeX run)
-python3 scripts/build.py ch01 --pdf      # PDFs only
-python3 scripts/build.py ch01 --graphs   # redraw all graph SVGs, then the HTML
+python3 scripts/build.py methods/ch01            # PDFs + HTML (+ graphs if an SVG is missing)
+python3 scripts/build.py methods/ch01 --html     # HTML only (fast; no LaTeX run)
+python3 scripts/build.py 9seal/ch02 --pdf        # PDFs only
+python3 scripts/build.py 9seal/ch02 --graphs     # redraw all graph/diagram SVGs, then the HTML
 python3 scripts/build.py --all
 ```
 
 - **Engine:** pdflatex. The preamble has a LuaLaTeX branch (fontspec), but pdflatex with mathptmx and helvet is what is tested.
 - **Teacher toggle:** `preamble.tex` must keep the line `\teacherfalse           % DEFAULT`. The build swaps it to make the solutions PDF.
 - **Graphs:** drawn with the same preamble and macros as the PDF. Each `graphs.txt` line must produce exactly one tikzpicture. SVG conversion uses `pdftocairo` (poppler) or falls back to `dvisvgm`.
-- **After editing any `.tex`,** rebuild both outputs (`build.py ch01`) and commit `docs/`, `chapters/*/pdf` and `chapters/*/svg` together, so the site and the PDFs never disagree.
+- **Diagrams:** geometry diagrams are plain TikZ macros in `macros.tex` (9seal uses `\GS...` names); list each in `graphs.txt` so the reader gets an SVG.
+- **After editing any `.tex`,** rebuild both outputs (`build.py <class>/<ch>`) and commit `docs/`, `chapters/*/pdf` and `chapters/*/svg` together, so the site and the PDFs never disagree.
 
 ## How the HTML is made
 
@@ -94,17 +98,19 @@ After building, grep `docs/<ch>/index.html` for stray `\\[a-zA-Z]` outside maths
 
 ## Adding a chapter
 
-1. Copy `chapters/ch01` to `chapters/ch02`.
+1. Copy an existing chapter of the same class (e.g. `chapters/9seal/ch02` to `chapters/9seal/ch03`). For a new class, make `chapters/<class>/` and set `course`, `course_title`, `course_blurb` and `course_order` in `chapter.json`.
 2. Keep `preamble.tex`. Clear the chapter-specific graphs out of `macros.tex`, `graphs.txt` and `svg/`.
 3. Write `b0.tex` (cover) and the skills files. Put MCQs, the hint ladder, the summary and final answers in the back file.
 4. Edit `chapter.json`:
-   - slug, titles, `storage_key` (must be unique per chapter), `file_prefix` and PDF names
+   - slug (`<class>/<ch>`), titles, `storage_key` (must be unique per chapter), `file_prefix` and PDF names
    - `latex_files`, `skills_files`, `back_file`
    - the contents `groups` (Jacaranda section ranges)
    - `notes` for skills whose practice lives elsewhere
-5. Run `python3 scripts/build.py ch02`. The landing page picks the chapter up automatically.
+5. Run `python3 scripts/build.py <class>/<ch>`. The landing page picks the chapter up automatically, under its class.
 
 ## Open questions from the teacher (not yet answered)
+
+- **9SEAL Chapter 2:** rebuilt from the teacher's 11 investigation tasks into 8 skills (the parallelogram-area task was dropped as routine; Task 1d's missing k = 1/2 was fixed). New material the teacher hasn't reviewed: the crossing-chords proof (Skill 4), crossed poles (Q5), K(3,3) non-planarity (Q11), "three polygons at a point" (Q2).
 
 - **Sum and product of roots:** have students been taught this? Skill 5 keeps it, with a short derivation.
 - **Two methods to confirm:** the "two graphs" method for a common point of a family (Skill 3, also used in Skill 6), and the CAS approach for three-variable systems (Skill 2). Both were implemented as written.

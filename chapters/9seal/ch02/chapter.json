@@ -1,0 +1,26 @@
+{
+ "number": 2,
+ "course": "9seal",
+ "course_title": "Year 9 SEAL Mathematics",
+ "course_blurb": "Extension investigations for each topic: what happens when one quantity can change?",
+ "course_order": 2,
+ "slug": "9seal/ch02",
+ "short_title": "Chapter 2 Extension",
+ "heading": "Chapter 2 Extension: Geometry and Networks",
+ "subtitle": "Year 9 SEAL Mathematics. Work through the skills alongside Chapter 2 of your textbook.",
+ "textbook": "Textbook",
+ "storage_key": "9seal-ch2ext",
+ "file_prefix": "9MAS_Ch02_Extension",
+ "pdf_student": "9MAS_Ch02_Extension_Notes.pdf",
+ "pdf_solutions": "9MAS_Ch02_Extension_Worked_Solutions.pdf",
+ "latex_files": ["b0", "b1", "b2", "b3", "b4"],
+ "skills_files": ["b1", "b2", "b3"],
+ "back_file": "b4",
+ "groups": [
+  {"name": "Polygons, congruence and similarity", "sections": "Textbook 2A&ndash;2E", "views": ["skill-1", "skill-2", "skill-3"]},
+  {"name": "Circles", "sections": "Textbook 2F&ndash;2I", "views": ["skill-4", "skill-5"]},
+  {"name": "Networks", "sections": "Textbook 2K&ndash;2N", "views": ["skill-6", "skill-7", "skill-8"]},
+  {"name": "Reference", "sections": "All skills", "views": ["summary"]}
+ ],
+ "notes": {}
+}

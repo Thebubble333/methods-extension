@@ -1,0 +1,227 @@
+% ==============================================================================
+% SKILL 6: COUNTING WITH THE DEGREE SUM (2K, 2L)
+% ==============================================================================
+\newpage\label{sk6}
+\NotesSectionHeading{Skill 6: Counting with the degree sum (2K--2L)}
+
+\KeyIdea{Every edge has two ends, so it adds $2$ to the total of all the degrees:
+\[ \text{sum of degrees} = 2 \times \text{number of edges} \]
+So the degree sum is always \textbf{even}.\par\vspace{1.2mm}
+Use this to count edges without drawing them, or to prove that a graph is impossible.}
+
+\WorkedModelBox{Example 6}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  At a party, every pair of the $n$ guests shakes hands exactly once.\par
+  \begin{center}\GSKFive\end{center}
+  {\footnotesize The graph for $n = 5$: guests are vertices, handshakes are edges. This is the \textbf{complete graph} $K_5$.}
+  \QPart{a.}{Show that there are $\dfrac{n(n - 1)}{2}$ handshakes.}
+  \QPart{b.}{There were $45$ handshakes. How many guests were there?}
+  \QPart{c.}{At a different party, could each of $7$ guests shake hands with exactly $3$ others?}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 6 WORKING}
+  \MethodRow{1}{Model it as a graph}{%
+    Decide what the vertices and the edges are.}{%
+    Vertices: guests. \ Edges: handshakes.}
+  \MethodRow{2}{Find the degrees}{%
+    Count the edges at each vertex.}{%
+    Each guest shakes hands with the other $n - 1$, so every degree is $n - 1$.}
+  \MethodRow{3}{Use the degree sum}{%
+    Add the degrees, then halve.}{%
+    Sum of degrees $= n(n - 1)$\par
+    Number of edges $= \dfrac{n(n - 1)}{2}$}
+  \MethodRow{4}{Solve for the unknown}{%
+    Set up an equation and look for a whole-number answer.}{%
+    $\frac{n(n - 1)}{2} = 45$, so $n(n - 1) = 90 = 10 \times 9$.\par
+    $n = 10$ guests.}
+  \MethodRow{5}{Test whether a graph can exist}{%
+    Add the degrees you are asked for.\par
+    An odd total means it is impossible.}{%
+    $7 \times 3 = 21$, which is odd.\par
+    So it is \textbf{impossible}: there would be $10.5$ handshakes.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- an even total is not enough]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  An odd degree sum proves a graph is impossible.\par
+  But an even degree sum does \textbf{not} prove a graph is possible. Question 10 has an example.\par
+  To show a graph is possible, draw one.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 9 AND 10
+% ------------------------------------------------------------------------------
+\Question{9}{}{No calculator}{%
+$K_n$ is the complete graph with $n$ vertices.}\label{q9}
+
+\Part{a.}{A round-robin competition has $8$ teams, and every team plays every other team once. How many games are played?}{}{3}
+  {$\frac{8 \times 7}{2} = 28$ games.}
+
+\Part{b.}{For which $n$ does $K_n$ have an Eulerian circuit? Explain.}{}{4}
+  {An Eulerian circuit needs every degree to be even.\newline
+   Every degree is $n - 1$, which is even when $n$ is \textbf{odd}.}
+
+\Part{c.}{\textit{(Unscaffolded)} For which $n$ does $K_n$ have an Eulerian trail but no Eulerian circuit?}{}{5}
+  {A trail without a circuit needs exactly $2$ odd-degree vertices.\newline
+   If $n$ is even, all $n$ vertices have odd degree, so we need $n = 2$ ($K_2$ is a single edge).}
+
+\Part{d.}{Prove that every graph has an even number of vertices with odd degree.}{}{5}
+  {The degree sum is even. The even degrees add to an even number.\newline
+   So the odd degrees must also add to an even number, which needs an even number of them.}
+
+\Question{10}{}{No calculator}{%
+Each list gives the degrees of a graph with no loops and no repeated edges. Decide whether each graph is possible. Draw it, or explain why it can't exist.}\label{q10}
+
+\Part{a.}{$1, \ 2, \ 2, \ 3, \ 3$}{}{3}
+  {The sum is $11$, which is odd. \textbf{Impossible.}}
+
+\Part{b.}{$3, \ 3, \ 3, \ 3$}{}{3}
+  {Possible: $K_4$, where each vertex joins the other three.}
+
+\Part{c.}{$3, \ 3, \ 3, \ 3, \ 3, \ 3$}{}{4}
+  {Possible, for example two triangles with each vertex of one joined to one vertex of the other (a prism).\newline
+   (Or three ``houses'' each joined to three ``utilities'', $K_{3,3}$.)}
+
+\Part{d.}{\textit{(Unscaffolded)} $3, \ 3, \ 3, \ 1$}{}{5}
+  {The sum is $10$, which is even, but it is still \textbf{impossible}.\newline
+   With only $4$ vertices, a degree-$3$ vertex joins all three others. So the three degree-$3$ vertices are all joined to the last vertex, which would have degree $3$, not $1$.}
+
+% ==============================================================================
+% SKILL 7: WHICH GRAPHS CAN BE PLANAR? (2M)
+% ==============================================================================
+\newpage\label{sk7}
+\NotesSectionHeading{Skill 7: Which graphs can be planar? (2L--2M)}
+
+\KeyIdea{Take a connected planar graph with no loops or repeated edges, and at least $3$ vertices.\par\vspace{1.2mm}
+Every face has at least $3$ edges around it, and every edge borders at most $2$ faces. So $3f \le 2e$.\par\vspace{1.2mm}
+Combine this with Euler's formula $v + f = e + 2$ to get a limit on the number of edges.\par\vspace{1.2mm}
+A graph with too many edges \textbf{cannot} be planar, however you redraw it.}
+
+\WorkedModelBox{Example 7}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  \QPart{a.}{Show that a connected planar graph like this has $e \le 3v - 6$.}
+  \QPart{b.}{Use part a to show that $K_5$ is not planar.}
+  \QPart{c.}{What is the largest number of edges a planar graph with $8$ vertices can have?}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 7 WORKING}
+  \MethodRow{1}{Count edges around the faces}{%
+    Go round every face and count its edges.\par
+    Each face gives at least $3$, and each edge is counted at most twice.}{%
+    $3f \le 2e$}
+  \MethodRow{2}{Use Euler's formula}{%
+    Make $f$ the subject and substitute.}{%
+    \vspace{-3mm}\[ \begin{aligned}
+      f &= e + 2 - v \\
+      3(e + 2 - v) &\le 2e \\
+      3e + 6 - 3v &\le 2e \\
+      e &\le 3v - 6
+    \end{aligned} \]}
+  \MethodRow{3}{Test the graph}{%
+    Count $v$ and $e$, and check the limit.}{%
+    $K_5$: \ $v = 5$, \ $e = \frac{5 \times 4}{2} = 10$.\par
+    Limit: $3 \times 5 - 6 = 9$.\par
+    $10 > 9$, so $K_5$ is \textbf{not planar}.}
+  \MethodRow{4}{Find the largest value}{%
+    Substitute into the limit.}{%
+    $v = 8$: \ $e \le 3 \times 8 - 6 = 18$.\par
+    So at most $18$ edges.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- the rule only works one way]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  If $e > 3v - 6$, the graph is definitely \textbf{not} planar.\par
+  If $e \le 3v - 6$, you can't conclude anything: the graph might still be non-planar.\par
+  For example, $K_{3,3}$ has $v = 6$ and $e = 9 \le 12$, but it is not planar. Question 11 shows how to prove it.}
+
+% ------------------------------------------------------------------------------
+% QUESTION 11
+% ------------------------------------------------------------------------------
+\Question{11}{}{No calculator}{%
+Three houses each need to be joined to three utilities (water, gas and power), with no lines crossing. This is the graph $K_{3,3}$.\par
+\begin{center}\GSKThreeThree\end{center}}\label{q11}
+
+\Part{a.}{Use $e = \dfrac{n(n - 1)}{2}$ and the rule $e \le 3v - 6$ to find every $n \ge 3$ for which $K_n$ could be planar.}{}{6}
+  {$\frac{n(n - 1)}{2} \le 3n - 6 \iff n^2 - n \le 6n - 12 \iff n^2 - 7n + 12 \le 0 \iff (n - 3)(n - 4) \le 0$.\newline
+   So $n = 3$ or $n = 4$ (and both of these really are planar).}
+
+\Part{b.}{Explain why every face of a planar drawing of $K_{3,3}$ would need at least $4$ edges around it.}{}{5}
+  {Every edge joins a house to a utility, so a walk round a face alternates house, utility, house, utility and so on.\newline
+   It returns to its start only after an even number of edges, and $2$ is impossible (no repeated edges), so each face has at least $4$.}
+
+\Part{c.}{Show that a connected planar graph in which every face has at least $4$ edges has $e \le 2v - 4$.}{}{6}
+  {$4f \le 2e$, so $2f \le e$. \ Euler: $f = e + 2 - v$.\newline
+   $2(e + 2 - v) \le e$, so $2e + 4 - 2v \le e$ and $e \le 2v - 4$.}
+
+\Part{d.}{Hence show that the three houses can't all be joined to the three utilities without lines crossing.}{}{3}
+  {$K_{3,3}$: \ $v = 6$, $e = 9$. Limit: $2 \times 6 - 4 = 8$.\newline
+   $9 > 8$, so $K_{3,3}$ is not planar: some lines must cross.}
+
+% ==============================================================================
+% SKILL 8: SHORTEST PATHS WITH A CHANGING EDGE (2N)
+% ==============================================================================
+\newpage\label{sk8}
+\NotesSectionHeading{Skill 8: Shortest paths with a changing edge (2N)}
+
+\KeyIdea{When one edge has an unknown length $x$, the shortest route can switch as $x$ changes.\par\vspace{1.2mm}
+Find the best route that \textbf{uses} the edge (in terms of $x$), and the best route that \textbf{avoids} it (a number).\par\vspace{1.2mm}
+The route switches where the two are equal.}
+
+\WorkedModelBox{Example 8}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  In this network, the road $DF$ has length $x$.\par
+  \begin{center}\GSNet{x}{2}{10}\end{center}
+  \QPart{a.}{Find the shortest path from $A$ to $F$ when $x = 3$ and when $x = 7$.}
+  \QPart{b.}{Find the values of $x$ for which the shortest path from $A$ to $F$ uses road $DF$.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 8 WORKING}
+  \MethodRow{1}{Find the shortest distances to the ends of the edge}{%
+    Use Dijkstra's algorithm from $A$, but stop before you need $x$.}{%
+    $A \to C$: $2$. \ $A \to B$: $2 + 1 = 3$ (via $C$).\par
+    $A \to D$: $3 + 5 = 8$ (via $C$, $B$).\par
+    $A \to E$: $8 + 2 = 10$ (via $D$; $A$--$C$--$E$ is $12$).}
+  \MethodRow{2}{Best route that uses the edge}{%
+    Shortest distance to one end, plus $x$.}{%
+    $A \to D \to F$: \ $8 + x$}
+  \MethodRow{3}{Best route that avoids the edge}{%
+    Use the other way into $F$.}{%
+    $A \to E \to F$: \ $10 + 3 = 13$}
+  \MethodRow{4}{Compare}{%
+    Solve the inequality, and note the tie.}{%
+    $8 + x < 13$, so $x < 5$.\par
+    At $x = 5$ both routes take $13$.}
+  \MethodRow{5}{Answer the questions}{%
+    Check the specific values against your rule.}{%
+    \textbf{a.} \ $x = 3$: $A$--$C$--$B$--$D$--$F$, length $11$.\par
+    \textbf{a.} \ $x = 7$: $A$--$C$--$B$--$D$--$E$--$F$, length $13$.\par
+    \textbf{b.} \ $x < 5$ \ (at $x = 5$ there are two shortest paths)}
+\end{MethodTable}
+
+\WatchOut[Watch out --- the route ``avoiding'' the edge can share most of the path]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  Both best routes go $A$--$C$--$B$--$D$ first. They only differ at the end.\par
+  Don't compare whole routes you've guessed. Find the shortest distance to each end of the changing edge first (Step 1).}
+
+% ------------------------------------------------------------------------------
+% QUESTION 12
+% ------------------------------------------------------------------------------
+\Question{12}{}{No calculator}{%
+This is the network from Example 8, with $DF = 6$, but now the road $DE$ has length $y$, where $y > 0$.\par
+\begin{center}\GSNet{6}{y}{10}\end{center}}\label{q12}
+
+\Part{a.}{Find the shortest path from $A$ to $F$ and its length when $y = 1$ and when $y = 5$.}{}{4}
+  {$y = 1$: $A$--$C$--$B$--$D$--$E$--$F$, length $8 + 1 + 3 = 12$.\newline
+   $y = 5$: $A$--$C$--$B$--$D$--$F$, length $8 + 6 = 14$.}
+
+\Part{b.}{Find the values of $y$ for which the shortest path uses road $DE$.}{}{5}
+  {Using $DE$: $8 + y + 3 = 11 + y$. \ Avoiding it: $A$--$C$--$B$--$D$--$F$ is $14$, and $A$--$C$--$E$--$F$ is $15$.\newline
+   $11 + y < 14$, so $y < 3$.}
+
+\Part{c.}{\textit{(Unscaffolded)} Put $DE$ back to $2$, but now let road $CE$ have length $z$. For which $z$ does the shortest path from $A$ to $F$ use road $CE$?\par
+  \begin{center}\GSNet{6}{2}{z}\end{center}}{}{6}
+  {Using $CE$: $A$--$C$--$E$--$F$ is $2 + z + 3 = 5 + z$.\newline
+   Avoiding $CE$: the best is $A$--$C$--$B$--$D$--$E$--$F$, length $13$.\newline
+   $5 + z < 13$, so $z < 8$.}

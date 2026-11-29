@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Build one chapter (or all chapters) of the extension booklets.
 
-    python3 scripts/build.py ch01            # PDFs + HTML reader (+ graphs if any SVG is missing)
-    python3 scripts/build.py ch01 --pdf      # only the two PDFs
-    python3 scripts/build.py ch01 --html     # only the HTML reader
-    python3 scripts/build.py ch01 --graphs   # redraw every graph SVG, then rebuild the HTML
-    python3 scripts/build.py --all           # every chapter in chapters/
+    python3 scripts/build.py methods/ch01            # PDFs + HTML reader (+ graphs if any SVG is missing)
+    python3 scripts/build.py methods/ch01 --pdf      # only the two PDFs
+    python3 scripts/build.py methods/ch01 --html     # only the HTML reader
+    python3 scripts/build.py 9seal/ch02 --graphs     # redraw every graph SVG, then rebuild the HTML
+    python3 scripts/build.py --all                   # every chapter of every class
 
-Inputs  : chapters/<ch>/chapter.json, chapters/<ch>/src/*.tex, chapters/<ch>/src/graphs.txt
-Outputs : chapters/<ch>/pdf/<prefix>_Notes.pdf and _Worked_Solutions.pdf
-          chapters/<ch>/svg/<graph>.svg        (committed, so the site can be rebuilt without LaTeX graphs)
-          docs/<ch>/index.html + both PDFs (this is what GitHub Pages serves)
-          docs/index.html                      (the list of chapters)
-Scratch : build/<ch>/                          (ignored by git; LaTeX logs live here)
+A chapter is named <class>/<chapter>, matching its folder under chapters/.
+
+Inputs  : chapters/<class>/<ch>/chapter.json, src/*.tex, src/graphs.txt
+Outputs : chapters/<class>/<ch>/pdf/<prefix>_Notes.pdf and _Worked_Solutions.pdf
+          chapters/<class>/<ch>/svg/<graph>.svg  (committed, so the site can be rebuilt without LaTeX graphs)
+          docs/<class>/<ch>/index.html + both PDFs (this is what GitHub Pages serves)
+          docs/index.html                        (the list of classes and chapters)
+Scratch : build/<class>/<ch>/                    (ignored by git; LaTeX logs live here)
 
 Needs pdflatex (TeX Live or MacTeX). Redrawing graphs also needs pdftocairo (poppler)
 or, failing that, dvisvgm.
@@ -87,7 +89,7 @@ def build_pdfs(chdir, work, cfg):
         open(os.path.join(work, stem + '.tex'), 'w').write(doc)
         pages = pdflatex(work, stem)
         shutil.copy(os.path.join(work, stem + '.pdf'), os.path.join(chdir, 'pdf', target))
-        print('  %-10s %3s pages -> chapters/%s/pdf/%s' % (stem, pages, cfg['slug'], target))
+        print('  %-10s %3s pages -> %s/pdf/%s' % (stem, pages, os.path.relpath(chdir, ROOT), target))
 
 
 def build_graphs(chdir, work):
@@ -118,7 +120,7 @@ def build_graphs(chdir, work):
             r = run(['dvisvgm', '--pdf', '--page=%d' % i, '--no-fonts', '-o', out, 'graphs.pdf'], work)
         if r.returncode or not os.path.exists(out):
             sys.exit('Could not draw %s:\n%s' % (name, r.stderr))
-    print('  graphs     %3d drawn  -> chapters/%s/svg/' % (len(graphs), os.path.basename(chdir)))
+    print('  graphs     %3d drawn  -> %s/svg/' % (len(graphs), os.path.relpath(chdir, ROOT)))
 
 
 def build_html(chdir, work, cfg):
@@ -138,28 +140,40 @@ def build_html(chdir, work, cfg):
 
 
 def build_landing():
-    """docs/index.html: a plain list of every chapter that has been built."""
-    cards = []
-    for path in sorted(glob.glob(os.path.join(ROOT, 'chapters', '*', 'chapter.json'))):
+    """docs/index.html: every built chapter, grouped by class (in the order of the classes' first chapters)."""
+    courses = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, 'chapters', '*', '*', 'chapter.json'))):
         c = json.load(open(path))
-        if os.path.exists(os.path.join(ROOT, 'docs', c['slug'], 'index.html')):
-            cards.append('<li><a href="%s/"><b>%s</b><span>%s</span></a>'
-                         '<a class="pdf" href="%s/%s">Questions PDF</a><a class="pdf" href="%s/%s">Solutions PDF</a></li>'
-                         % (c['slug'], c['heading'], c['subtitle'], c['slug'], c['pdf_student'], c['slug'], c['pdf_solutions']))
+        if not os.path.exists(os.path.join(ROOT, 'docs', c['slug'], 'index.html')):
+            continue
+        courses.setdefault(c['course'], {'title': c['course_title'], 'blurb': c.get('course_blurb', ''),
+                                         'order': c.get('course_order', 99), 'items': []})
+        courses[c['course']]['items'].append(
+            '<li><a href="%s/"><b>%s</b><span>%s</span></a>'
+            '<a class="pdf" href="%s/%s">Questions PDF</a><a class="pdf" href="%s/%s">Solutions PDF</a></li>'
+            % (c['slug'], c['heading'], c['subtitle'], c['slug'], c['pdf_student'], c['slug'], c['pdf_solutions']))
+    sections = []
+    for key, co in sorted(courses.items(), key=lambda kv: (kv[1]['order'], kv[1]['title'])):
+        sections.append('<section id="%s"><h2>%s</h2><p class="blurb">%s</p><ol>\n%s\n</ol></section>'
+                        % (key, co['title'], co['blurb'], '\n'.join(co['items'])))
     tpl = open(os.path.join(SCRIPTS, 'landing_template.html')).read()
-    open(os.path.join(ROOT, 'docs', 'index.html'), 'w').write(tpl.replace('%%CHAPTERS%%', '\n'.join(cards)))
+    open(os.path.join(ROOT, 'docs', 'index.html'), 'w').write(tpl.replace('%%CHAPTERS%%', '\n'.join(sections)))
     open(os.path.join(ROOT, 'docs', '.nojekyll'), 'w').write('')
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('chapter', nargs='?', help='chapter folder name, e.g. ch01')
+    ap.add_argument('chapter', nargs='?', help='class/chapter, e.g. methods/ch01 or 9seal/ch02')
     ap.add_argument('--all', action='store_true', help='build every chapter')
     ap.add_argument('--pdf', action='store_true', help='only build the PDFs')
     ap.add_argument('--html', action='store_true', help='only build the HTML reader')
     ap.add_argument('--graphs', action='store_true', help='redraw all graph SVGs (then rebuild the HTML)')
     a = ap.parse_args()
-    chapters = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(ROOT, 'chapters', '*', 'chapter.json'))) if a.all else [a.chapter]
+    found = sorted(os.path.relpath(os.path.dirname(p), os.path.join(ROOT, 'chapters'))
+                   for p in glob.glob(os.path.join(ROOT, 'chapters', '*', '*', 'chapter.json')))
+    chapters = found if a.all else [a.chapter.strip('/')]
+    if not a.all and a.chapter and chapters[0] not in found:
+        ap.error('no chapter called %s; choose from: %s' % (a.chapter, ', '.join(found)))
     if not chapters or chapters == [None]:
         ap.error('name a chapter (e.g. ch01) or use --all')
     only = a.pdf or a.html or a.graphs

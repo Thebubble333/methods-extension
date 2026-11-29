@@ -1,0 +1,258 @@
+% ==============================================================================
+% QUESTION MACROS (shared with the Year 12 booklets) + 9SEAL CHAPTER 2 DIAGRAMS
+% ==============================================================================
+\usetikzlibrary{intersections}
+\newcommand{\NeedSpace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi}
+
+% ---------- Questions (VCAA exam layout) ----------
+% \Question{<num>}{<marks text>}{<Tech-free/Tech-active>}{<stem>}
+\newcommand{\Question}[4]{%
+  \par\addvspace{6mm}\NeedSpace{45mm}%
+  \noindent{\sffamily\bfseries Question #1}\if\relax\detokenize{#2}\relax\else\ {\sffamily (#2)}\fi\hspace{3mm}\TechTag{#3}\par\vspace{2mm}%
+  {\rmfamily\normalsize\setlength{\parskip}{1.6mm}\setlength{\abovedisplayskip}{2mm}\setlength{\belowdisplayskip}{2mm}#4\par}%
+}
+% \Part{<label>}{<text>}{<marks>}{<number of lines>}{<worked solution>}
+\newlength{\partmarkw}\setlength{\partmarkw}{20mm}
+\NewDocumentCommand{\Part}{m +m m m +m}{%
+  \par\vspace{4mm}\noindent
+  \begin{minipage}{\linewidth}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries #1}%
+    \begin{minipage}[t]{\dimexpr\linewidth-8mm-\partmarkw-2mm\relax}\raggedright\rmfamily\normalsize\setlength{\parskip}{1.4mm}#2\par\end{minipage}%
+    \hfill\begin{minipage}[t]{\partmarkw}\raggedleft\sffamily\small #3\end{minipage}\par
+    \vspace{0.5mm}%
+    \hspace*{8mm}\begin{minipage}{\dimexpr\linewidth-8mm-\partmarkw-2mm\relax}\worklines[{#5}]{#4}\end{minipage}%
+  \end{minipage}\par
+}
+% Sub-items inside a part, listed vertically: \Sub{i.}{text}
+\newcommand{\Sub}[2]{\par\vspace{0.8mm}\noindent\hangindent=7mm\hangafter=1\makebox[7mm][l]{\sffamily\bfseries #1}#2\par}
+
+% ---------- Multiple choice (VCAA layout, options listed vertically) ----------
+% \VMCQ{<num>}{<stem>}{A}{B}{C}{D}{E}{<teacher answer and reason>}
+\NewDocumentCommand{\VMCQ}{m +m m m m m m +m}{%
+  \par\addvspace{7mm}\noindent
+  \begin{minipage}{\linewidth}
+    {\sffamily\bfseries MCQ #1}\par\vspace{2mm}
+    {\rmfamily\normalsize #2\par}\vspace{2.5mm}
+    {\rmfamily\normalsize
+    \noindent\makebox[8mm][l]{\sffamily\bfseries A.}#3\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries B.}#4\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries C.}#5\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries D.}#6\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries E.}#7\par}
+    \ifteacher
+      \par\vspace{2.5mm}\noindent\hbox{\textcolor{teachersolcolor!35}{\vrule width 1.6pt}\hspace{2.4mm}%
+      \begin{minipage}[t]{\dimexpr\linewidth-2.4mm-1.6pt\relax}{\color{teachersolcolor}\rmfamily\small\setlength{\baselineskip}{1.25\baselineskip}#8\par}\end{minipage}}%
+    \fi
+  \end{minipage}\par
+}
+
+% ---------- Single-column step list (for skills without a worked table) ----------
+\newcommand{\PlainStep}[3]{\StepBlock{#1}{#2}{#3}}
+
+% ---------- Graph captions ----------
+\newcommand{\GraphCap}[1]{\par\vspace{1mm}{\footnotesize #1}}
+
+\newcommand{\InfoBox}[2]{%
+  \par\vspace{1.5mm}\noindent
+  \setlength{\fboxsep}{2.6mm}\setlength{\fboxrule}{0.7pt}%
+  \fcolorbox{keyidealine}{keyideabg}{%
+    \parbox{\dimexpr182mm-5.2mm-1.4pt\relax}{%
+      {\sffamily\small\bfseries #1}\par\vspace{0.8mm}%
+      {\rmfamily\small\setlength{\parskip}{1.6mm}\setlength{\baselineskip}{1.2\baselineskip}#2}%
+    }%
+  }\par\vspace{2mm}%
+}
+
+
+% ==============================================================================
+% CHAPTER 2 DIAGRAMS (plain TikZ; each is listed in graphs.txt for the web reader)
+% ==============================================================================
+\tikzset{gmcurve/.style={line width=1.1pt, black},
+         gmdash/.style={line width=0.8pt, black, dash pattern=on 4pt off 3pt},
+         gmlab/.style={font=\footnotesize, fill=white, inner sep=1pt},
+         gsline/.style={line width=0.9pt, black},
+         gsthin/.style={line width=0.6pt, black},
+         gsdot/.style={circle, fill=black, inner sep=0pt, minimum size=4pt},
+         gsv/.style={circle, fill=black, inner sep=0pt, minimum size=5pt},
+         gslab/.style={font=\small}}
+
+% ----- Skill 1, Question 2: a square and two octagons meeting at a point -----
+\newcommand{\GSTile}{{\footnotesize\begin{tikzpicture}[scale=0.55]
+  \coordinate (O) at (0,0);
+  \draw[gsline, fill=black!6] (O) -- (2,0) -- (2,-2) -- (0,-2) -- cycle;
+  \draw[gsline, fill=black!14] (O) \foreach \i in {1,...,7} { -- ++({90+45*\i}:2) } -- cycle;
+  \draw[gsline, fill=black!14] (O) -- (2,0) \foreach \i in {1,...,6} { -- ++({45*\i}:2) } -- cycle;
+  \node[gsdot] at (O) {};
+  \node at (1,-1) {$4$}; \node at (-2.41,-1) {$8$}; \node at (1,2.41) {$8$};
+\end{tikzpicture}}}
+
+% ----- Skill 2, Example 2: SSA as a compass arm -----
+\newcommand{\GSSSA}{{\footnotesize\begin{tikzpicture}[scale=0.42]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at ({10*cos(30)},5);
+  \draw[gsline] (A) -- (B);
+  \draw[gsline] (A) -- (19,0);
+  \draw[gsthin, dashed] (B) -- ({10*cos(30)},0);
+  \draw[gsthin] ({10*cos(30)-0.5},0) -- ({10*cos(30)-0.5},0.5) -- ({10*cos(30)},0.5);
+  \draw[gsthin, dash pattern=on 2pt off 2pt] ($(B)+(-152:8)$) arc[start angle=-152, end angle=-28, radius=8];
+  \coordinate (C1) at ({10*cos(30)-sqrt(39)},0);
+  \coordinate (C2) at ({10*cos(30)+sqrt(39)},0);
+  \draw[gsline] (B) -- (C1); \draw[gsline] (B) -- (C2);
+  \node[gsdot] at (C1) {}; \node[gsdot] at (C2) {};
+  \node[below] at (C1) {$C_1$}; \node[below] at (C2) {$C_2$};
+  \node[left] at (A) {$A$}; \node[above] at (B) {$B$};
+  \node[above left] at (4.2,2.5) {$10$};
+  \node[left] at ({10*cos(30)},2.3) {$h$};
+  \node at (2.6,0.65) {$30^\circ$};
+  \node[right] at (11.8,3) {$a$}; \node[left] at (6.6,2) {$a$};
+\end{tikzpicture}}}
+
+% ----- Skill 3, Example 3: rectangle standing in a triangle -----
+\newcommand{\GSRect}{{\footnotesize\begin{tikzpicture}[scale=0.42]
+  \draw[gsline] (0,0) -- (12,0) -- (6,8) -- cycle;
+  \draw[gsline, fill=black!8] (3,0) rectangle (9,4);
+  \draw[gsthin, dashed] (6,4) -- (6,8);
+  \node[below] at (6,0) {$12$};
+  \node[left] at (3,2) {$h$};
+  \node[above] at (6.9,4) {$w$};
+  \draw[gsthin, <->] (13,0) -- (13,8); \node[right] at (13,4) {$8$};
+  \draw[gsthin] (6.15,6.3) -- (6.9,6.6); \node[right] at (6.85,6.65) {$8 - h$};
+\end{tikzpicture}}}
+
+% ----- Skill 3, Example 3: area of the rectangle against its height -----
+\newcommand{\GSRectArea}{{\footnotesize\begin{tikzpicture}[x=0.45cm, y=0.11cm]
+  \draw[gsthin, ->] (0,0) -- (9,0) node[right] {$h$};
+  \draw[gsthin, ->] (0,0) -- (0,28) node[above] {$A$};
+  \foreach \t in {2,4,6,8} \draw[gsthin] (\t,0) -- (\t,-0.8) node[below] {$\t$};
+  \foreach \t in {12,24} \draw[gsthin] (0,\t) -- (-0.25,\t) node[left] {$\t$};
+  \draw[gmcurve] plot[domain=0:8, samples=60] (\x,{1.5*\x*(8-\x)});
+  \draw[gmdash] (4,0) -- (4,24) -- (0,24);
+  \node[gsdot] at (4,24) {};
+  \node[above right] at (4,24) {$(4, 24)$};
+\end{tikzpicture}}}
+
+% ----- Skill 3, Question 4: shadow under a street light -----
+\newcommand{\GSShadow}{{\footnotesize\begin{tikzpicture}[scale=0.62]
+  \draw[gsline] (-0.5,0) -- (10,0);
+  \draw[gsline] (0,0) -- (0,4.8);
+  \node[gsdot] at (0,4.8) {};
+  \draw[line width=2pt] (6,0) -- (6,1.6);
+  \draw[gsthin, dashed] (0,4.8) -- (9,0);
+  \node[left] at (0,2.4) {$4.8$ m};
+  \node[left] at (6,0.9) {$h$};
+  \draw[gsthin, <->] (0,-0.45) -- (6,-0.45); \node[below] at (3,-0.45) {$d$};
+  \draw[gsthin, <->] (6,-0.45) -- (9,-0.45); \node[below] at (7.5,-0.45) {$s$};
+\end{tikzpicture}}}
+
+% ----- Skill 3, Question 5: two poles with crossed wires -----
+\newcommand{\GSPoles}{{\footnotesize\begin{tikzpicture}[scale=0.55]
+  \draw[gsline] (-0.5,0) -- (8.5,0);
+  \draw[line width=2pt] (0,0) -- (0,6);
+  \draw[line width=2pt] (8,0) -- (8,3);
+  \draw[gsthin] (0,6) -- (8,0);
+  \draw[gsthin] (8,3) -- (0,0);
+  \node[gsdot] at ({8*6/9},2) {};
+  \draw[gsthin, dashed] ({8*6/9},2) -- ({8*6/9},0);
+  \node[left] at (0,3) {$6$ m}; \node[right] at (8,1.5) {$3$ m};
+  \node[right] at ({8*6/9},1) {$y$};
+  \draw[gsthin, <->] (0,-0.45) -- (8,-0.45); \node[below] at (4,-0.45) {$d$};
+\end{tikzpicture}}}
+
+% ----- Skill 4, Example 4: two chords crossing at P -----
+\newcommand{\GSChords}{{\footnotesize\begin{tikzpicture}[scale=1.35]
+  \draw[gsline] (0,0) circle (1);
+  \coordinate (A) at (160:1); \coordinate (B) at (10:1);
+  \coordinate (C) at (105:1); \coordinate (D) at (-75:1);
+  \path[name path=ab] (A) -- (B); \path[name path=cd] (C) -- (D);
+  \draw[gsline] (A) -- (B); \draw[gsline] (C) -- (D);
+  \draw[gsthin] (A) -- (C); \draw[gsthin] (D) -- (B);
+  \path[name intersections={of=ab and cd, by=P}];
+  \node[gsdot] at (P) {};
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$};
+  \node[above] at (C) {$C$}; \node[below] at (D) {$D$};
+  \node[below left] at (P) {$P$};
+\end{tikzpicture}}}
+
+% ----- Skill 5, Example 5: fences meeting at a right angle -----
+\newcommand{\GSFence}{{\footnotesize\begin{tikzpicture}[scale=0.42]
+  \draw[gsthin, dashed] (5,0) arc (0:180:5);
+  \coordinate (A) at (-5,0); \coordinate (B) at (5,0); \coordinate (O) at (0,0);
+  \coordinate (P) at (120:5);
+  \draw[gsline] (A) -- (P) -- (B);
+  \draw[gsline] (A) -- (B);
+  \draw[gsthin] (O) -- (P);
+  \draw[gsthin] ($(P)!0.55cm!(A)$) -- ($(P)!0.55cm!(A)+(P)!0.55cm!(B)-(P)$) -- ($(P)!0.55cm!(B)$);
+  \node[gsdot] at (O) {}; \node[gsdot] at (P) {};
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[below] at (O) {$O$};
+  \node[above left] at (P) {$P$};
+  \draw[gsthin] (1.1,0) arc[start angle=0, end angle=120, radius=1.1];
+  \node at (60:1.75) {$\theta$};
+  \node[below] at (2.5,0) {$5$}; \node[below] at (-2.5,0) {$5$};
+\end{tikzpicture}}}
+
+% ----- Skill 5, Question 7: two tangents from P -----
+\newcommand{\GSTangents}{{\footnotesize\begin{tikzpicture}[scale=0.5]
+  \draw[gsline] (0,0) circle (2);
+  \coordinate (O) at (0,0); \coordinate (P) at (6,0);
+  \coordinate (A) at ({2*cos(acos(2/6))},{2*sin(acos(2/6))});
+  \coordinate (B) at ({2*cos(acos(2/6))},{-2*sin(acos(2/6))});
+  \draw[gsline] (P) -- (A); \draw[gsline] (P) -- (B);
+  \draw[gsthin] (O) -- (A); \draw[gsthin] (O) -- (B);
+  \draw[gsthin, dashed] (O) -- (P);
+  \node[gsdot] at (O) {}; \node[gsdot] at (P) {};
+  \node[left] at (O) {$O$}; \node[right] at (P) {$P$};
+  \node[above] at (A) {$A$}; \node[below] at (B) {$B$};
+  \node[left] at ($(O)!0.5!(A)$) {$r$};
+  \node[above right] at ($(A)!0.5!(P)$) {$t$};
+  \node[below] at (3.6,0) {$d$};
+\end{tikzpicture}}}
+
+% ----- Skill 5, Question 8: a fixed chord AB and a moving point P -----
+\newcommand{\GSArc}{{\footnotesize\begin{tikzpicture}[scale=1.3]
+  \draw[gsline] (0,0) circle (1);
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-140:1); \coordinate (B) at (-40:1);
+  \coordinate (P) at (110:1); \coordinate (Q) at (-90:1);
+  \draw[gsline] (A) -- (P) -- (B);
+  \draw[gsthin] (A) -- (O) -- (B);
+  \draw[gsthin, dashed] (A) -- (Q) -- (B);
+  \node[gsdot] at (O) {};
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$};
+  \node[above] at (P) {$P$}; \node[below] at (Q) {$Q$};
+  \node[above] at (0,0.05) {$O$};
+  \node at (0,-0.33) {\scriptsize $100^\circ$};
+\end{tikzpicture}}}
+
+% ----- Skill 6, Example 6: the complete graph K5 -----
+\newcommand{\GSKFive}{{\footnotesize\begin{tikzpicture}[scale=1.1]
+  \foreach \i in {0,...,4} \coordinate (v\i) at ({90+72*\i}:1);
+  \foreach \i in {0,...,4} \foreach \j in {0,...,4} { \ifnum\i<\j \draw[gsline] (v\i) -- (v\j); \fi }
+  \foreach \i in {0,...,4} \node[gsv] at (v\i) {};
+\end{tikzpicture}}}
+
+% ----- Skill 7, Question 11: three houses and three utilities, K(3,3) -----
+\newcommand{\GSKThreeThree}{{\footnotesize\begin{tikzpicture}[scale=1]
+  \foreach \i in {0,1,2} { \coordinate (h\i) at ({1.4*\i},1.6); \coordinate (u\i) at ({1.4*\i},0); }
+  \foreach \i in {0,1,2} \foreach \j in {0,1,2} \draw[gsline] (h\i) -- (u\j);
+  \foreach \i in {0,1,2} { \node[gsv] at (h\i) {}; \node[gsv] at (u\i) {}; }
+  \node[above] at (h0) {$H_1$}; \node[above] at (h1) {$H_2$}; \node[above] at (h2) {$H_3$};
+  \node[below] at (u0) {$U_1$}; \node[below] at (u1) {$U_2$}; \node[below] at (u2) {$U_3$};
+\end{tikzpicture}}}
+
+% ----- Skill 8: the road network; arguments are the lengths of DF, DE and CE -----
+\newcommand{\GSNet}[3]{{\footnotesize\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0,1); \coordinate (B) at (1.7,2); \coordinate (C) at (1.7,0);
+  \coordinate (D) at (3.8,2); \coordinate (E) at (3.8,0); \coordinate (F) at (5.5,1);
+  \draw[gsline] (A) -- node[above left] {$4$} (B);
+  \draw[gsline] (A) -- node[below left] {$2$} (C);
+  \draw[gsline] (B) -- node[left] {$1$} (C);
+  \draw[gsline] (B) -- node[above] {$5$} (D);
+  \draw[gsline] (C) -- node[above left, pos=0.4] {$8$} (D);
+  \draw[gsline] (C) -- node[below] {$#3$} (E);
+  \draw[gsline] (D) -- node[right] {$#2$} (E);
+  \draw[gsline] (D) -- node[above right] {$#1$} (F);
+  \draw[gsline] (E) -- node[below right] {$3$} (F);
+  \foreach \p in {A,B,C,D,E,F} \node[gsv] at (\p) {};
+  \node[left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below] at (C) {$C$};
+  \node[above] at (D) {$D$}; \node[below] at (E) {$E$}; \node[right] at (F) {$F$};
+\end{tikzpicture}}}

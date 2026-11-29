@@ -1,0 +1,18 @@
+# One graph per line: <name> <LaTeX that draws it>.
+# Each name becomes svg/<name>.svg, used by the HTML reader.
+# To add a graph: define its macro in macros.tex, add a line here, run scripts/build.py 9seal/ch02 --graphs.
+GSTile                 \GSTile
+GSSSA                  \GSSSA
+GSRect                 \GSRect
+GSRectArea             \GSRectArea
+GSShadow               \GSShadow
+GSPoles                \GSPoles
+GSChords               \GSChords
+GSFence                \GSFence
+GSTangents             \GSTangents
+GSArc                  \GSArc
+GSKFive                \GSKFive
+GSKThreeThree          \GSKThreeThree
+GSNetX                 \GSNet{x}{2}{10}
+GSNetY                 \GSNet{6}{y}{10}
+GSNetZ                 \GSNet{6}{2}{z}

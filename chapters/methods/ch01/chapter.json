@@ -1,6 +1,9 @@
 {
  "number": 1,
- "slug": "ch01",
+ "course": "methods",
+ "course_title": "Year 12 Mathematical Methods",
+ "course_blurb": "Harder VCAA exam-style skills, one chapter at a time.",
+ "slug": "methods/ch01",
  "short_title": "Chapter 1 Extension",
  "heading": "Chapter 1 Extension: Functions and Graphs",
  "subtitle": "Year 12 Mathematical Methods. Work through the skills alongside Jacaranda Chapter 1.",
@@ -64,5 +67,6 @@
    "MCQ 4 in the exam practice practises this skill.",
    "mcq"
   ]
- }
+ },
+ "course_order": 1
 }

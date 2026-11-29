@@ -1,0 +1,269 @@
+% ==============================================================================
+% SKILL 1: REGULAR POLYGONS WITH A WHOLE-NUMBER CONDITION (2A)
+% ==============================================================================
+\newpage\label{sk1}
+\NotesSectionHeading{Skill 1: Regular polygons with a whole-number condition (2A)}
+
+\KeyIdea{In a regular polygon with $n$ sides, each exterior angle is $\dfrac{360^\circ}{n}$ and each interior angle is $180^\circ - \dfrac{360^\circ}{n}$.\par\vspace{1.2mm}
+The number of sides $n$ must be a \textbf{whole number}, and at least $3$.\par\vspace{1.2mm}
+So many harder questions become: \emph{which whole numbers $n$ make this work?}\par\vspace{1.2mm}
+Write the condition as an equation, make $n$ the subject, then use the fact that $n$ is a whole number.}
+
+\WorkedModelBox{Example 1}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  The interior angle of a regular polygon is $k$ times its exterior angle.
+  \QPart{a.}{Show that the polygon has $n = 2k + 2$ sides.}
+  \QPart{b.}{Explain why $k = 1.25$ is impossible, but $k = 1.5$ works.}
+  \QPart{c.}{Find all the possible values of $k$.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 1 WORKING}
+  \MethodRow{1}{Write both angles in terms of $n$}{%
+    Use the rules from the Key idea.}{%
+    Exterior angle: $\dfrac{360}{n}$\par
+    Interior angle: $180 - \dfrac{360}{n}$}
+  \MethodRow{2}{Write the condition as an equation}{%
+    Turn the words into an equation.}{%
+    \vspace{-3mm}\[ 180 - \frac{360}{n} = k \times \frac{360}{n} \]}
+  \MethodRow{3}{Make $n$ the subject}{%
+    Multiply every term by $n$ to clear the fractions.}{%
+    \vspace{-3mm}\[ \begin{aligned}
+      180n - 360 &= 360k \\
+      180n &= 360k + 360 \\
+      n &= 2k + 2
+    \end{aligned} \]}
+  \MethodRow{4}{Use ``$n$ is a whole number, at least 3''}{%
+    Test any given values.\par
+    Then turn the two conditions into a rule for $k$.}{%
+    $k = 1.25$: \ $n = 4.5$, not a whole number, so \textbf{impossible}.\par
+    $k = 1.5$: \ $n = 5$, a regular pentagon ($108^\circ = 1.5 \times 72^\circ$).\par
+    $2k + 2$ is whole only when $2k$ is whole, so $k$ is a multiple of $\frac{1}{2}$.\par
+    $2k + 2 \ge 3$ gives $k \ge \frac{1}{2}$.}
+  \MethodRow{5}{State the answer}{%
+    List the values, starting from the smallest.}{%
+    $k = \frac{1}{2}, \ 1, \ \frac{3}{2}, \ 2, \ \frac{5}{2}, \ \dots$}
+\end{MethodTable}
+
+\WatchOut[Watch out --- don't skip the smallest case]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  It is easy to start the list at $k = 1$ (the square).\par
+  But $k = \frac{1}{2}$ gives $n = 3$: the equilateral triangle, with interior angle $60^\circ$ and exterior angle $120^\circ$.\par
+  The interior angle can be \textbf{smaller} than the exterior angle, so $k$ can be less than $1$.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 1 AND 2
+% ------------------------------------------------------------------------------
+\Question{1}{}{No calculator}{%
+A regular polygon has $n$ sides.}\label{q1}
+
+\Part{a.}{Explain why the interior angle is a whole number of degrees exactly when $n$ is a factor of $360$.}{}{4}
+  {Interior angle $= 180 - \frac{360}{n}$.\newline
+   $180$ is whole, so the interior angle is whole exactly when $\frac{360}{n}$ is whole, which means $n$ is a factor of $360$.}
+
+\Part{b.}{How many regular polygons have a whole-number interior angle?}{}{5}
+  {$360 = 2^3 \times 3^2 \times 5$ has $4 \times 3 \times 2 = 24$ factors.\newline
+   A polygon needs $n \ge 3$, so leave out $1$ and $2$: \ \textbf{22} polygons.}
+
+\Part{c.}{Which of these polygons has the largest interior angle? What is it?}{}{3}
+  {The largest factor, $n = 360$: interior angle $180 - 1 = 179^\circ$.}
+
+\Part{d.}{\textit{(Unscaffolded)} Find every regular polygon whose interior angle is a multiple of $10^\circ$.}{}{6}
+  {Need $\frac{360}{n}$ to be a multiple of $10$: \ $\frac{360}{n} = 10m$, so $n = \frac{36}{m}$, a factor of $36$.\newline
+   With $n \ge 3$: \ $n = 3, 4, 6, 9, 12, 18, 36$ (seven polygons).}
+
+\Question{2}{}{No calculator}{%
+Three regular polygons, with $a$, $b$ and $c$ sides, fit together around a point with no gaps and no overlaps.\par
+For example, a square and two regular octagons fit, because $90^\circ + 135^\circ + 135^\circ = 360^\circ$.\par
+\begin{center}\GSTile\end{center}}\label{q2}
+
+\Part{a.}{Show that $\dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c} = \dfrac{1}{2}$.}{}{6}
+  {The interior angles add to $360$:\newline
+   $\left(180 - \frac{360}{a}\right) + \left(180 - \frac{360}{b}\right) + \left(180 - \frac{360}{c}\right) = 360$\newline
+   $540 - 360\left(\frac{1}{a} + \frac{1}{b} + \frac{1}{c}\right) = 360$, so $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = \frac{180}{360} = \frac{1}{2}$.}
+
+\Part{b.}{Find the polygon if all three are the same.}{}{3}
+  {$\frac{3}{a} = \frac{1}{2}$, so $a = 6$: three regular hexagons.}
+
+\Part{c.}{One of the polygons is a square. Find every possible pair of the other two.\par
+  \textit{Hint: if $b \le c$, explain why $b$ must be between $5$ and $8$.}}{}{7}
+  {$\frac{1}{b} + \frac{1}{c} = \frac{1}{2} - \frac{1}{4} = \frac{1}{4}$.\newline
+   $b \le c$ means $\frac{1}{b} \ge \frac{1}{8}$, so $b \le 8$. \ Also $\frac{1}{b} < \frac{1}{4}$, so $b \ge 5$.\newline
+   $b = 5$: $c = 20$. \ $b = 6$: $c = 12$. \ $b = 7$: $\frac{1}{c} = \frac{3}{28}$, not possible. \ $b = 8$: $c = 8$.\newline
+   Square with: $(5, 20)$, $(6, 12)$ or $(8, 8)$.}
+
+\Part{d.}{\textit{(Unscaffolded)} One of the polygons is an equilateral triangle. Find every possible pair of the other two.}{}{7}
+  {$\frac{1}{b} + \frac{1}{c} = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}$ with $b \le c$, so $7 \le b \le 12$.\newline
+   $b = 7$: $c = 42$. \ $b = 8$: $c = 24$. \ $b = 9$: $c = 18$. \ $b = 10$: $c = 15$. \ $b = 11$: no. \ $b = 12$: $c = 12$.\newline
+   Triangle with: $(7, 42)$, $(8, 24)$, $(9, 18)$, $(10, 15)$ or $(12, 12)$.}
+
+% ==============================================================================
+% SKILL 2: HOW MANY TRIANGLES? (2B)
+% ==============================================================================
+\newpage\label{sk2}
+\NotesSectionHeading{Skill 2: How many triangles? Why SSA is not a test (2B)}
+
+\KeyIdea{If you know two sides and the angle \textbf{between} them (SAS), only one triangle is possible.\par\vspace{1.2mm}
+If the angle is \textbf{not} between the two sides (SSA), the third vertex is where a circle meets a line. That can happen $0$, $1$ or $2$ times.\par\vspace{1.2mm}
+The \textbf{height} decides which: compare the swinging side with the shortest distance to the line.}
+
+\WorkedModelBox{Example 2}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  In $\triangle ABC$, $\angle A = 30^\circ$, $AB = 10$ cm and $BC = a$ cm.\par\vspace{1mm}
+  Find the values of $a$ for which there is
+  \QPart{a.}{no triangle}
+  \QPart{b.}{exactly one triangle}
+  \QPart{c.}{two different triangles.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 2 WORKING}
+  \MethodRow{1}{Draw what is fixed}{%
+    Draw the given angle and the side you know next to it.\par
+    The third vertex lies on the other arm.\par
+    Picture the unknown side swinging like a compass arm.}{%
+    \begin{center}\GSSSA\end{center}
+    $C$ lies on the arm from $A$, at a distance $a$ from $B$.}
+  \MethodRow{2}{Find the height}{%
+    Find the shortest distance from the swinging point to the arm.\par
+    Use trigonometry in the right-angled triangle.}{%
+    $h = 10 \sin 30^\circ = 5$}
+  \MethodRow{3}{Let the side grow}{%
+    Compare the swinging side with the height and with the fixed side.}{%
+    $a < 5$: it can't reach the arm, so \textbf{none}.\par
+    $a = 5$: it just touches, a right angle at $C$, so \textbf{one}.\par
+    $5 < a < 10$: it cuts the arm at $C_1$ and $C_2$, so \textbf{two}.\par
+    $a \ge 10$: the second point is at $A$ or behind it, so \textbf{one}.}
+  \MethodRow{4}{State the answer}{%
+    Collect the ranges.}{%
+    \textbf{a.} \ $a < 5$\par
+    \textbf{b.} \ $a = 5$ or $a \ge 10$\par
+    \textbf{c.} \ $5 < a < 10$}
+\end{MethodTable}
+
+\WatchOut[Watch out --- the boundary $a = 10$]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  When $a = AB = 10$, the circle passes through $A$ itself.\par
+  The point at $A$ doesn't make a triangle, so there is only \textbf{one} triangle (an isosceles one).\par
+  This is why the answer is $a \ge 10$ for one triangle, not $a > 10$.}
+
+% ------------------------------------------------------------------------------
+% QUESTION 3
+% ------------------------------------------------------------------------------
+\Question{3}{}{Calculator}{%
+In $\triangle PQR$, $\angle P = 45^\circ$, $PQ = 8$ and $QR = x$.}\label{q3}
+
+\Part{a.}{Show that the distance from $Q$ to the line $PR$ is $4\sqrt{2}$.}{}{3}
+  {$h = 8 \sin 45^\circ = 8 \times \frac{\sqrt{2}}{2} = 4\sqrt{2} \approx 5.66$.}
+
+\Part{b.}{Find the values of $x$ for which there is
+  \Sub{i.}{no triangle}
+  \Sub{ii.}{exactly one triangle}
+  \Sub{iii.}{two different triangles.}}{}{5}
+  {\textbf{i.} $x < 4\sqrt{2}$ \quad \textbf{ii.} $x = 4\sqrt{2}$ or $x \ge 8$ \quad \textbf{iii.} $4\sqrt{2} < x < 8$}
+
+\Part{c.}{Let $x = 6$. Find both possible lengths of $PR$, correct to two decimal places.}{}{6}
+  {Let $M$ be the foot of the perpendicular from $Q$. \ $PM = 8 \cos 45^\circ = 4\sqrt{2}$.\newline
+   $MR = \sqrt{6^2 - (4\sqrt{2})^2} = \sqrt{36 - 32} = 2$ (Pythagoras).\newline
+   $R$ is $2$ either side of $M$: \ $PR = 4\sqrt{2} - 2 \approx 3.66$ \ or \ $PR = 4\sqrt{2} + 2 \approx 7.66$.}
+
+\Part{d.}{Now let $\angle P = 120^\circ$ instead, with $PQ = 8$ still. Explain why there can never be two triangles, and find the values of $x$ that give one triangle.}{}{6}
+  {The angle at $P$ is obtuse, so it is the largest angle and $QR$ must be the longest side: $x > 8$.\newline
+   For $x > 8$, the circle about $Q$ crosses the line through $P$ twice, but one point is behind $P$, off the arm.\newline
+   So there is at most one triangle, and exactly one when $x > 8$.}
+
+\Part{e.}{Explain why ``two sides and a right angle'' (RHS) \textbf{is} a congruence test, using the ideas in this skill.}{}{4}
+  {When the given angle at $P$ is $90^\circ$, the height from $Q$ lands exactly at $P$.\newline
+   The circle about $Q$ meets the line at two points the same distance either side of $P$, so one of them is always behind $P$.\newline
+   There is never a second triangle, so the two sides and the right angle fix the triangle.}
+
+% ==============================================================================
+% SKILL 3: SIMILAR TRIANGLES WITH A MOVING LENGTH (2D, 2E)
+% ==============================================================================
+\newpage\label{sk3}
+\NotesSectionHeading{Skill 3: Similar triangles with a moving length (2D--2E)}
+
+\KeyIdea{When one length in a diagram can change, use similar triangles to write the other lengths \textbf{in terms of it}.\par\vspace{1.2mm}
+Write the ratio of matching sides first, then rearrange.\par\vspace{1.2mm}
+Then you can answer the harder questions: \emph{what happens as it changes?} and \emph{when is it biggest?}}
+
+\WorkedModelBox{Example 3}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  A rectangle of height $h$ and width $w$ stands on the base of a triangle with base $12$ and height $8$. Its top corners touch the sloping sides.\par
+  \begin{center}\GSRect\end{center}
+  \QPart{a.}{Show that $w = 12 - 1.5h$.}
+  \QPart{b.}{Show that the area of the rectangle is $A = 1.5h(8 - h)$.}
+  \QPart{c.}{Find the height that gives the largest rectangle. Compare its area with the area of the triangle.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 3 WORKING}
+  \MethodRow{1}{Find the similar triangles}{%
+    Look for a small triangle that has the same shape as the big one.\par
+    Give a reason.}{%
+    The triangle \textbf{above} the rectangle and the whole triangle share the top angle.\par
+    The top of the rectangle is parallel to the base, so the base angles match too (AAA).}
+  \MethodRow{2}{Write the ratio of matching sides}{%
+    Match base with base and height with height.}{%
+    Small triangle: base $w$, height $8 - h$.\par
+    \vspace{-3mm}\[ \begin{aligned}
+      \frac{w}{12} &= \frac{8 - h}{8} \\
+      w &= \frac{12(8 - h)}{8} = 12 - 1.5h
+    \end{aligned} \]}
+  \MethodRow{3}{Write the quantity you want}{%
+    Area of a rectangle $= $ height $\times$ width.}{%
+    $A = h(12 - 1.5h) = 1.5h(8 - h)$}
+  \MethodRow{4}{Find the best value}{%
+    $A$ is a quadratic in $h$.\par
+    It is $0$ at both ends, and its graph is symmetric, so the top is halfway.}{%
+    $A = 0$ when $h = 0$ and when $h = 8$, so the largest area is at $h = 4$.\par
+    $A = 1.5 \times 4 \times 4 = 24$.\par
+    \begin{center}\GSRectArea\end{center}
+    Triangle area $= \frac{1}{2} \times 12 \times 8 = 48$, so the best rectangle is \textbf{half} the triangle.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- use the triangle above the rectangle]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  The small triangles at the sides of the rectangle are similar too, but they make the algebra longer.\par
+  The triangle above the rectangle has height $8 - h$, not $h$. Using $h$ there is the most common slip.\par
+  Check your rule at the ends: $h = 0$ should give $w = 12$, and $h = 8$ should give $w = 0$.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 4 AND 5
+% ------------------------------------------------------------------------------
+\Question{4}{}{Calculator}{%
+A street light is $4.8$ m tall. A person of height $h$ m stands $d$ m from the pole and casts a shadow $s$ m long.\par
+\begin{center}\GSShadow\end{center}}\label{q4}
+
+\Part{a.}{Let $h = 1.6$. Explain why the two triangles are similar, and show that $s = \dfrac{d}{2}$.}{}{6}
+  {Both triangles have a right angle and share the angle at the tip of the shadow (AAA).\newline
+   $\frac{s}{s + d} = \frac{1.6}{4.8} = \frac{1}{3}$, so $3s = s + d$ and $s = \frac{d}{2}$.}
+
+\Part{b.}{The person walks away from the pole at $1.2$ m/s. How fast does the tip of the shadow move?}{}{5}
+  {Tip of the shadow is $d + s = d + \frac{d}{2} = 1.5d$ from the pole.\newline
+   Each second $d$ grows by $1.2$ m, so the tip moves $1.5 \times 1.2 = 1.8$ m/s: faster than the person.}
+
+\Part{c.}{For a person of height $h$, show that $s = \dfrac{hd}{4.8 - h}$.}{}{5}
+  {$\frac{s}{s + d} = \frac{h}{4.8}$, so $4.8s = hs + hd$, \ $s(4.8 - h) = hd$ \ and \ $s = \frac{hd}{4.8 - h}$.}
+
+\Part{d.}{\textit{(Unscaffolded)} How tall must a person be for their shadow to be longer than their distance from the pole?}{}{5}
+  {$s > d$ means $\frac{h}{4.8 - h} > 1$, so $h > 4.8 - h$ and $h > 2.4$ m.\newline
+   (Only someone taller than half the pole has a shadow longer than $d$.)}
+
+\Question{5}{}{No calculator}{%
+Two vertical poles, $6$ m and $3$ m tall, stand $d$ m apart. A wire runs from the top of each pole to the bottom of the other. The wires cross at a height of $y$ m, a horizontal distance $p$ m from the $6$ m pole.\par
+\begin{center}\GSPoles\end{center}}\label{q5}
+
+\Part{a.}{Use similar triangles to show that $\dfrac{y}{3} = \dfrac{p}{d}$ and $\dfrac{y}{6} = \dfrac{d - p}{d}$.}{}{6}
+  {The wire from the top of the $3$ m pole to the foot of the $6$ m pole: the triangle under it up to the crossing is similar to the whole triangle (shared angle at the foot, both right-angled): $\frac{y}{3} = \frac{p}{d}$.\newline
+   The other wire, measured from the foot of the $3$ m pole: $\frac{y}{6} = \frac{d - p}{d}$.}
+
+\Part{b.}{Add the two equations to find $y$. What do you notice?}{}{4}
+  {$\frac{y}{3} + \frac{y}{6} = \frac{p + d - p}{d} = 1$, so $\frac{y}{2} = 1$ and $y = 2$.\newline
+   The crossing height is $2$ m \textbf{whatever the distance} $d$ between the poles.}
+
+\Part{c.}{For poles of heights $a$ and $b$, show that $\dfrac{1}{y} = \dfrac{1}{a} + \dfrac{1}{b}$.}{}{5}
+  {Same steps: $\frac{y}{b} = \frac{p}{d}$ and $\frac{y}{a} = \frac{d - p}{d}$. Adding: $y\left(\frac{1}{a} + \frac{1}{b}\right) = 1$, so $\frac{1}{y} = \frac{1}{a} + \frac{1}{b}$.}
+
+\Part{d.}{\textit{(Unscaffolded)} One pole is $4$ m tall. How tall must the other be for the wires to cross $3$ m above the ground?}{}{4}
+  {$\frac{1}{3} = \frac{1}{4} + \frac{1}{b}$, so $\frac{1}{b} = \frac{1}{12}$ and $b = 12$ m.}
