@@ -54,7 +54,7 @@ Use this to count edges without drawing them, or to prove that a graph is imposs
 \Question{9}{}{No calculator}{%
 $K_n$ is the complete graph with $n$ vertices.}\label{q9}
 
-\Part{a.}{A round-robin competition has $8$ teams, and every team plays every other team once. How many games are played?}{}{3}
+\Part{a.}{In a competition, $8$ teams each play every other team exactly once. How many games are played?}{}{3}
   {$\frac{8 \times 7}{2} = 28$ games.}
 
 \Part{b.}{For which $n$ does $K_n$ have an Eulerian circuit? Explain.}{}{4}
@@ -70,7 +70,8 @@ $K_n$ is the complete graph with $n$ vertices.}\label{q9}
    So the odd degrees must also add to an even number, which needs an even number of them.}
 
 \Question{10}{}{No calculator}{%
-Each list gives the degrees of a graph with no loops and no repeated edges. Decide whether each graph is possible. Draw it, or explain why it can't exist.}\label{q10}
+Each list below gives the degree of every vertex in a graph. The graph must have no loops and no repeated edges.\par
+For each list, decide whether such a graph can exist. If it can, draw one. If it can't, explain why.}\label{q10}
 
 \Part{a.}{$1, \ 2, \ 2, \ 3, \ 3$}{}{3}
   {The sum is $11$, which is odd. \textbf{Impossible.}}
@@ -99,7 +100,8 @@ A graph with too many edges \textbf{cannot} be planar, however you redraw it.}
 
 \WorkedModelBox{Example 7}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
-  \QPart{a.}{Show that a connected planar graph like this has $e \le 3v - 6$.}
+  A connected planar graph has $v$ vertices, $e$ edges and $f$ faces. It has no loops, no repeated edges, and $v \ge 3$.
+  \QPart{a.}{Show that $e \le 3v - 6$.}
   \QPart{b.}{Use part a to show that $K_5$ is not planar.}
   \QPart{c.}{What is the largest number of edges a planar graph with $8$ vertices can have?}
 }
@@ -139,7 +141,8 @@ A graph with too many edges \textbf{cannot} be planar, however you redraw it.}
 % QUESTION 11
 % ------------------------------------------------------------------------------
 \Question{11}{}{No calculator}{%
-Three houses each need to be joined to three utilities (water, gas and power), with no lines crossing. This is the graph $K_{3,3}$.\par
+Three houses each need to be joined to three utilities (water, gas and power). Can it be done with no lines crossing?\par
+The graph below shows every connection. It is called $K_{3,3}$: each of the $3$ houses is joined to each of the $3$ utilities.\par
 \begin{center}\GSKThreeThree\end{center}}\label{q11}
 
 \Part{a.}{Use $e = \dfrac{n(n - 1)}{2}$ and the rule $e \le 3v - 6$ to find every $n \ge 3$ for which $K_n$ could be planar.}{}{6}
@@ -154,7 +157,7 @@ Three houses each need to be joined to three utilities (water, gas and power), w
   {$4f \le 2e$, so $2f \le e$. \ Euler: $f = e + 2 - v$.\newline
    $2(e + 2 - v) \le e$, so $2e + 4 - 2v \le e$ and $e \le 2v - 4$.}
 
-\Part{d.}{Hence show that the three houses can't all be joined to the three utilities without lines crossing.}{}{3}
+\Part{d.}{Use part c to show that the three houses can't all be joined to the three utilities without lines crossing.}{}{3}
   {$K_{3,3}$: \ $v = 6$, $e = 9$. Limit: $2 \times 6 - 4 = 8$.\newline
    $9 > 8$, so $K_{3,3}$ is not planar: some lines must cross.}
 
@@ -170,7 +173,7 @@ The route switches where the two are equal.}
 
 \WorkedModelBox{Example 8}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
-  In this network, the road $DF$ has length $x$.\par
+  In this road network, the lengths are in km. The road $DF$ has length $x$ km, and $x$ can change.\par
   \begin{center}\GSNet{x}{2}{10}\end{center}
   \QPart{a.}{Find the shortest path from $A$ to $F$ when $x = 3$ and when $x = 7$.}
   \QPart{b.}{Find the values of $x$ for which the shortest path from $A$ to $F$ uses road $DF$.}
@@ -209,7 +212,7 @@ The route switches where the two are equal.}
 % QUESTION 12
 % ------------------------------------------------------------------------------
 \Question{12}{}{No calculator}{%
-This is the network from Example 8, with $DF = 6$, but now the road $DE$ has length $y$, where $y > 0$.\par
+This is the road network from Example 8 (lengths in km). The road $DF$ is now fixed at $6$ km, but the road $DE$ has length $y$ km, where $y > 0$.\par
 \begin{center}\GSNet{6}{y}{10}\end{center}}\label{q12}
 
 \Part{a.}{Find the shortest path from $A$ to $F$ and its length when $y = 1$ and when $y = 5$.}{}{4}
@@ -220,7 +223,7 @@ This is the network from Example 8, with $DF = 6$, but now the road $DE$ has len
   {Using $DE$: $8 + y + 3 = 11 + y$. \ Avoiding it: $A$--$C$--$B$--$D$--$F$ is $14$, and $A$--$C$--$E$--$F$ is $15$.\newline
    $11 + y < 14$, so $y < 3$.}
 
-\Part{c.}{\textit{(Unscaffolded)} Put $DE$ back to $2$, but now let road $CE$ have length $z$. For which $z$ does the shortest path from $A$ to $F$ use road $CE$?\par
+\Part{c.}{\textit{(Unscaffolded)} Now $DE$ is $2$ km again and $DF$ is $6$ km, but the road $CE$ has length $z$ km. For which values of $z$ does the shortest path from $A$ to $F$ use road $CE$?\par
   \begin{center}\GSNet{6}{2}{z}\end{center}}{}{6}
   {Using $CE$: $A$--$C$--$E$--$F$ is $2 + z + 3 = 5 + z$.\newline
    Avoiding $CE$: the best is $A$--$C$--$B$--$D$--$E$--$F$, length $13$.\newline

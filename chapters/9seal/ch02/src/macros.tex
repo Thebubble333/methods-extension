@@ -83,7 +83,7 @@
   \draw[gsline, fill=black!14] (O) \foreach \i in {1,...,7} { -- ++({90+45*\i}:2) } -- cycle;
   \draw[gsline, fill=black!14] (O) -- (2,0) \foreach \i in {1,...,6} { -- ++({45*\i}:2) } -- cycle;
   \node[gsdot] at (O) {};
-  \node at (1,-1) {$4$}; \node at (-2.41,-1) {$8$}; \node at (1,2.41) {$8$};
+  \node at (1,-1) {$c = 4$}; \node at (-2.41,-1) {$b = 8$}; \node at (1,2.41) {$a = 8$};
 \end{tikzpicture}}}
 
 % ----- Skill 2, Example 2: SSA as a compass arm -----
@@ -155,6 +155,7 @@
   \draw[gsthin, dashed] ({8*6/9},2) -- ({8*6/9},0);
   \node[left] at (0,3) {$6$ m}; \node[right] at (8,1.5) {$3$ m};
   \node[right] at ({8*6/9},1) {$y$};
+  \draw[gsthin, <->] (0,-1.25) -- ({8*6/9},-1.25); \node[below] at ({4*6/9},-1.25) {$p$};
   \draw[gsthin, <->] (0,-0.45) -- (8,-0.45); \node[below] at (4,-0.45) {$d$};
 \end{tikzpicture}}}
 

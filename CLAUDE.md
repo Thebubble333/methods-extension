@@ -91,6 +91,11 @@ After building, grep `docs/<ch>/index.html` for stray `\\[a-zA-Z]` outside maths
 - **Graphs:** use the teacher's GraphMaker TikZ macros (`\graphmakerbackground`, `\graphmakerforeground`, `\gmpoint`, `\gmasymptoteH`, …). See `reference/Tikz_Graph_Macros.tex`.
 - **HTML reader:** keep it a clean reader. Contents open from a menu, one skill per view, nothing cluttered. Students are the audience. Both PDFs (questions booklet and worked solutions) are linked from the home view and the contents drawer.
 
+**Clear instructions (especially Year 9 SEAL)**
+- Say what every letter stands for, e.g. "$a$, $b$ and $c$ are the **number of sides** (not the side lengths)". On diagrams, label with the letter and value (`$a = 8$`), not a bare number that could be read as a length.
+- Give units for every length, and say which quantity is fixed and which one can change.
+- Each part should make sense on its own: restate a changed condition ("Now $DE$ is $2$ km again, but…"), say which earlier part to use instead of "Hence", and explain any term students may not know (minor/major arc, SSA).
+
 **What counts as a skill**
 - Every skill must be genuinely extension, not a standard textbook question. The worked example itself must carry the extension idea (usually a parameter $k$ and a trap), not just the practice questions.
 - Students are assumed to already do the basic version from the textbook. Don't re-teach it; lead with the trap.
