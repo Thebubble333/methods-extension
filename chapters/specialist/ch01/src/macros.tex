@@ -1,0 +1,176 @@
+% ==============================================================================
+% v6 MACROS: VCAA-STYLE QUESTIONS, MCQs AND GRAPHMAKER GRAPHS
+% ==============================================================================
+\newcommand{\NeedSpace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi}
+
+% ---------- Questions (VCAA exam layout) ----------
+% \Question{<num>}{<marks text>}{<Tech-free/Tech-active>}{<stem>}
+\newcommand{\Question}[4]{%
+  \par\addvspace{6mm}\NeedSpace{45mm}%
+  \noindent{\sffamily\bfseries Question #1}\ {\sffamily (#2)}\hspace{3mm}\TechTag{#3}\par\vspace{2mm}%
+  {\rmfamily\normalsize\setlength{\parskip}{1.6mm}\setlength{\abovedisplayskip}{2mm}\setlength{\belowdisplayskip}{2mm}#4\par}%
+}
+% \Part{<label>}{<text>}{<marks>}{<number of lines>}{<worked solution>}
+\newlength{\partmarkw}\setlength{\partmarkw}{20mm}
+\NewDocumentCommand{\Part}{m +m m m +m}{%
+  \par\vspace{4mm}\noindent
+  \begin{minipage}{\linewidth}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries #1}%
+    \begin{minipage}[t]{\dimexpr\linewidth-8mm-\partmarkw-2mm\relax}\raggedright\rmfamily\normalsize\setlength{\parskip}{1.4mm}#2\par\end{minipage}%
+    \hfill\begin{minipage}[t]{\partmarkw}\raggedleft\sffamily\small #3\end{minipage}\par
+    \vspace{0.5mm}%
+    \hspace*{8mm}\begin{minipage}{\dimexpr\linewidth-8mm-\partmarkw-2mm\relax}\worklines[{#5}]{#4}\end{minipage}%
+  \end{minipage}\par
+}
+% Sub-items inside a part, listed vertically: \Sub{i.}{text}
+\newcommand{\Sub}[2]{\par\vspace{0.8mm}\noindent\hangindent=7mm\hangafter=1\makebox[7mm][l]{\sffamily\bfseries #1}#2\par}
+
+% ---------- Multiple choice (VCAA layout, options listed vertically) ----------
+% \VMCQ{<num>}{<stem>}{A}{B}{C}{D}{E}{<teacher answer and reason>}
+\NewDocumentCommand{\VMCQ}{m +m m m m m m +m}{%
+  \par\addvspace{7mm}\noindent
+  \begin{minipage}{\linewidth}
+    {\sffamily\bfseries MCQ #1}\par\vspace{2mm}
+    {\rmfamily\normalsize #2\par}\vspace{2.5mm}
+    {\rmfamily\normalsize
+    \noindent\makebox[8mm][l]{\sffamily\bfseries A.}#3\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries B.}#4\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries C.}#5\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries D.}#6\par\vspace{2mm}
+    \noindent\makebox[8mm][l]{\sffamily\bfseries E.}#7\par}
+    \ifteacher
+      \par\vspace{2.5mm}\noindent\hbox{\textcolor{teachersolcolor!35}{\vrule width 1.6pt}\hspace{2.4mm}%
+      \begin{minipage}[t]{\dimexpr\linewidth-2.4mm-1.6pt\relax}{\color{teachersolcolor}\rmfamily\small\setlength{\baselineskip}{1.25\baselineskip}#8\par}\end{minipage}}%
+    \fi
+  \end{minipage}\par
+}
+
+% ---------- Single-column step list (for skills without a worked table) ----------
+\newcommand{\PlainStep}[3]{\StepBlock{#1}{#2}{#3}}
+
+% ---------- Graph captions ----------
+\newcommand{\GraphCap}[1]{\par\vspace{1mm}{\footnotesize #1}}
+
+% ==============================================================================
+% GRAPHMAKER GRAPHS
+% ==============================================================================
+\tikzset{gmdash/.style={line width=0.8pt, black, dash pattern=on 4pt off 3pt},
+         gmlab/.style={font=\footnotesize, fill=white, inner sep=1pt}}
+
+% ----- Direction arrows along a curve -----
+\tikzset{gmarrows/.style={postaction={decorate}, decoration={markings,
+  mark=at position 0.3 with {\arrow{Stealth[length=2.4mm, width=2mm]}},
+  mark=at position 0.75 with {\arrow{Stealth[length=2.4mm, width=2mm]}}}}}
+\tikzset{gmarrowat/.style={postaction={decorate}, decoration={markings,
+  mark=at position #1 with {\arrow{Stealth[length=2.4mm, width=2mm]}}}}}
+
+% ----- Example 1: circle x^2 + y^2 = x with the origin missing -----
+\newcommand{\SPCirc}{{\footnotesize\begin{tikzpicture}[x=2.4cm, y=2.4cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-0.5, xmax=1.5, ymin=-0.85, ymax=0.85, xstep=0.25, ystep=0.25,
+    xticks={0.5/{\frac{1}{2}},1/{1}}, yticks={-0.5/{-\frac{1}{2}},0.5/{\frac{1}{2}}}}
+  \graphmakerbackground\graphmakerforeground
+  \draw[gmcurve, postaction={decorate}, decoration={markings, mark=between positions 0.12 and 0.9 step 0.255 with {\arrow{Stealth[length=2.6mm, width=2.2mm]}}}] plot[domain=-178:178, samples=120] ({0.5+0.5*cos(\x)},{0.5*sin(\x)});
+  \gmopenpoint{(0,0)}{}{}
+  \gmpoint{(0.5,-0.5)}{t = -1}{below right=1pt}
+  \gmpoint{(1,0)}{t = 0}{below right=1pt}
+  \gmpoint{(0.5,0.5)}{t = 1}{above right=1pt}
+\end{tikzpicture}}}
+
+% ----- Question 1: the line y = x + 1 with (0, 1) missing -----
+\newcommand{\SPLineSetup}{%
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-4, xmax=4, ymin=-4, ymax=4,
+    xticks={-3/{-3},-2/{-2},-1/{-1},1/{1},2/{2},3/{3}}, yticks={-3/{-3},-2/{-2},-1/{-1},1/{1},2/{2},3/{3}}}}
+\newcommand{\SPLineBlank}{{\footnotesize\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+  \SPLineSetup\graphmakerbackground\graphmakerforeground
+\end{tikzpicture}}}
+\newcommand{\SPLineSol}{{\footnotesize\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+  \SPLineSetup\graphmakerbackground\graphmakerforeground
+  \draw[gmcurve, gmarrowat=0.6] (-0.07,0.93) -- (-4,-3);
+  \draw[gmcurve, gmarrowat=0.35] (3,4) -- (0.07,1.07);
+  \gmopenpoint{(0,1)}{(0, 1)}{left=3pt}
+  \gmpoint{(-1,0)}{t = 0}{above left=1pt}
+  \gmpoint{(1,2)}{t = 2}{below right=1pt}
+  \node[gmlab] at (-1.6,-2.6) {$t < 1$};
+  \node[gmlab] at (3.1,2.4) {$t > 1$};
+\end{tikzpicture}}}
+
+% ----- Question 2: the right branch of x^2 - y^2 = 4, traced upwards -----
+\newcommand{\SPHypSetup}{%
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1, xmax=6, ymin=-5, ymax=5,
+    xticks={}, yticks={-4/{-4},-2/{-2},2/{2},4/{4}}}}
+\newcommand{\SPHypBlank}{{\footnotesize\begin{tikzpicture}[x=0.45cm, y=0.45cm]
+  \SPHypSetup\graphmakerbackground\graphmakerforeground
+\end{tikzpicture}}}
+\newcommand{\SPHypSol}{{\footnotesize\begin{tikzpicture}[x=0.45cm, y=0.45cm]
+  \SPHypSetup\graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmdash] (-1,-1) -- (6,6);
+    \draw[gmdash] (-1,1) -- (6,-6);
+    \draw[gmcurve, gmarrows] plot[domain=-1.65:1.65, samples=80] ({2*cosh(\x)},{2*sinh(\x)});
+  \end{scope}
+  \gmpoint{(2,0)}{}{}\node[gmlab, anchor=west] at (2.45,0.4) {$(2, 0)$};\node[gmlab, anchor=west] at (2.45,-0.45) {$t = 1$};
+  \node[gmlab, anchor=west] at (4.3,4.75) {$y = x$};
+  \node[gmlab, anchor=west] at (4.3,-4.75) {$y = -x$};
+\end{tikzpicture}}}
+
+% ----- Example 2: y = (2 - x)/(3 - 2x) with a hole at (1, 1) -----
+\newcommand{\SPRatHyp}{{\footnotesize\begin{tikzpicture}[x=0.62cm, y=0.62cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-2, xmax=4, ymin=-3, ymax=3,
+    xticks={-1/{-1},1/{1},2/{2},3/{3}}, yticks={-2/{-2},-1/{-1},1/{1},2/{2}}}
+  \graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmdash] (1.5,-3) -- (1.5,3);
+    \draw[gmdash] (-2,0.5) -- (4,0.5);
+    \draw[gmcurve] plot[domain=-2:1.42, samples=100] (\x,{0.5+1/(6-4*\x)});
+    \draw[gmcurve] plot[domain=1.58:4, samples=100] (\x,{0.5+1/(6-4*\x)});
+  \end{scope}
+  \gmopenpoint{(1,1)}{(1, 1)}{above left=2pt}
+  \node[gmlab, anchor=west] at (1.6,-2.5) {$x = \frac{3}{2}$};
+  \node[gmlab, anchor=south east] at (3.95,0.6) {$y = \frac{1}{2}$};
+\end{tikzpicture}}}
+
+% ----- Example 3: the family (x - 1)^2 + k y^2 = k + 1, four members -----
+\newcommand{\SPFamSetup}{%
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-2, xmax=4, ymin=-3, ymax=3,
+    xticks={1/{1}}, yticks={}}}
+\newcommand{\SPFamA}{{\footnotesize\begin{tikzpicture}[x=0.42cm, y=0.42cm]
+  \SPFamSetup\graphmakerbackground\graphmakerforeground
+  \draw[gmcurve] (1,0) circle ({sqrt(2)});
+  \node[gmlab, anchor=south] at (2.6,3.05) {$k = 1$};
+\end{tikzpicture}}}
+\newcommand{\SPFamB}{{\footnotesize\begin{tikzpicture}[x=0.42cm, y=0.42cm]
+  \SPFamSetup\graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-1.9:1.9, samples=60] ({1+0.7071*cosh(\x)},{sinh(\x)});
+    \draw[gmcurve] plot[domain=-1.9:1.9, samples=60] ({1-0.7071*cosh(\x)},{sinh(\x)});
+  \end{scope}
+  \node[gmlab, anchor=south] at (2.6,3.05) {$k = -\frac{1}{2}$};
+\end{tikzpicture}}}
+\newcommand{\SPFamC}{{\footnotesize\begin{tikzpicture}[x=0.42cm, y=0.42cm]
+  \SPFamSetup\graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] (-2,-3) -- (4,3);
+    \draw[gmcurve] (-2,3) -- (4,-3);
+  \end{scope}
+  \node[gmlab, anchor=south] at (2.6,3.05) {$k = -1$};
+\end{tikzpicture}}}
+\newcommand{\SPFamD}{{\footnotesize\begin{tikzpicture}[x=0.42cm, y=0.42cm]
+  \SPFamSetup\graphmakerbackground\graphmakerforeground
+  \begin{scope}\graphmakerclip
+    \draw[gmcurve] plot[domain=-2:2, samples=60] ({1+sinh(\x)},{0.7071*cosh(\x)});
+    \draw[gmcurve] plot[domain=-2:2, samples=60] ({1+sinh(\x)},{-0.7071*cosh(\x)});
+  \end{scope}
+  \node[gmlab, anchor=south] at (2.6,3.05) {$k = -2$};
+\end{tikzpicture}}}
+
+% ---------- Blue information box with its own title ----------
+\newcommand{\InfoBox}[2]{%
+  \par\vspace{1.5mm}\noindent
+  \setlength{\fboxsep}{2.6mm}\setlength{\fboxrule}{0.7pt}%
+  \fcolorbox{keyidealine}{keyideabg}{%
+    \parbox{\dimexpr182mm-5.2mm-1.4pt\relax}{%
+      {\sffamily\small\bfseries #1}\par\vspace{0.8mm}%
+      {\rmfamily\small\setlength{\parskip}{1.6mm}\setlength{\baselineskip}{1.2\baselineskip}#2}%
+    }%
+  }\par\vspace{2mm}%
+}

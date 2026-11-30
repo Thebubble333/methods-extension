@@ -1,0 +1,51 @@
+{
+ "number": 1,
+ "course": "specialist",
+ "course_title": "Year 12 Specialist Mathematics",
+ "course_blurb": "Harder VCAA exam-style skills, one chapter at a time.",
+ "course_order": 1.5,
+ "slug": "specialist/ch01",
+ "short_title": "Chapter 1 Extension",
+ "heading": "Chapter 1 Extension: Preliminary Topics",
+ "subtitle": "Year 12 Specialist Mathematics. Work through the skills alongside Cambridge Chapter 1.",
+ "textbook": "Cambridge",
+ "storage_key": "spec-ch1ext",
+ "file_prefix": "12MSP_Ch01_Extension",
+ "pdf_student": "12MSP_Ch01_Extension_Notes.pdf",
+ "pdf_solutions": "12MSP_Ch01_Extension_Worked_Solutions.pdf",
+ "latex_files": [
+  "b0",
+  "b1",
+  "b2",
+  "b4"
+ ],
+ "skills_files": [
+  "b1",
+  "b2"
+ ],
+ "back_file": "b4",
+ "groups": [
+  {
+   "name": "Parametric equations",
+   "sections": "Cambridge 1G",
+   "views": [
+    "skill-1"
+   ]
+  },
+  {
+   "name": "Circles, ellipses and hyperbolas",
+   "sections": "Cambridge 1E&ndash;1F",
+   "views": [
+    "skill-2"
+   ]
+  },
+  {
+   "name": "Summary",
+   "sections": "Hints and answers",
+   "views": [
+    "summary"
+   ]
+  }
+ ],
+ "notes": {}
+}

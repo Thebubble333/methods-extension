@@ -1,183 +1,144 @@
 % ==============================================================================
-% SKILL 1: PATHS GIVEN BY RATIONAL FUNCTIONS OF t
+% SKILL 1: MAX AND MIN BY REWRITING IN ONE TRIG FUNCTION
 % ==============================================================================
 \newpage\label{sk1}
-\NotesSectionHeading{Skill 1: Paths given by rational functions of $t$}
+\NotesSectionHeading{Skill 1: Maximum and minimum when $\sin$ and $\cos$ are mixed (3D)}
 
-\KeyIdea{A path $x = \ldots$, $y = \ldots$ describes a point that moves as $t$ increases.\par\vspace{1.2mm}
-To describe the path fully, answer five questions:\par
-\textbf{1.} What is the Cartesian equation (the rule linking $x$ and $y$, with no $t$)?\par
-\textbf{2.} Which values of $x$ and $y$ are actually reached?\par
-\textbf{3.} Which points of the graph are missing?\par
-\textbf{4.} Where does the point start and finish?\par
-\textbf{5.} Which way does it move as $t$ increases?\par\vspace{1.2mm}
-The Cartesian equation usually describes \textbf{more} than the path.\par
-Questions 2 to 5 are answered from $x(t)$ and $y(t)$, not from the equation.}
+\KeyIdea{In the textbook, the expression already uses one trig function, such as $\sin^2(2x) + 2\sin(2x) + 2$.\par\vspace{1.2mm}
+Exam expressions often mix $\sin$ and $\cos$.\par
+First rewrite the expression in \textbf{one} trig function, using $\sin^2 t + \cos^2 t = 1$ (or a double angle formula).\par\vspace{1.2mm}
+Then start from the range of that one function and build up to the whole expression.\par
+Remember: $\sin t$ and $\cos t$ are between $-1$ and $1$, but $\sin^2 t$ and $\cos^2 t$ are between $0$ and $1$.\par\vspace{1.2mm}
+Later in Year 12, this is exactly how you find the minimum speed of a particle, without calculus.}
 
 \WorkedModelBox{Example 1}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
-  A point $P$ moves so that its position at time $t$ is given by
-  \[ x = \frac{1}{1 + t^2}, \qquad y = \frac{t}{1 + t^2}, \qquad t \in \mathbb{R}. \]
-  Find the Cartesian equation of the path, and the values of $x$ and $y$ on the path.\par
-  Describe the motion of $P$ as $t$ increases, and sketch the path with arrows showing the direction.
+  A point $P$ moves on the path
+  \[ x = 3\cos t, \qquad y = 2\sin t, \qquad t \in [0, 2\pi]. \]
+  $O$ is the origin.\par
+  Find the maximum and minimum values of the distance $OP$, and the coordinates of $P$ where each occurs.
 }
 
 \begin{MethodTable}
   \MethodHead{STEPS}{EXAMPLE 1 WORKING}
-  \MethodRow{1}{Get $t$ on its own}{%
-    Look for a combination of $x$ and $y$ that equals $t$.\par
-    Dividing one coordinate by the other often works.\par
-    Check that you never divide by $0$.}{%
-    $x = \dfrac{1}{1 + t^2}$ is always positive, so $x$ is never $0$.\par
-    Dividing: \ $\dfrac{y}{x} = t$.}
-  \MethodRow{2}{Substitute and simplify}{%
-    Replace $t$ in one of the rules.\par
-    Recognise the shape of the graph.}{%
-    $x = \dfrac{1}{1 + \frac{y^2}{x^2}} = \dfrac{x^2}{x^2 + y^2}$\par
-    Divide both sides by $x$ (allowed, since $x \neq 0$): \ $x^2 + y^2 = x$.\par
-    Complete the square: \ $\left(x - \frac{1}{2}\right)^2 + y^2 = \frac{1}{4}$.\par
-    This is a circle with centre $\left(\frac{1}{2}, 0\right)$ and radius $\frac{1}{2}$.}
-  \MethodRow{3}{Find the values of $x$ from $x(t)$}{%
-    Work from the rule for $x$, not from the equation.\par
-    Look for points of the graph that the path never reaches.}{%
-    $1 + t^2 \ge 1$, so $0 < x \le 1$. \ ($x = 1$ when $t = 0$.)\par
-    $x$ is never $0$, so the point $(0, 0)$ is \textbf{not} on the path, even though it is on the circle.}
-  \MethodRow{4}{Find the values of $y$}{%
-    The equation shows the most $y$ could be.\par
-    Then check with the path that those values are really reached.}{%
-    On the circle, $-\frac{1}{2} \le y \le \frac{1}{2}$.\par
-    $t = 1$ gives $y = \frac{1}{2}$, and $t = -1$ gives $y = -\frac{1}{2}$.\par
-    So $y \in \left[-\frac{1}{2}, \frac{1}{2}\right]$.}
-  \MethodRow{5}{Make a table of $t$-values}{%
-    Choose $t$-values that give easy points.\par
-    Also ask what happens when $t$ is very large (positive and negative).}{%
-    $t = -1$: \ $\left(\frac{1}{2}, -\frac{1}{2}\right)$ \qquad $t = 0$: \ $(1, 0)$ \qquad $t = 1$: \ $\left(\frac{1}{2}, \frac{1}{2}\right)$\par
-    Very large $t$: \ $x$ and $y$ are both close to $0$.\par
-    $y = \frac{t}{1 + t^2}$ has the same sign as $t$. So for large negative $t$, $P$ is just \textbf{below} $(0, 0)$, and for large positive $t$, just \textbf{above}.}
-  \MethodRow{6}{Describe the motion and sketch}{%
-    Join the points in order of $t$.\par
-    Show missing points as open circles.\par
-    Use arrows for the direction.}{%
-    As $t$ increases, $P$ moves \textbf{anticlockwise} once around the circle.\par
-    There is no starting point: $P$ starts close to $(0, 0)$, just below it, and finishes close to $(0, 0)$, just above it. It never reaches $(0, 0)$.
-    \begin{center}\SPCirc\end{center}}
+  \MethodRow{1}{Write the quantity in terms of $t$}{%
+    For a distance, work with its square. It avoids the square root.\par
+    $d$ is never negative, so $d$ is biggest exactly when $d^2$ is biggest.}{%
+    Let $d = OP$.\par
+    $d^2 = x^2 + y^2 = 9\cos^2 t + 4\sin^2 t$}
+  \MethodRow{2}{Rewrite in one trig function}{%
+    Replace $\sin^2 t$ with $1 - \cos^2 t$ (or the other way round).\par
+    Either choice works.}{%
+    $d^2 = 9\cos^2 t + 4(1 - \cos^2 t)$\par
+    $d^2 = 4 + 5\cos^2 t$}
+  \MethodRow{3}{Start from the range of that function}{%
+    Squares of $\sin$ and $\cos$ are between $0$ and $1$.}{%
+    $0 \le \cos^2 t \le 1$}
+  \MethodRow{4}{Build up to the quantity}{%
+    Do the same thing to every part of the inequality.\par
+    Multiply, add, then take the square root.}{%
+    $0 \le 5\cos^2 t \le 5$\par
+    $4 \le d^2 \le 9$\par
+    $2 \le d \le 3$}
+  \MethodRow{5}{Find where each one happens}{%
+    Go back to the trig function from Step 3.\par
+    Find $t$, then the point.}{%
+    \textbf{Minimum} $d = 2$ when $\cos t = 0$: \ $t = \frac{\pi}{2}$ or $\frac{3\pi}{2}$, so $P = (0, 2)$ or $(0, -2)$.\par
+    \textbf{Maximum} $d = 3$ when $\cos^2 t = 1$: \ $t = 0$, $\pi$ or $2\pi$, so $P = (3, 0)$ or $(-3, 0)$.
+    \begin{center}\SPEllipse\end{center}}
 \end{MethodTable}
 
-\WatchOut[Watch out --- missing points and missing starting points]{%
+\WatchOut[Watch out --- don't maximise each part separately]{%
   \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
-  $(0, 0)$ fits the equation $x^2 + y^2 = x$, but it is not on the path.\par
-  Look for a missing point whenever you divide by a coordinate (Step 1) or a coordinate can't reach a value (Step 3).\par
-  ``It starts at $t = -\infty$'' is not a starting point. If the values of $t$ have no smallest value, the path has no starting point. Say which point it starts \textbf{close to}.\par
-  Get the direction from your table of $t$-values, not from the shape. A different rule could trace the same circle clockwise.}
+  It is tempting to say $9\cos^2 t \le 9$ and $4\sin^2 t \le 4$, so $d^2 \le 13$.\par
+  This is wrong. When $\cos^2 t = 1$, \ $\sin^2 t = 0$. The two parts can never be at their biggest at the same time.\par
+  Rewriting in one trig function (Step 2) avoids this trap.\par
+  If you end up with a quadratic, complete the square. Its turning point might be inside the range, so the maximum is not always at $\sin x = 1$.}
 
 % ------------------------------------------------------------------------------
 % QUESTIONS 1-3
 % ------------------------------------------------------------------------------
 \NotesSectionHeading{Skill 1: Questions}\label{q1}
 
-\Question{1}{8 marks}{Tech-free}{%
-A point $P$ moves so that its position at time $t$ is given by
-\[ x = \frac{1}{t - 1}, \qquad y = \frac{t}{t - 1}, \qquad t \in \mathbb{R} \setminus \{1\}. \]}
+\Question{1}{9 marks}{Tech-free}{%
+Find the maximum and minimum values of each expression, where $x \in \mathbb{R}$.}
 
-\Part{a.}{Show that every point on the path satisfies $y = x + 1$.}{1 mark}{3}
-  {$y - x = \dfrac{t}{t - 1} - \dfrac{1}{t - 1} = \dfrac{t - 1}{t - 1} = 1$ \ (allowed, since $t \neq 1$).\newline
-   So $y = x + 1$.}
+\Part{a.}{$2\sin^2 x + 5\cos^2 x$}{2 marks}{4}
+  {Replace $\sin^2 x$: \ $2(1 - \cos^2 x) + 5\cos^2 x$\newline   $= 2 + 3\cos^2 x$\newline
+   $0 \le \cos^2 x \le 1$, so $2 \le 2 + 3\cos^2 x \le 5$.\newline
+   Maximum $5$, minimum $2$.}
 
-\Part{b.}{Explain why the point $(0, 1)$ is on the line $y = x + 1$, but is not on the path.}{1 mark}{3}
-  {$0 + 1 = 1$, so $(0, 1)$ is on the line.\newline
-   On the path, $x = \frac{1}{t - 1}$ can never be $0$, so $P$ never reaches $(0, 1)$.}
+\Part{b.}{$\cos^2 x + 4\sin x + 1$}{2 marks}{5}
+  {Replace $\cos^2 x$: \ $1 - \sin^2 x + 4\sin x + 1$\newline   $= -\sin^2 x + 4\sin x + 2$\newline
+   Let $a = \sin x$, so $-1 \le a \le 1$. \ $-a^2 + 4a + 2 = 6 - (a - 2)^2$.\newline
+   $-3 \le a - 2 \le -1$, so $1 \le (a - 2)^2 \le 9$, and $-3 \le 6 - (a - 2)^2 \le 5$.\newline
+   Maximum $5$ (when $\sin x = 1$), minimum $-3$ (when $\sin x = -1$).}
 
-\Part{c.}{Describe the motion of $P$:
-  \Sub{i.}{as $t$ increases from very large negative values towards $1$}
-  \Sub{ii.}{as $t$ increases from just above $1$ to very large positive values.}}{2 marks}{6}
-  {\textbf{i.} For $t < 1$, $t - 1$ is negative and moves towards $0$. So $x = \frac{1}{t - 1}$ goes from just below $0$ down towards $-\infty$.\newline
-   $P$ starts close to $(0, 1)$ and moves down the line to the bottom left, without end.\newline
-   \textbf{ii.} For $t > 1$, $t - 1$ starts close to $0$ and grows. So $x$ comes down from very large values towards $0$.\newline
-   $P$ comes in from the top right and moves down the line towards $(0, 1)$, but never reaches it.}
+\Part{c.}{$\dfrac{1}{3 + \sin^2 x - 2\cos^2 x}$}{2 marks}{5}
+  {Denominator: \ $3 + \sin^2 x - 2(1 - \sin^2 x)$\newline   $= 1 + 3\sin^2 x$\newline
+   $0 \le \sin^2 x \le 1$, so $1 \le 1 + 3\sin^2 x \le 4$. The denominator is always positive.\newline
+   Taking the reciprocal swaps the ends: \ $\frac{1}{4} \le \text{expression} \le 1$.\newline
+   Maximum $1$ (when $\sin x = 0$), minimum $\frac{1}{4}$ (when $\sin^2 x = 1$).}
 
-\Part{d.}{Sketch the path on the axes below.\par
-  Show any missing point with an open circle, and use arrows to show the direction as $t$ increases.\par\vspace{2mm}
-  \centering\ifteacher\SPLineSol\else\SPLineBlank\fi\par}{2 marks}{2}
-  {The line $y = x + 1$ with an open circle at $(0, 1)$.\newline
-   Both pieces have arrows pointing down and to the left.\newline
-   Useful points: $t = -1$ gives $\left(-\frac{1}{2}, \frac{1}{2}\right)$, \ $t = 0$ gives $(-1, 0)$, \ $t = 2$ gives $(1, 2)$.}
+\Part{d.}{$\cos(2x) + 2\sin x$}{3 marks}{6}
+  {Double angle formula: \ $\cos(2x) = 1 - 2\sin^2 x$, so the expression is $1 - 2\sin^2 x + 2\sin x$.\newline
+   Let $a = \sin x$, so $-1 \le a \le 1$. \ $-2a^2 + 2a + 1 = \frac{3}{2} - 2\left(a - \frac{1}{2}\right)^2$.\newline
+   $-\frac{3}{2} \le a - \frac{1}{2} \le \frac{1}{2}$, so $0 \le \left(a - \frac{1}{2}\right)^2 \le \frac{9}{4}$. (The $0$ is reached, because $a = \frac{1}{2}$ is allowed.)\newline
+   So $-3 \le \text{expression} \le \frac{3}{2}$.\newline
+   Maximum $\frac{3}{2}$ (when $\sin x = \frac{1}{2}$), minimum $-3$ (when $\sin x = -1$).\newline
+   \textbf{Trap:} $\sin x = 1$ gives only $1$, not the maximum.}
 
-\Part{e.}{Now $t \in [2, \infty)$ instead.\par
-  State the starting point of $P$ and the values of $x$ on the path.}{2 marks}{4}
-  {$t = 2$: \ $x = 1$, $y = 2$. The starting point is $(1, 2)$ (included, because $t = 2$ is allowed).\newline
-   As $t$ increases, $x = \frac{1}{t - 1}$ decreases towards $0$ but never reaches it.\newline
-   $x \in (0, 1]$. The path is the piece of the line from $(1, 2)$ towards $(0, 1)$, with $(0, 1)$ not included.}
+\Question{2}{6 marks}{Tech-free}{%
+A point $P$ moves on the path
+\[ x = 4\cos t, \qquad y = 2\sin t, \qquad t \in [0, 2\pi]. \]
+$O$ is the origin.}\label{q2}
 
-\Question{2}{10 marks}{Tech-free}{%
-A point $P$ moves so that its position at time $t$ is given by
-\[ x = t + \frac{1}{t}, \qquad y = t - \frac{1}{t}, \qquad t \in (0, \infty). \]}\label{q2}
+\Part{a.}{Show that $OP^2 = 4 + 12\cos^2 t$.}{1 mark}{3}
+  {$OP^2 = 16\cos^2 t + 4\sin^2 t$\newline   $OP^2 = 16\cos^2 t + 4(1 - \cos^2 t)$\newline   $OP^2 = 4 + 12\cos^2 t$}
 
-\Part{a.}{Show that every point on the path satisfies $x^2 - y^2 = 4$.}{1 mark}{3}
-  {$x + y = 2t$ and $x - y = \frac{2}{t}$.\newline
-   $x^2 - y^2 = (x + y)(x - y)$\newline   $x^2 - y^2 = 2t \times \frac{2}{t} = 4$}
+\Part{b.}{Find the minimum and maximum values of $OP$, and the coordinates of $P$ where each occurs.}{2 marks}{5}
+  {$0 \le \cos^2 t \le 1$, so $4 \le OP^2 \le 16$ and $2 \le OP \le 4$.\newline
+   Minimum $2$ when $\cos t = 0$: \ $P = (0, 2)$ or $(0, -2)$.\newline
+   Maximum $4$ when $\cos^2 t = 1$: \ $P = (4, 0)$ or $(-4, 0)$.}
 
-\Part{b.}{Show that $x - 2 = \dfrac{(t - 1)^2}{t}$.\par
-  Use this to explain why $x \ge 2$ for every point on the path, and find the point where $x = 2$.}{2 marks}{5}
-  {$x - 2 = \dfrac{t^2 + 1 - 2t}{t} = \dfrac{(t - 1)^2}{t}$.\newline
-   The top is a square, so it is never negative, and $t > 0$. So $x - 2 \ge 0$, that is $x \ge 2$.\newline
-   $x = 2$ only when $t = 1$, at the point $(2, 0)$.}
+\Part{c.}{A student writes:\par
+  ``$16\cos^2 t \le 16$ and $4\sin^2 t \le 4$, so $OP^2 \le 20$. The maximum value of $OP$ is $\sqrt{20} = 2\sqrt{5}$.''\par
+  Explain the error.}{1 mark}{3}
+  {$16\cos^2 t$ and $4\sin^2 t$ can't both be at their biggest at the same time.\newline
+   When $\cos^2 t = 1$, \ $\sin^2 t = 0$. So $OP^2$ never reaches $20$. The true maximum is $4$.}
 
-\Part{c.}{Explain why $y$ increases as $t$ increases.\par
-  Use this to state the values of $y$ on the path.}{2 marks}{4}
-  {As $t$ increases, $t$ gets bigger and $\frac{1}{t}$ gets smaller, so $y = t - \frac{1}{t}$ gets bigger.\newline
-   As $t \to 0^+$, $\frac{1}{t}$ is very large, so $y$ is very large and negative. As $t \to \infty$, $y$ is very large and positive.\newline
-   $y \in \mathbb{R}$.}
+\Part{d.}{Now $t \in \left[\frac{\pi}{6}, \frac{\pi}{3}\right]$ instead of $[0, 2\pi]$.\par
+  Find the minimum and maximum values of $OP$.}{2 marks}{5}
+  {On $\left[\frac{\pi}{6}, \frac{\pi}{3}\right]$, $\cos t$ goes from $\frac{\sqrt{3}}{2}$ down to $\frac{1}{2}$, so $\frac{1}{4} \le \cos^2 t \le \frac{3}{4}$.\newline
+   $4 + 3 \le OP^2 \le 4 + 9$, so $7 \le OP^2 \le 13$.\newline
+   Minimum $\sqrt{7}$ (at $t = \frac{\pi}{3}$, $P = (2, \sqrt{3})$), maximum $\sqrt{13}$ (at $t = \frac{\pi}{6}$, $P = (2\sqrt{3}, 1)$).}
 
-\Part{d.}{A student says, ``$x$ increases as $t$ increases, so $P$ moves to the right the whole time.''\par
-  Use the points where $t = \frac{1}{2}$, $t = 1$ and $t = 2$ to explain why this is wrong.}{1 mark}{4}
-  {$t = \frac{1}{2}$: $\left(\frac{5}{2}, -\frac{3}{2}\right)$. \ $t = 1$: $(2, 0)$. \ $t = 2$: $\left(\frac{5}{2}, \frac{3}{2}\right)$.\newline
-   $x$ goes from $\frac{5}{2}$ down to $2$ and back up to $\frac{5}{2}$. $P$ moves left until $t = 1$, then right.}
+\newpage
+\Question{3}{8 marks}{Tech-free}{%
+A drone flies around the elliptical path
+\[ x = 2\cos t, \qquad y = \sin t, \qquad t \in [0, 2\pi]. \]
+Distances are in kilometres.\par
+$P$ is the position of the drone. A base station is at the point $A(1, 0)$.}\label{q3}
 
-\Part{e.}{Using $x - y = \frac{2}{t}$ and $x + y = 2t$ from \textbf{part a.}, explain what $P$ gets close to as $t \to \infty$ and as $t \to 0^+$.\par
-  Then sketch the path on the axes below, with its asymptotes and arrows for the direction.\par\vspace{2mm}
-  \centering\ifteacher\SPHypSol\else\SPHypBlank\fi\par}{2 marks}{4}
-  {As $t \to \infty$, $x - y = \frac{2}{t} \to 0$, so $P$ gets close to the line $y = x$ (from below, because $x > y$).\newline
-   As $t \to 0^+$, $x + y = 2t \to 0$, so $P$ starts close to the line $y = -x$.\newline
-   The path is the whole right branch of $x^2 - y^2 = 4$, traced from the bottom to the top, through $(2, 0)$ at $t = 1$.}
+\Part{a.}{Show that $AP^2 = 3\cos^2 t - 4\cos t + 2$.}{2 marks}{4}
+  {$AP^2 = (2\cos t - 1)^2 + \sin^2 t$\newline   $AP^2 = 4\cos^2 t - 4\cos t + 1$\newline   $\qquad\ + (1 - \cos^2 t)$\newline
+   $AP^2 = 3\cos^2 t - 4\cos t + 2$.}
 
-\Part{f.}{Now $t \in (0, 1]$ instead.\par
-  Describe the path, including where it starts and finishes.}{2 marks}{4}
-  {For $t \in (0, 1]$, $y$ increases up to $y = 0$ at $t = 1$, so $y \le 0$.\newline
-   The path is the lower half of the right branch.\newline
-   It has no starting point (it starts far down, close to $y = -x$), and it finishes at $(2, 0)$, which is included.}
+\Part{b.}{A student says, ``The drone is closest to the base station when it is at $(2, 0)$, which is $1$ km away.''\par
+  Find the minimum distance between the drone and the base station, and the coordinates of the drone when this happens.}{3 marks}{6}
+  {Let $c = \cos t$, so $-1 \le c \le 1$. Complete the square: \ $3c^2 - 4c + 2 = 3\left(c - \frac{2}{3}\right)^2 + \frac{2}{3}$.\newline
+   $c = \frac{2}{3}$ is between $-1$ and $1$, so the smallest value of $AP^2$ is $\frac{2}{3}$.\newline
+   Minimum distance $AP = \sqrt{\frac{2}{3}} = \frac{\sqrt{6}}{3} \approx 0.82$ km, which is less than $1$ km.\newline
+   At $\cos t = \frac{2}{3}$: \ $x = \frac{4}{3}$ and $\sin t = \pm\frac{\sqrt{5}}{3}$, so the drone is at $\left(\frac{4}{3}, \frac{\sqrt{5}}{3}\right)$ or $\left(\frac{4}{3}, -\frac{\sqrt{5}}{3}\right)$.}
 
-\Question{3}{10 marks}{Tech-free}{%
-A point $P$ moves so that its position at time $t$ is given by
-\[ x = \frac{1 - t^2}{1 + t^2}, \qquad y = \frac{2t}{1 + t^2}, \qquad t \in \mathbb{R}. \]}\label{q3}
+\Part{c.}{Find the maximum distance between the drone and the base station, and the coordinates of the drone when this happens.}{1 mark}{3}
+  {$c - \frac{2}{3}$ is furthest from $0$ at $c = -1$: \ $AP^2 = 3 \times \frac{25}{9} + \frac{2}{3} = 9$.\newline
+   Maximum distance $3$ km, with the drone at $(-2, 0)$.}
 
-\Part{a.}{Show that $1 + x = \dfrac{2}{1 + t^2}$.\par
-  Use this to show that $t = \dfrac{y}{1 + x}$.}{2 marks}{5}
-  {$1 + x = \dfrac{(1 + t^2) + (1 - t^2)}{1 + t^2}$\newline   $1 + x = \dfrac{2}{1 + t^2}$\newline
-   This is always positive, so $1 + x \neq 0$ and we can divide by it.\newline
-   $\dfrac{y}{1 + x} = \dfrac{2t}{1 + t^2} \times \dfrac{1 + t^2}{2} = t$.}
-
-\Part{b.}{Use \textbf{part a.} to show that every point on the path satisfies $x^2 + y^2 = 1$.}{2 marks}{6}
-  {From part a: \ $1 + t^2 = \dfrac{2}{1 + x}$ \ and \ $t = \dfrac{y}{1 + x}$.\newline
-   So $1 + \dfrac{y^2}{(1 + x)^2} = \dfrac{2}{1 + x}$.\newline
-   Multiply by $(1 + x)^2$: \ $(1 + x)^2 + y^2 = 2(1 + x)$.\newline
-   $x^2 + 2x + 1 + y^2 = 2 + 2x$, so $x^2 + y^2 = 1$.}
-
-\Part{c.}{State the values of $x$ on the path.\par
-  Hence find the one point of the circle $x^2 + y^2 = 1$ that is not on the path.}{2 marks}{4}
-  {$1 + t^2 \ge 1$, so $0 < \frac{2}{1 + t^2} \le 2$. Subtracting $1$: \ $-1 < x \le 1$.\newline
-   $x = -1$ is never reached, so $(-1, 0)$ is not on the path.}
-
-\Part{d.}{Find the points on the path where $t = -1$, $t = 0$ and $t = 1$.\par
-  Describe the motion of $P$ as $t$ increases, including where it starts and finishes.}{2 marks}{5}
-  {$t = -1$: $(0, -1)$. \ $t = 0$: $(1, 0)$. \ $t = 1$: $(0, 1)$.\newline
-   $P$ moves \textbf{anticlockwise} once around the circle.\newline
-   For large negative $t$, $y$ is negative and close to $0$, and $x$ is close to $-1$. So $P$ starts close to $(-1, 0)$, just below it.\newline
-   It finishes close to $(-1, 0)$, just above it. There is no starting or finishing point.}
-
-\Part{e.}{Now $t \in [0, k]$, where $k > 0$.
-  \Sub{i.}{Find the value of $k$ for which the path finishes at $\left(-\frac{3}{5}, \frac{4}{5}\right)$.}
-  \Sub{ii.}{Find the values of $k$ for which the path includes points with $x < 0$.}}{2 marks}{6}
-  {\textbf{i.} $\dfrac{1 - k^2}{1 + k^2} = -\dfrac{3}{5}$\newline   $5 - 5k^2 = -3 - 3k^2$\newline   $k^2 = 4$, so $k = 2$ (since $k > 0$).\newline
-   Check: at $t = 2$, $y = \frac{4}{5}$, as required.\newline
-   \textbf{ii.} $x < 0$ when $1 - t^2 < 0$, that is $t > 1$.\newline
-   The path includes such a value of $t$ when $k > 1$.}
+\Part{d.}{Now the base station is at the point $B(k, 0)$, where $0 \le k \le 2$. The drone's path is the same.\par
+  Find the values of $k$ for which the drone is closest to the base station when it is at $(2, 0)$.}{2 marks}{5}
+  {With $c = \cos t$: \ $BP^2 = (2c - k)^2 + 1 - c^2$\newline   $BP^2 = 3c^2 - 4kc + k^2 + 1$\newline   $BP^2 = 3\left(c - \frac{2k}{3}\right)^2 + 1 - \frac{k^2}{3}$\newline
+   The turning point is at $c = \frac{2k}{3}$. The point $(2, 0)$ is where $c = 1$.\newline
+   If $\frac{2k}{3} < 1$, the turning point is inside $[-1, 1]$, so the closest point is not $(2, 0)$.\newline
+   If $\frac{2k}{3} \ge 1$, $BP^2$ gets smaller all the way to $c = 1$, so $(2, 0)$ is the closest point.\newline
+   $k \in \left[\frac{3}{2}, 2\right]$}

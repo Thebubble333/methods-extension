@@ -16,27 +16,18 @@
  "latex_files": [
   "b0",
   "b1",
-  "b2",
   "b4"
  ],
  "skills_files": [
-  "b1",
-  "b2"
+  "b1"
  ],
  "back_file": "b4",
  "groups": [
   {
-   "name": "Paths and motion",
-   "sections": "Builds on rational functions",
-   "views": [
-    "skill-1"
-   ]
-  },
-  {
    "name": "Maximum and minimum values",
    "sections": "Cambridge 3D",
    "views": [
-    "skill-2"
+    "skill-1"
    ]
   },
   {
