@@ -1,0 +1,142 @@
+% ==============================================================================
+% SKILL 1: CARTESIAN EQUATION OF A PATH, WITH THE RESTRICTION
+% ==============================================================================
+\newpage\label{sk1}
+\NotesSectionHeading{Skill 1: The Cartesian equation of a path, and which part is the path (3A, 3B)}
+
+\KeyIdea{A path can be given as $x = \ldots$ and $y = \ldots$, both in terms of $t$.\par\vspace{1.2mm}
+To find its \textbf{Cartesian equation}, get rid of $t$. Look for an identity that links the two trig functions, such as
+$\sin^2 t + \cos^2 t = 1$, \ $1 + \tan^2 t = \sec^2 t$ \ or \ $\cos(2t) = 2\cos^2 t - 1$.\par\vspace{1.2mm}
+The Cartesian equation is only half the answer.\par
+The values of $t$ decide which \textbf{part} of that graph is actually the path.\par
+In exams, this restriction is usually the hard mark.}
+
+\WorkedModelBox{Example 1}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  A point moves so that its position at time $t$ is given by
+  \[ x = \sec t, \qquad y = \tan t, \qquad t \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right). \]
+  Find the Cartesian equation of its path.\par
+  State the values of $x$ and $y$ on the path, and sketch the path.
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 1 WORKING}
+  \MethodRow{1}{Name the trig functions}{%
+    Write down the trig function in each coordinate.\par
+    This tells you which identity to look for.}{%
+    $x$ uses $\sec t$.\par
+    $y$ uses $\tan t$.}
+  \MethodRow{2}{Use the identity that links them}{%
+    Choose the identity that contains both functions.\par
+    Replace each trig function with $x$ or $y$.}{%
+    $1 + \tan^2 t = \sec^2 t$\par
+    So $1 + y^2 = x^2$, which is
+    \[ x^2 - y^2 = 1. \]}
+  \MethodRow{3}{Find the values of $x$}{%
+    Use the values of $t$, not the equation.\par
+    It is often easier to start from $\sin t$ or $\cos t$, then take the reciprocal.}{%
+    For $t \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, \ $\cos t \in (0, 1]$.\par
+    ($\cos t$ is never $0$, because $t = \pm\frac{\pi}{2}$ is not allowed.)\par
+    So $\sec t = \dfrac{1}{\cos t} \in [1, \infty)$, which means $x \ge 1$.}
+  \MethodRow{4}{Find the values of $y$}{%
+    Do the same for the other coordinate.}{%
+    For $t \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, \ $\tan t$ takes every real value.\par
+    So $y \in \mathbb{R}$.}
+  \MethodRow{5}{State the path and sketch it}{%
+    Give the equation \textbf{and} the restriction.\par
+    Sketch only the part that is the path.}{%
+    $x^2 - y^2 = 1$, \ $x \ge 1$: the right branch of the hyperbola only.
+    \begin{center}\SPHyp\end{center}}
+\end{MethodTable}
+
+\WatchOut[Watch out --- the equation is not the whole path]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  The graph of $x^2 - y^2 = 1$ has two branches.\par
+  The point never reaches the left branch, because $x = \sec t$ is never negative for these values of $t$.\par
+  Squaring hides signs. Always go back to $x = \ldots$ and $y = \ldots$ to find the restriction.\par
+  Even when $t$ can be any real number, a coordinate such as $x = \cos t$ can only be between $-1$ and $1$.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 1-3
+% ------------------------------------------------------------------------------
+\NotesSectionHeading{Skill 1: Questions}\label{q1}
+
+\Question{1}{7 marks}{Tech-free}{%
+A point $P$ moves so that its coordinates at time $t$ are
+\[ x = \cos t, \qquad y = \cos(2t), \qquad t \in [0, \pi]. \]}
+
+\Part{a.}{Show that the coordinates of $P$ satisfy $y = 2x^2 - 1$.}{1 mark}{3}
+  {Double angle formula: $\cos(2t) = 2\cos^2 t - 1$.\newline
+   Since $x = \cos t$, this gives $y = 2x^2 - 1$.}
+
+\Part{b.}{State the values of $x$ on the path.}{1 mark}{2}
+  {For $t \in [0, \pi]$, $\cos t$ goes from $1$ down to $-1$.\newline
+   So $x \in [-1, 1]$.}
+
+\Part{c.}{Sketch the path of $P$ on the axes below.\par
+  Label the endpoints and the turning point with their coordinates.\par\vspace{2mm}
+  \centering\ifteacher\SPParabSol\else\SPParabBlank\fi\par}{2 marks}{2}
+  {Only the piece of the parabola $y = 2x^2 - 1$ with $-1 \le x \le 1$.\newline
+   Endpoints: $(1, 1)$ when $t = 0$, and $(-1, 1)$ when $t = \pi$. Both are included (closed), because $t = 0$ and $t = \pi$ are allowed.\newline
+   Turning point: $(0, -1)$ when $t = \frac{\pi}{2}$.}
+
+\Part{d.}{A student says, ``The path of $P$ is the parabola $y = 2x^2 - 1$.''\par
+  Explain why this is not correct.}{1 mark}{3}
+  {The parabola goes on forever, but $x = \cos t$ can never be more than $1$ or less than $-1$.\newline
+   The path is only the piece of the parabola from $(-1, 1)$ to $(1, 1)$.}
+
+\Part{e.}{Now $t \in \left[0, \frac{\pi}{3}\right]$ instead of $[0, \pi]$.\par
+  Find the coordinates of the two endpoints of the path.}{2 marks}{4}
+  {$t = 0$: \ $x = \cos 0 = 1$, \ $y = \cos 0 = 1$, giving $(1, 1)$.\newline
+   $t = \frac{\pi}{3}$: \ $x = \cos\frac{\pi}{3} = \frac{1}{2}$, \ $y = \cos\frac{2\pi}{3} = -\frac{1}{2}$, giving $\left(\frac{1}{2}, -\frac{1}{2}\right)$.\newline
+   The path is the piece of the parabola from $(1, 1)$ down to $\left(\frac{1}{2}, -\frac{1}{2}\right)$.}
+
+\Question{2}{6 marks}{Tech-free}{%
+A point moves so that its coordinates at time $t$ are
+\[ x = 3\cos t, \qquad y = 2\sin t, \qquad t \in [0, \pi]. \]}\label{q2}
+
+\Part{a.}{Show that the Cartesian equation of the path is $\dfrac{x^2}{9} + \dfrac{y^2}{4} = 1$.}{1 mark}{3}
+  {$\cos t = \frac{x}{3}$ and $\sin t = \frac{y}{2}$.\newline
+   Using $\cos^2 t + \sin^2 t = 1$: \ $\frac{x^2}{9} + \frac{y^2}{4} = 1$.}
+
+\Part{b.}{A student says, ``For $t \in [0, \pi]$, $x = 3\cos t$ takes every value from $-3$ to $3$. So the path is the whole ellipse.''\par
+  Find the values of $y$ on the path, and describe which part of the ellipse the path is.}{2 marks}{4}
+  {For $t \in [0, \pi]$, $\sin t \in [0, 1]$, so $y \in [0, 2]$.\newline
+   The path is the \textbf{top half} of the ellipse, from $(3, 0)$ to $(-3, 0)$.\newline
+   The top half and the bottom half have the same $x$-values. Only the $y$-values show the difference.}
+
+\Part{c.}{Now $t \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ instead.\par
+  Describe which part of the ellipse is the path.}{1 mark}{3}
+  {For these $t$, $\cos t \in [0, 1]$, so $x \in [0, 3]$. Also $\sin t \in [-1, 1]$, so $y \in [-2, 2]$.\newline
+   The path is the \textbf{right half} of the ellipse, from $(0, -2)$ to $(0, 2)$.}
+
+\Part{d.}{Now $t \in [0, k]$, where $0 < k \le 2\pi$.\par
+  Find the values of $k$ for which the path passes through the point $(0, -2)$.}{2 marks}{4}
+  {At $(0, -2)$: \ $\cos t = 0$ and $\sin t = -1$, so $t = \frac{3\pi}{2}$ (the only such value in $[0, 2\pi]$).\newline
+   The path passes through $(0, -2)$ when $\frac{3\pi}{2}$ is in $[0, k]$.\newline
+   $k \in \left[\frac{3\pi}{2}, 2\pi\right]$}
+
+\Question{3}{7 marks}{Tech-free}{%
+A point moves so that its coordinates at time $t$ are
+\[ x = \tan t, \qquad y = \cos(2t), \qquad t \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right). \]}\label{q3}
+
+\Part{a.}{Use the identity $1 + \tan^2 t = \sec^2 t$ to show that $\cos^2 t = \dfrac{1}{1 + x^2}$.}{1 mark}{3}
+  {$\sec^2 t = 1 + \tan^2 t = 1 + x^2$.\newline
+   $\cos^2 t = \dfrac{1}{\sec^2 t} = \dfrac{1}{1 + x^2}$.}
+
+\Part{b.}{Use your answer to \textbf{part a.} and a double angle formula to show that the Cartesian equation of the path is
+  \[ y = \frac{1 - x^2}{1 + x^2}. \]}{2 marks}{4}
+  {$y = \cos(2t) = 2\cos^2 t - 1$\newline   $y = \dfrac{2}{1 + x^2} - 1$ \ (from part a.)\newline
+   Common denominator: \ $y = \dfrac{2 - (1 + x^2)}{1 + x^2} = \dfrac{1 - x^2}{1 + x^2}$.}
+
+\Part{c.}{State the values of $x$ and the values of $y$ on the path.}{2 marks}{4}
+  {$x$: \ $\tan t$ takes every real value on $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, so $x \in \mathbb{R}$.\newline
+   $y$: \ $2t \in (-\pi, \pi)$, so $\cos(2t) \in (-1, 1]$.\newline
+   $y = -1$ would need $2t = \pm\pi$, that is $t = \pm\frac{\pi}{2}$, which is not allowed. So $y \in (-1, 1]$.\newline
+   Check with the equation: $y = \frac{2}{1 + x^2} - 1$, and $\frac{2}{1 + x^2}$ is in $(0, 2]$, so $y$ is in $(-1, 1]$.}
+
+\Part{d.}{Now $t \in \left[0, \frac{\pi}{4}\right]$ instead.\par
+  Find the coordinates of the two endpoints of the path.}{2 marks}{4}
+  {$t = 0$: \ $x = \tan 0 = 0$, \ $y = \cos 0 = 1$, giving $(0, 1)$.\newline
+   $t = \frac{\pi}{4}$: \ $x = \tan\frac{\pi}{4} = 1$, \ $y = \cos\frac{\pi}{2} = 0$, giving $(1, 0)$.\newline
+   The path is the piece of the curve from $(0, 1)$ to $(1, 0)$.}

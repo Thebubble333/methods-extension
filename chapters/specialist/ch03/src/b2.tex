@@ -1,0 +1,144 @@
+% ==============================================================================
+% SKILL 2: MAX AND MIN BY REWRITING IN ONE TRIG FUNCTION
+% ==============================================================================
+\newpage\label{sk2}
+\NotesSectionHeading{Skill 2: Maximum and minimum when $\sin$ and $\cos$ are mixed (3D)}
+
+\KeyIdea{In the textbook, the expression already uses one trig function, such as $\sin^2(2x) + 2\sin(2x) + 2$.\par\vspace{1.2mm}
+Exam expressions often mix $\sin$ and $\cos$.\par
+First rewrite the expression in \textbf{one} trig function, using $\sin^2 t + \cos^2 t = 1$ (or a double angle formula).\par\vspace{1.2mm}
+Then start from the range of that one function and build up to the whole expression.\par
+Remember: $\sin t$ and $\cos t$ are between $-1$ and $1$, but $\sin^2 t$ and $\cos^2 t$ are between $0$ and $1$.\par\vspace{1.2mm}
+Later in Year 12, this is exactly how you find the minimum speed of a particle, without calculus.}
+
+\WorkedModelBox{Example 2}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  A point $P$ moves on the path
+  \[ x = 3\cos t, \qquad y = 2\sin t, \qquad t \in [0, 2\pi]. \]
+  $O$ is the origin.\par
+  Find the maximum and minimum values of the distance $OP$, and the coordinates of $P$ where each occurs.
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 2 WORKING}
+  \MethodRow{1}{Write the quantity in terms of $t$}{%
+    For a distance, work with its square. It avoids the square root.\par
+    $d$ is never negative, so $d$ is biggest exactly when $d^2$ is biggest.}{%
+    Let $d = OP$.\par
+    $d^2 = x^2 + y^2 = 9\cos^2 t + 4\sin^2 t$}
+  \MethodRow{2}{Rewrite in one trig function}{%
+    Replace $\sin^2 t$ with $1 - \cos^2 t$ (or the other way round).\par
+    Either choice works.}{%
+    $d^2 = 9\cos^2 t + 4(1 - \cos^2 t)$\par
+    $d^2 = 4 + 5\cos^2 t$}
+  \MethodRow{3}{Start from the range of that function}{%
+    Squares of $\sin$ and $\cos$ are between $0$ and $1$.}{%
+    $0 \le \cos^2 t \le 1$}
+  \MethodRow{4}{Build up to the quantity}{%
+    Do the same thing to every part of the inequality.\par
+    Multiply, add, then take the square root.}{%
+    $0 \le 5\cos^2 t \le 5$\par
+    $4 \le d^2 \le 9$\par
+    $2 \le d \le 3$}
+  \MethodRow{5}{Find where each one happens}{%
+    Go back to the trig function from Step 3.\par
+    Find $t$, then the point.}{%
+    \textbf{Minimum} $d = 2$ when $\cos t = 0$: \ $t = \frac{\pi}{2}$ or $\frac{3\pi}{2}$, so $P = (0, 2)$ or $(0, -2)$.\par
+    \textbf{Maximum} $d = 3$ when $\cos^2 t = 1$: \ $t = 0$, $\pi$ or $2\pi$, so $P = (3, 0)$ or $(-3, 0)$.
+    \begin{center}\SPEllipse\end{center}}
+\end{MethodTable}
+
+\WatchOut[Watch out --- don't maximise each part separately]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  It is tempting to say $9\cos^2 t \le 9$ and $4\sin^2 t \le 4$, so $d^2 \le 13$.\par
+  This is wrong. When $\cos^2 t = 1$, \ $\sin^2 t = 0$. The two parts can never be at their biggest at the same time.\par
+  Rewriting in one trig function (Step 2) avoids this trap.\par
+  If you end up with a quadratic, complete the square. Its turning point might be inside the range, so the maximum is not always at $\sin x = 1$.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 4-6
+% ------------------------------------------------------------------------------
+\NotesSectionHeading{Skill 2: Questions}\label{q4}
+
+\Question{4}{9 marks}{Tech-free}{%
+Find the maximum and minimum values of each expression, where $x \in \mathbb{R}$.}
+
+\Part{a.}{$2\sin^2 x + 5\cos^2 x$}{2 marks}{4}
+  {Replace $\sin^2 x$: \ $2(1 - \cos^2 x) + 5\cos^2 x$\newline   $= 2 + 3\cos^2 x$\newline
+   $0 \le \cos^2 x \le 1$, so $2 \le 2 + 3\cos^2 x \le 5$.\newline
+   Maximum $5$, minimum $2$.}
+
+\Part{b.}{$\cos^2 x + 4\sin x + 1$}{2 marks}{5}
+  {Replace $\cos^2 x$: \ $1 - \sin^2 x + 4\sin x + 1$\newline   $= -\sin^2 x + 4\sin x + 2$\newline
+   Let $a = \sin x$, so $-1 \le a \le 1$. \ $-a^2 + 4a + 2 = 6 - (a - 2)^2$.\newline
+   $-3 \le a - 2 \le -1$, so $1 \le (a - 2)^2 \le 9$, and $-3 \le 6 - (a - 2)^2 \le 5$.\newline
+   Maximum $5$ (when $\sin x = 1$), minimum $-3$ (when $\sin x = -1$).}
+
+\Part{c.}{$\dfrac{1}{3 + \sin^2 x - 2\cos^2 x}$}{2 marks}{5}
+  {Denominator: \ $3 + \sin^2 x - 2(1 - \sin^2 x)$\newline   $= 1 + 3\sin^2 x$\newline
+   $0 \le \sin^2 x \le 1$, so $1 \le 1 + 3\sin^2 x \le 4$. The denominator is always positive.\newline
+   Taking the reciprocal swaps the ends: \ $\frac{1}{4} \le \text{expression} \le 1$.\newline
+   Maximum $1$ (when $\sin x = 0$), minimum $\frac{1}{4}$ (when $\sin^2 x = 1$).}
+
+\Part{d.}{$\cos(2x) + 2\sin x$}{3 marks}{6}
+  {Double angle formula: \ $\cos(2x) = 1 - 2\sin^2 x$, so the expression is $1 - 2\sin^2 x + 2\sin x$.\newline
+   Let $a = \sin x$, so $-1 \le a \le 1$. \ $-2a^2 + 2a + 1 = \frac{3}{2} - 2\left(a - \frac{1}{2}\right)^2$.\newline
+   $-\frac{3}{2} \le a - \frac{1}{2} \le \frac{1}{2}$, so $0 \le \left(a - \frac{1}{2}\right)^2 \le \frac{9}{4}$. (The $0$ is reached, because $a = \frac{1}{2}$ is allowed.)\newline
+   So $-3 \le \text{expression} \le \frac{3}{2}$.\newline
+   Maximum $\frac{3}{2}$ (when $\sin x = \frac{1}{2}$), minimum $-3$ (when $\sin x = -1$).\newline
+   \textbf{Trap:} $\sin x = 1$ gives only $1$, not the maximum.}
+
+\Question{5}{6 marks}{Tech-free}{%
+A point $P$ moves on the path
+\[ x = 4\cos t, \qquad y = 2\sin t, \qquad t \in [0, 2\pi]. \]
+$O$ is the origin.}\label{q5}
+
+\Part{a.}{Show that $OP^2 = 4 + 12\cos^2 t$.}{1 mark}{3}
+  {$OP^2 = 16\cos^2 t + 4\sin^2 t$\newline   $OP^2 = 16\cos^2 t + 4(1 - \cos^2 t)$\newline   $OP^2 = 4 + 12\cos^2 t$}
+
+\Part{b.}{Find the minimum and maximum values of $OP$, and the coordinates of $P$ where each occurs.}{2 marks}{5}
+  {$0 \le \cos^2 t \le 1$, so $4 \le OP^2 \le 16$ and $2 \le OP \le 4$.\newline
+   Minimum $2$ when $\cos t = 0$: \ $P = (0, 2)$ or $(0, -2)$.\newline
+   Maximum $4$ when $\cos^2 t = 1$: \ $P = (4, 0)$ or $(-4, 0)$.}
+
+\Part{c.}{A student writes:\par
+  ``$16\cos^2 t \le 16$ and $4\sin^2 t \le 4$, so $OP^2 \le 20$. The maximum value of $OP$ is $\sqrt{20} = 2\sqrt{5}$.''\par
+  Explain the error.}{1 mark}{3}
+  {$16\cos^2 t$ and $4\sin^2 t$ can't both be at their biggest at the same time.\newline
+   When $\cos^2 t = 1$, \ $\sin^2 t = 0$. So $OP^2$ never reaches $20$. The true maximum is $4$.}
+
+\Part{d.}{Now $t \in \left[\frac{\pi}{6}, \frac{\pi}{3}\right]$ instead of $[0, 2\pi]$.\par
+  Find the minimum and maximum values of $OP$.}{2 marks}{5}
+  {On $\left[\frac{\pi}{6}, \frac{\pi}{3}\right]$, $\cos t$ goes from $\frac{\sqrt{3}}{2}$ down to $\frac{1}{2}$, so $\frac{1}{4} \le \cos^2 t \le \frac{3}{4}$.\newline
+   $4 + 3 \le OP^2 \le 4 + 9$, so $7 \le OP^2 \le 13$.\newline
+   Minimum $\sqrt{7}$ (at $t = \frac{\pi}{3}$, $P = (2, \sqrt{3})$), maximum $\sqrt{13}$ (at $t = \frac{\pi}{6}$, $P = (2\sqrt{3}, 1)$).}
+
+\newpage
+\Question{6}{8 marks}{Tech-free}{%
+A drone flies around the elliptical path
+\[ x = 2\cos t, \qquad y = \sin t, \qquad t \in [0, 2\pi]. \]
+Distances are in kilometres.\par
+$P$ is the position of the drone. A base station is at the point $A(1, 0)$.}\label{q6}
+
+\Part{a.}{Show that $AP^2 = 3\cos^2 t - 4\cos t + 2$.}{2 marks}{4}
+  {$AP^2 = (2\cos t - 1)^2 + \sin^2 t$\newline   $AP^2 = 4\cos^2 t - 4\cos t + 1$\newline   $\qquad\ + (1 - \cos^2 t)$\newline
+   $AP^2 = 3\cos^2 t - 4\cos t + 2$.}
+
+\Part{b.}{A student says, ``The drone is closest to the base station when it is at $(2, 0)$, which is $1$ km away.''\par
+  Find the minimum distance between the drone and the base station, and the coordinates of the drone when this happens.}{3 marks}{6}
+  {Let $c = \cos t$, so $-1 \le c \le 1$. Complete the square: \ $3c^2 - 4c + 2 = 3\left(c - \frac{2}{3}\right)^2 + \frac{2}{3}$.\newline
+   $c = \frac{2}{3}$ is between $-1$ and $1$, so the smallest value of $AP^2$ is $\frac{2}{3}$.\newline
+   Minimum distance $AP = \sqrt{\frac{2}{3}} = \frac{\sqrt{6}}{3} \approx 0.82$ km, which is less than $1$ km.\newline
+   At $\cos t = \frac{2}{3}$: \ $x = \frac{4}{3}$ and $\sin t = \pm\frac{\sqrt{5}}{3}$, so the drone is at $\left(\frac{4}{3}, \frac{\sqrt{5}}{3}\right)$ or $\left(\frac{4}{3}, -\frac{\sqrt{5}}{3}\right)$.}
+
+\Part{c.}{Find the maximum distance between the drone and the base station, and the coordinates of the drone when this happens.}{1 mark}{3}
+  {$c - \frac{2}{3}$ is furthest from $0$ at $c = -1$: \ $AP^2 = 3 \times \frac{25}{9} + \frac{2}{3} = 9$.\newline
+   Maximum distance $3$ km, with the drone at $(-2, 0)$.}
+
+\Part{d.}{Now the base station is at the point $B(k, 0)$, where $0 \le k \le 2$. The drone's path is the same.\par
+  Find the values of $k$ for which the drone is closest to the base station when it is at $(2, 0)$.}{2 marks}{5}
+  {With $c = \cos t$: \ $BP^2 = (2c - k)^2 + 1 - c^2$\newline   $BP^2 = 3c^2 - 4kc + k^2 + 1$\newline   $BP^2 = 3\left(c - \frac{2k}{3}\right)^2 + 1 - \frac{k^2}{3}$\newline
+   The turning point is at $c = \frac{2k}{3}$. The point $(2, 0)$ is where $c = 1$.\newline
+   If $\frac{2k}{3} < 1$, the turning point is inside $[-1, 1]$, so the closest point is not $(2, 0)$.\newline
+   If $\frac{2k}{3} \ge 1$, $BP^2$ gets smaller all the way to $c = 1$, so $(2, 0)$ is the closest point.\newline
+   $k \in \left[\frac{3}{2}, 2\right]$}

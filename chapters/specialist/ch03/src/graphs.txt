@@ -1,0 +1,6 @@
+# One graph per line: <name> <LaTeX that draws it>.
+# Each name becomes svg/<name>.svg, used by the HTML reader.
+SPHyp                  \SPHyp
+SPParabBlank           \SPParabBlank
+SPParabSol             \SPParabSol
+SPEllipse              \SPEllipse

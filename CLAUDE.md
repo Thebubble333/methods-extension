@@ -5,6 +5,7 @@ Chapter-by-chapter extension work for the teacher's classes, published as one we
 Each class has its own instructions file. Read the one for the class you are working on as well as this one:
 
 - **Year 12 VCE Mathematical Methods:** `chapters/methods/CLAUDE.md`
+- **Year 12 VCE Specialist Mathematics:** `chapters/specialist/CLAUDE.md`
 - **Year 9 SEAL Mathematics:** `chapters/9seal/CLAUDE.md`
 
 This file holds only what every class shares: layout, build, the reader, testing, house style and git.
