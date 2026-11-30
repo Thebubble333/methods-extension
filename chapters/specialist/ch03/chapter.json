@@ -13,13 +13,39 @@
  "file_prefix": "12MSP_Ch03_Extension",
  "pdf_student": "12MSP_Ch03_Extension_Notes.pdf",
  "pdf_solutions": "12MSP_Ch03_Extension_Worked_Solutions.pdf",
- "latex_files": ["b0", "b1", "b2", "b4"],
- "skills_files": ["b1", "b2"],
+ "latex_files": [
+  "b0",
+  "b1",
+  "b2",
+  "b4"
+ ],
+ "skills_files": [
+  "b1",
+  "b2"
+ ],
  "back_file": "b4",
  "groups": [
-  {"name": "Paths and identities", "sections": "Cambridge 3A&ndash;3B", "views": ["skill-1"]},
-  {"name": "Maximum and minimum values", "sections": "Cambridge 3D", "views": ["skill-2"]},
-  {"name": "Summary", "sections": "Hints and answers", "views": ["summary"]}
+  {
+   "name": "Paths and motion",
+   "sections": "Builds on rational functions",
+   "views": [
+    "skill-1"
+   ]
+  },
+  {
+   "name": "Maximum and minimum values",
+   "sections": "Cambridge 3D",
+   "views": [
+    "skill-2"
+   ]
+  },
+  {
+   "name": "Summary",
+   "sections": "Hints and answers",
+   "views": [
+    "summary"
+   ]
+  }
  ],
  "notes": {}
 }

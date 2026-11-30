@@ -57,40 +57,60 @@
 \tikzset{gmdash/.style={line width=0.8pt, black, dash pattern=on 4pt off 3pt},
          gmlab/.style={font=\footnotesize, fill=white, inner sep=1pt}}
 
-% ----- Example 1: x = sec t, y = tan t gives only the right branch -----
-\newcommand{\SPHyp}{{\footnotesize\begin{tikzpicture}[x=0.45cm, y=0.45cm]
-  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-4, xmax=4, ymin=-4, ymax=4,
-    xticks={-2/{-2},2/{2}}, yticks={-2/{-2},2/{2}}}
+% ----- Direction arrows along a curve -----
+\tikzset{gmarrows/.style={postaction={decorate}, decoration={markings,
+  mark=at position 0.3 with {\arrow{Stealth[length=2.4mm, width=2mm]}},
+  mark=at position 0.75 with {\arrow{Stealth[length=2.4mm, width=2mm]}}}}}
+\tikzset{gmarrowat/.style={postaction={decorate}, decoration={markings,
+  mark=at position #1 with {\arrow{Stealth[length=2.4mm, width=2mm]}}}}}
+
+% ----- Example 1: circle x^2 + y^2 = x with the origin missing -----
+\newcommand{\SPCirc}{{\footnotesize\begin{tikzpicture}[x=2.4cm, y=2.4cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-0.5, xmax=1.5, ymin=-0.85, ymax=0.85, xstep=0.25, ystep=0.25,
+    xticks={0.5/{\frac{1}{2}},1/{1}}, yticks={-0.5/{-\frac{1}{2}},0.5/{\frac{1}{2}}}}
   \graphmakerbackground\graphmakerforeground
-  \begin{scope}\graphmakerclip
-    \draw[gmdash] (-4,-4) -- (4,4);
-    \draw[gmdash] (-4,4) -- (4,-4);
-    \draw[line width=1pt, gray!75, dash pattern=on 2pt off 2pt] plot[domain=-2.1:2.1, samples=80] ({-cosh(\x)},{sinh(\x)});
-    \draw[gmcurve] plot[domain=-2.1:2.1, samples=80] ({cosh(\x)},{sinh(\x)});
-  \end{scope}
-  \gmpoint{(1,0)}{(1,0)}{above right=1pt}
-  \node[gmlab, anchor=east] at (3.2,3.75) {$y = x$};
-  \node[gmlab, anchor=west] at (-3.2,3.75) {$y = -x$};
-  \node[gmlab, text=gray!60!black] (np) at (0.2,-3.35) {left branch: not on the path};
-  \draw[->, gray!60!black, line width=0.5pt] (np.north west) -- (-1.75,-1.45);
+  \draw[gmcurve, postaction={decorate}, decoration={markings, mark=between positions 0.12 and 0.9 step 0.255 with {\arrow{Stealth[length=2.6mm, width=2.2mm]}}}] plot[domain=-178:178, samples=120] ({0.5+0.5*cos(\x)},{0.5*sin(\x)});
+  \gmopenpoint{(0,0)}{}{}
+  \gmpoint{(0.5,-0.5)}{t = -1}{below right=1pt}
+  \gmpoint{(1,0)}{t = 0}{below right=1pt}
+  \gmpoint{(0.5,0.5)}{t = 1}{above right=1pt}
 \end{tikzpicture}}}
 
-% ----- Question 1: x = cos t, y = cos 2t (blank axes and solution) -----
-\newcommand{\SPParabSetup}{%
-  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-2, xmax=2, ymin=-2, ymax=2, xstep=0.5, ystep=0.5,
-    xticks={-1/{-1},1/{1}}, yticks={-1/{-1},1/{1}}}}
-\newcommand{\SPParabBlank}{{\footnotesize\begin{tikzpicture}[x=1cm, y=1cm]
-  \SPParabSetup\graphmakerbackground\graphmakerforeground
+% ----- Question 1: the line y = x + 1 with (0, 1) missing -----
+\newcommand{\SPLineSetup}{%
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-4, xmax=4, ymin=-4, ymax=4,
+    xticks={-3/{-3},-2/{-2},-1/{-1},1/{1},2/{2},3/{3}}, yticks={-3/{-3},-2/{-2},-1/{-1},1/{1},2/{2},3/{3}}}}
+\newcommand{\SPLineBlank}{{\footnotesize\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+  \SPLineSetup\graphmakerbackground\graphmakerforeground
 \end{tikzpicture}}}
-\newcommand{\SPParabSol}{{\footnotesize\begin{tikzpicture}[x=1cm, y=1cm]
-  \SPParabSetup\graphmakerbackground\graphmakerforeground
+\newcommand{\SPLineSol}{{\footnotesize\begin{tikzpicture}[x=0.5cm, y=0.5cm]
+  \SPLineSetup\graphmakerbackground\graphmakerforeground
+  \draw[gmcurve, gmarrowat=0.6] (-0.07,0.93) -- (-4,-3);
+  \draw[gmcurve, gmarrowat=0.35] (3,4) -- (0.07,1.07);
+  \gmopenpoint{(0,1)}{(0, 1)}{left=3pt}
+  \gmpoint{(-1,0)}{t = 0}{above left=1pt}
+  \gmpoint{(1,2)}{t = 2}{below right=1pt}
+  \node[gmlab] at (-1.6,-2.6) {$t < 1$};
+  \node[gmlab] at (3.1,2.4) {$t > 1$};
+\end{tikzpicture}}}
+
+% ----- Question 2: the right branch of x^2 - y^2 = 4, traced upwards -----
+\newcommand{\SPHypSetup}{%
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1, xmax=6, ymin=-5, ymax=5,
+    xticks={}, yticks={-4/{-4},-2/{-2},2/{2},4/{4}}}}
+\newcommand{\SPHypBlank}{{\footnotesize\begin{tikzpicture}[x=0.45cm, y=0.45cm]
+  \SPHypSetup\graphmakerbackground\graphmakerforeground
+\end{tikzpicture}}}
+\newcommand{\SPHypSol}{{\footnotesize\begin{tikzpicture}[x=0.45cm, y=0.45cm]
+  \SPHypSetup\graphmakerbackground\graphmakerforeground
   \begin{scope}\graphmakerclip
-    \draw[gmdash, gray] plot[domain=-1.3:-1, samples=20] (\x,{2*\x*\x-1});
-    \draw[gmdash, gray] plot[domain=1:1.3, samples=20] (\x,{2*\x*\x-1});
-    \draw[gmcurve] plot[domain=-1:1, samples=80] (\x,{2*\x*\x-1});
+    \draw[gmdash] (-1,-1) -- (6,6);
+    \draw[gmdash] (-1,1) -- (6,-6);
+    \draw[gmcurve, gmarrows] plot[domain=-1.65:1.65, samples=80] ({2*cosh(\x)},{2*sinh(\x)});
   \end{scope}
-  \gmpoint{(-1,1)}{(-1, 1)}{left=3pt}\gmpoint{(1,1)}{(1, 1)}{right=3pt}
-  \gmpoint{(0,-1)}{(0, -1)}{below right=2pt}
+  \gmpoint{(2,0)}{}{}\node[gmlab, anchor=west] at (2.45,0.4) {$(2, 0)$};\node[gmlab, anchor=west] at (2.45,-0.45) {$t = 1$};
+  \node[gmlab, anchor=west] at (4.3,4.75) {$y = x$};
+  \node[gmlab, anchor=west] at (4.3,-4.75) {$y = -x$};
 \end{tikzpicture}}}
 
 % ----- Example 2: distance from O to a point on the ellipse -----

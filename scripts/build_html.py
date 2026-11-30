@@ -92,9 +92,9 @@ cur = None
 for b in blocks:
     if b[0] == 'h2':
         title = re.sub(r'\s+', ' ', b[1]).strip()
-        m = re.match(r'Skill (\d+): (.*?)\s*\(([^()]*)\)\s*$', title)
+        m = re.match(r'Skill (\d+): (.*?)(?:\s*\(([^()]*)\))?\s*$', title)   # the (section) is optional
         if m:
-            cur = {'id': 'skill-' + m.group(1), 'key': 'Skill ' + m.group(1), 'name': m.group(2), 'sec': m.group(3), 'learn': [], 'practise': []}
+            cur = {'id': 'skill-' + m.group(1), 'key': 'Skill ' + m.group(1), 'name': m.group(2), 'sec': m.group(3) or '', 'learn': [], 'practise': []}
         else:
             cur = {'id': 'mcq', 'key': 'Exam practice', 'name': 'Multiple-choice questions', 'sec': 'Exam 2 Section A', 'learn': [], 'practise': []}
         views.append(cur)
@@ -132,9 +132,9 @@ for idx, v in enumerate(views):
     pn += ('<a class="pv" href="#%s"><span>Previous</span>%s</a>' % (prev_v['id'], prev_v['key'])) if prev_v else '<a class="pv" href="#home"><span>Back to</span>Contents</a>'
     pn += ('<a class="nx" href="#%s"><span>Next</span>%s</a>' % (next_v['id'], next_v['key'])) if next_v else '<a class="nx" href="#home"><span>Back to</span>Contents</a>'
     pn += '</nav>'
-    secs.append('<section class="view" id="%s" data-key="%s" data-name="%s" hidden><header class="vh"><p class="eyebrow">%s &middot; %s</p><h2>%s</h2>%s</header>'
+    secs.append('<section class="view" id="%s" data-key="%s" data-name="%s" hidden><header class="vh"><p class="eyebrow">%s%s</p><h2>%s</h2>%s</header>'
                 '<div class="panel" data-panel="learn">%s%s</div><div class="panel" data-panel="practise" hidden>%s</div>%s</section>'
-                % (v['id'], v['key'], html.escape(re.sub('<[^>]+>', '', v['name'])), v['key'], (CH['textbook'] + ' ' + v['sec']) if v['id'].startswith('skill') else v['sec'], v['name'], tabs, ''.join(v['learn']), note, ''.join(v['practise']), pn))
+                % (v['id'], v['key'], html.escape(re.sub('<[^>]+>', '', v['name'])), v['key'], ((' &middot; ' + CH['textbook'] + ' ' + v['sec']) if v['id'].startswith('skill') else (' &middot; ' + v['sec'])) if v['sec'] else '', v['name'], tabs, ''.join(v['learn']), note, ''.join(v['practise']), pn))
 
 # contents list
 toc = []

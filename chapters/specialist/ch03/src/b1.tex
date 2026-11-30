@@ -1,142 +1,183 @@
 % ==============================================================================
-% SKILL 1: CARTESIAN EQUATION OF A PATH, WITH THE RESTRICTION
+% SKILL 1: PATHS GIVEN BY RATIONAL FUNCTIONS OF t
 % ==============================================================================
 \newpage\label{sk1}
-\NotesSectionHeading{Skill 1: The Cartesian equation of a path, and which part is the path (3A, 3B)}
+\NotesSectionHeading{Skill 1: Paths given by rational functions of $t$}
 
-\KeyIdea{A path can be given as $x = \ldots$ and $y = \ldots$, both in terms of $t$.\par\vspace{1.2mm}
-To find its \textbf{Cartesian equation}, get rid of $t$. Look for an identity that links the two trig functions, such as
-$\sin^2 t + \cos^2 t = 1$, \ $1 + \tan^2 t = \sec^2 t$ \ or \ $\cos(2t) = 2\cos^2 t - 1$.\par\vspace{1.2mm}
-The Cartesian equation is only half the answer.\par
-The values of $t$ decide which \textbf{part} of that graph is actually the path.\par
-In exams, this restriction is usually the hard mark.}
+\KeyIdea{A path $x = \ldots$, $y = \ldots$ describes a point that moves as $t$ increases.\par\vspace{1.2mm}
+To describe the path fully, answer five questions:\par
+\textbf{1.} What is the Cartesian equation (the rule linking $x$ and $y$, with no $t$)?\par
+\textbf{2.} Which values of $x$ and $y$ are actually reached?\par
+\textbf{3.} Which points of the graph are missing?\par
+\textbf{4.} Where does the point start and finish?\par
+\textbf{5.} Which way does it move as $t$ increases?\par\vspace{1.2mm}
+The Cartesian equation usually describes \textbf{more} than the path.\par
+Questions 2 to 5 are answered from $x(t)$ and $y(t)$, not from the equation.}
 
 \WorkedModelBox{Example 1}{%
   \setlength{\baselineskip}{1.2\baselineskip}%
-  A point moves so that its position at time $t$ is given by
-  \[ x = \sec t, \qquad y = \tan t, \qquad t \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right). \]
-  Find the Cartesian equation of its path.\par
-  State the values of $x$ and $y$ on the path, and sketch the path.
+  A point $P$ moves so that its position at time $t$ is given by
+  \[ x = \frac{1}{1 + t^2}, \qquad y = \frac{t}{1 + t^2}, \qquad t \in \mathbb{R}. \]
+  Find the Cartesian equation of the path, and the values of $x$ and $y$ on the path.\par
+  Describe the motion of $P$ as $t$ increases, and sketch the path with arrows showing the direction.
 }
 
 \begin{MethodTable}
   \MethodHead{STEPS}{EXAMPLE 1 WORKING}
-  \MethodRow{1}{Name the trig functions}{%
-    Write down the trig function in each coordinate.\par
-    This tells you which identity to look for.}{%
-    $x$ uses $\sec t$.\par
-    $y$ uses $\tan t$.}
-  \MethodRow{2}{Use the identity that links them}{%
-    Choose the identity that contains both functions.\par
-    Replace each trig function with $x$ or $y$.}{%
-    $1 + \tan^2 t = \sec^2 t$\par
-    So $1 + y^2 = x^2$, which is
-    \[ x^2 - y^2 = 1. \]}
-  \MethodRow{3}{Find the values of $x$}{%
-    Use the values of $t$, not the equation.\par
-    It is often easier to start from $\sin t$ or $\cos t$, then take the reciprocal.}{%
-    For $t \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, \ $\cos t \in (0, 1]$.\par
-    ($\cos t$ is never $0$, because $t = \pm\frac{\pi}{2}$ is not allowed.)\par
-    So $\sec t = \dfrac{1}{\cos t} \in [1, \infty)$, which means $x \ge 1$.}
+  \MethodRow{1}{Get $t$ on its own}{%
+    Look for a combination of $x$ and $y$ that equals $t$.\par
+    Dividing one coordinate by the other often works.\par
+    Check that you never divide by $0$.}{%
+    $x = \dfrac{1}{1 + t^2}$ is always positive, so $x$ is never $0$.\par
+    Dividing: \ $\dfrac{y}{x} = t$.}
+  \MethodRow{2}{Substitute and simplify}{%
+    Replace $t$ in one of the rules.\par
+    Recognise the shape of the graph.}{%
+    $x = \dfrac{1}{1 + \frac{y^2}{x^2}} = \dfrac{x^2}{x^2 + y^2}$\par
+    Divide both sides by $x$ (allowed, since $x \neq 0$): \ $x^2 + y^2 = x$.\par
+    Complete the square: \ $\left(x - \frac{1}{2}\right)^2 + y^2 = \frac{1}{4}$.\par
+    This is a circle with centre $\left(\frac{1}{2}, 0\right)$ and radius $\frac{1}{2}$.}
+  \MethodRow{3}{Find the values of $x$ from $x(t)$}{%
+    Work from the rule for $x$, not from the equation.\par
+    Look for points of the graph that the path never reaches.}{%
+    $1 + t^2 \ge 1$, so $0 < x \le 1$. \ ($x = 1$ when $t = 0$.)\par
+    $x$ is never $0$, so the point $(0, 0)$ is \textbf{not} on the path, even though it is on the circle.}
   \MethodRow{4}{Find the values of $y$}{%
-    Do the same for the other coordinate.}{%
-    For $t \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, \ $\tan t$ takes every real value.\par
-    So $y \in \mathbb{R}$.}
-  \MethodRow{5}{State the path and sketch it}{%
-    Give the equation \textbf{and} the restriction.\par
-    Sketch only the part that is the path.}{%
-    $x^2 - y^2 = 1$, \ $x \ge 1$: the right branch of the hyperbola only.
-    \begin{center}\SPHyp\end{center}}
+    The equation shows the most $y$ could be.\par
+    Then check with the path that those values are really reached.}{%
+    On the circle, $-\frac{1}{2} \le y \le \frac{1}{2}$.\par
+    $t = 1$ gives $y = \frac{1}{2}$, and $t = -1$ gives $y = -\frac{1}{2}$.\par
+    So $y \in \left[-\frac{1}{2}, \frac{1}{2}\right]$.}
+  \MethodRow{5}{Make a table of $t$-values}{%
+    Choose $t$-values that give easy points.\par
+    Also ask what happens when $t$ is very large (positive and negative).}{%
+    $t = -1$: \ $\left(\frac{1}{2}, -\frac{1}{2}\right)$ \qquad $t = 0$: \ $(1, 0)$ \qquad $t = 1$: \ $\left(\frac{1}{2}, \frac{1}{2}\right)$\par
+    Very large $t$: \ $x$ and $y$ are both close to $0$.\par
+    $y = \frac{t}{1 + t^2}$ has the same sign as $t$. So for large negative $t$, $P$ is just \textbf{below} $(0, 0)$, and for large positive $t$, just \textbf{above}.}
+  \MethodRow{6}{Describe the motion and sketch}{%
+    Join the points in order of $t$.\par
+    Show missing points as open circles.\par
+    Use arrows for the direction.}{%
+    As $t$ increases, $P$ moves \textbf{anticlockwise} once around the circle.\par
+    There is no starting point: $P$ starts close to $(0, 0)$, just below it, and finishes close to $(0, 0)$, just above it. It never reaches $(0, 0)$.
+    \begin{center}\SPCirc\end{center}}
 \end{MethodTable}
 
-\WatchOut[Watch out --- the equation is not the whole path]{%
+\WatchOut[Watch out --- missing points and missing starting points]{%
   \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
-  The graph of $x^2 - y^2 = 1$ has two branches.\par
-  The point never reaches the left branch, because $x = \sec t$ is never negative for these values of $t$.\par
-  Squaring hides signs. Always go back to $x = \ldots$ and $y = \ldots$ to find the restriction.\par
-  Even when $t$ can be any real number, a coordinate such as $x = \cos t$ can only be between $-1$ and $1$.}
+  $(0, 0)$ fits the equation $x^2 + y^2 = x$, but it is not on the path.\par
+  Look for a missing point whenever you divide by a coordinate (Step 1) or a coordinate can't reach a value (Step 3).\par
+  ``It starts at $t = -\infty$'' is not a starting point. If the values of $t$ have no smallest value, the path has no starting point. Say which point it starts \textbf{close to}.\par
+  Get the direction from your table of $t$-values, not from the shape. A different rule could trace the same circle clockwise.}
 
 % ------------------------------------------------------------------------------
 % QUESTIONS 1-3
 % ------------------------------------------------------------------------------
 \NotesSectionHeading{Skill 1: Questions}\label{q1}
 
-\Question{1}{7 marks}{Tech-free}{%
-A point $P$ moves so that its coordinates at time $t$ are
-\[ x = \cos t, \qquad y = \cos(2t), \qquad t \in [0, \pi]. \]}
+\Question{1}{8 marks}{Tech-free}{%
+A point $P$ moves so that its position at time $t$ is given by
+\[ x = \frac{1}{t - 1}, \qquad y = \frac{t}{t - 1}, \qquad t \in \mathbb{R} \setminus \{1\}. \]}
 
-\Part{a.}{Show that the coordinates of $P$ satisfy $y = 2x^2 - 1$.}{1 mark}{3}
-  {Double angle formula: $\cos(2t) = 2\cos^2 t - 1$.\newline
-   Since $x = \cos t$, this gives $y = 2x^2 - 1$.}
+\Part{a.}{Show that every point on the path satisfies $y = x + 1$.}{1 mark}{3}
+  {$y - x = \dfrac{t}{t - 1} - \dfrac{1}{t - 1} = \dfrac{t - 1}{t - 1} = 1$ \ (allowed, since $t \neq 1$).\newline
+   So $y = x + 1$.}
 
-\Part{b.}{State the values of $x$ on the path.}{1 mark}{2}
-  {For $t \in [0, \pi]$, $\cos t$ goes from $1$ down to $-1$.\newline
-   So $x \in [-1, 1]$.}
+\Part{b.}{Explain why the point $(0, 1)$ is on the line $y = x + 1$, but is not on the path.}{1 mark}{3}
+  {$0 + 1 = 1$, so $(0, 1)$ is on the line.\newline
+   On the path, $x = \frac{1}{t - 1}$ can never be $0$, so $P$ never reaches $(0, 1)$.}
 
-\Part{c.}{Sketch the path of $P$ on the axes below.\par
-  Label the endpoints and the turning point with their coordinates.\par\vspace{2mm}
-  \centering\ifteacher\SPParabSol\else\SPParabBlank\fi\par}{2 marks}{2}
-  {Only the piece of the parabola $y = 2x^2 - 1$ with $-1 \le x \le 1$.\newline
-   Endpoints: $(1, 1)$ when $t = 0$, and $(-1, 1)$ when $t = \pi$. Both are included (closed), because $t = 0$ and $t = \pi$ are allowed.\newline
-   Turning point: $(0, -1)$ when $t = \frac{\pi}{2}$.}
+\Part{c.}{Describe the motion of $P$:
+  \Sub{i.}{as $t$ increases from very large negative values towards $1$}
+  \Sub{ii.}{as $t$ increases from just above $1$ to very large positive values.}}{2 marks}{6}
+  {\textbf{i.} For $t < 1$, $t - 1$ is negative and moves towards $0$. So $x = \frac{1}{t - 1}$ goes from just below $0$ down towards $-\infty$.\newline
+   $P$ starts close to $(0, 1)$ and moves down the line to the bottom left, without end.\newline
+   \textbf{ii.} For $t > 1$, $t - 1$ starts close to $0$ and grows. So $x$ comes down from very large values towards $0$.\newline
+   $P$ comes in from the top right and moves down the line towards $(0, 1)$, but never reaches it.}
 
-\Part{d.}{A student says, ``The path of $P$ is the parabola $y = 2x^2 - 1$.''\par
-  Explain why this is not correct.}{1 mark}{3}
-  {The parabola goes on forever, but $x = \cos t$ can never be more than $1$ or less than $-1$.\newline
-   The path is only the piece of the parabola from $(-1, 1)$ to $(1, 1)$.}
+\Part{d.}{Sketch the path on the axes below.\par
+  Show any missing point with an open circle, and use arrows to show the direction as $t$ increases.\par\vspace{2mm}
+  \centering\ifteacher\SPLineSol\else\SPLineBlank\fi\par}{2 marks}{2}
+  {The line $y = x + 1$ with an open circle at $(0, 1)$.\newline
+   Both pieces have arrows pointing down and to the left.\newline
+   Useful points: $t = -1$ gives $\left(-\frac{1}{2}, \frac{1}{2}\right)$, \ $t = 0$ gives $(-1, 0)$, \ $t = 2$ gives $(1, 2)$.}
 
-\Part{e.}{Now $t \in \left[0, \frac{\pi}{3}\right]$ instead of $[0, \pi]$.\par
-  Find the coordinates of the two endpoints of the path.}{2 marks}{4}
-  {$t = 0$: \ $x = \cos 0 = 1$, \ $y = \cos 0 = 1$, giving $(1, 1)$.\newline
-   $t = \frac{\pi}{3}$: \ $x = \cos\frac{\pi}{3} = \frac{1}{2}$, \ $y = \cos\frac{2\pi}{3} = -\frac{1}{2}$, giving $\left(\frac{1}{2}, -\frac{1}{2}\right)$.\newline
-   The path is the piece of the parabola from $(1, 1)$ down to $\left(\frac{1}{2}, -\frac{1}{2}\right)$.}
+\Part{e.}{Now $t \in [2, \infty)$ instead.\par
+  State the starting point of $P$ and the values of $x$ on the path.}{2 marks}{4}
+  {$t = 2$: \ $x = 1$, $y = 2$. The starting point is $(1, 2)$ (included, because $t = 2$ is allowed).\newline
+   As $t$ increases, $x = \frac{1}{t - 1}$ decreases towards $0$ but never reaches it.\newline
+   $x \in (0, 1]$. The path is the piece of the line from $(1, 2)$ towards $(0, 1)$, with $(0, 1)$ not included.}
 
-\Question{2}{6 marks}{Tech-free}{%
-A point moves so that its coordinates at time $t$ are
-\[ x = 3\cos t, \qquad y = 2\sin t, \qquad t \in [0, \pi]. \]}\label{q2}
+\Question{2}{10 marks}{Tech-free}{%
+A point $P$ moves so that its position at time $t$ is given by
+\[ x = t + \frac{1}{t}, \qquad y = t - \frac{1}{t}, \qquad t \in (0, \infty). \]}\label{q2}
 
-\Part{a.}{Show that the Cartesian equation of the path is $\dfrac{x^2}{9} + \dfrac{y^2}{4} = 1$.}{1 mark}{3}
-  {$\cos t = \frac{x}{3}$ and $\sin t = \frac{y}{2}$.\newline
-   Using $\cos^2 t + \sin^2 t = 1$: \ $\frac{x^2}{9} + \frac{y^2}{4} = 1$.}
+\Part{a.}{Show that every point on the path satisfies $x^2 - y^2 = 4$.}{1 mark}{3}
+  {$x + y = 2t$ and $x - y = \frac{2}{t}$.\newline
+   $x^2 - y^2 = (x + y)(x - y)$\newline   $x^2 - y^2 = 2t \times \frac{2}{t} = 4$}
 
-\Part{b.}{A student says, ``For $t \in [0, \pi]$, $x = 3\cos t$ takes every value from $-3$ to $3$. So the path is the whole ellipse.''\par
-  Find the values of $y$ on the path, and describe which part of the ellipse the path is.}{2 marks}{4}
-  {For $t \in [0, \pi]$, $\sin t \in [0, 1]$, so $y \in [0, 2]$.\newline
-   The path is the \textbf{top half} of the ellipse, from $(3, 0)$ to $(-3, 0)$.\newline
-   The top half and the bottom half have the same $x$-values. Only the $y$-values show the difference.}
+\Part{b.}{Show that $x - 2 = \dfrac{(t - 1)^2}{t}$.\par
+  Use this to explain why $x \ge 2$ for every point on the path, and find the point where $x = 2$.}{2 marks}{5}
+  {$x - 2 = \dfrac{t^2 + 1 - 2t}{t} = \dfrac{(t - 1)^2}{t}$.\newline
+   The top is a square, so it is never negative, and $t > 0$. So $x - 2 \ge 0$, that is $x \ge 2$.\newline
+   $x = 2$ only when $t = 1$, at the point $(2, 0)$.}
 
-\Part{c.}{Now $t \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ instead.\par
-  Describe which part of the ellipse is the path.}{1 mark}{3}
-  {For these $t$, $\cos t \in [0, 1]$, so $x \in [0, 3]$. Also $\sin t \in [-1, 1]$, so $y \in [-2, 2]$.\newline
-   The path is the \textbf{right half} of the ellipse, from $(0, -2)$ to $(0, 2)$.}
+\Part{c.}{Explain why $y$ increases as $t$ increases.\par
+  Use this to state the values of $y$ on the path.}{2 marks}{4}
+  {As $t$ increases, $t$ gets bigger and $\frac{1}{t}$ gets smaller, so $y = t - \frac{1}{t}$ gets bigger.\newline
+   As $t \to 0^+$, $\frac{1}{t}$ is very large, so $y$ is very large and negative. As $t \to \infty$, $y$ is very large and positive.\newline
+   $y \in \mathbb{R}$.}
 
-\Part{d.}{Now $t \in [0, k]$, where $0 < k \le 2\pi$.\par
-  Find the values of $k$ for which the path passes through the point $(0, -2)$.}{2 marks}{4}
-  {At $(0, -2)$: \ $\cos t = 0$ and $\sin t = -1$, so $t = \frac{3\pi}{2}$ (the only such value in $[0, 2\pi]$).\newline
-   The path passes through $(0, -2)$ when $\frac{3\pi}{2}$ is in $[0, k]$.\newline
-   $k \in \left[\frac{3\pi}{2}, 2\pi\right]$}
+\Part{d.}{A student says, ``$x$ increases as $t$ increases, so $P$ moves to the right the whole time.''\par
+  Use the points where $t = \frac{1}{2}$, $t = 1$ and $t = 2$ to explain why this is wrong.}{1 mark}{4}
+  {$t = \frac{1}{2}$: $\left(\frac{5}{2}, -\frac{3}{2}\right)$. \ $t = 1$: $(2, 0)$. \ $t = 2$: $\left(\frac{5}{2}, \frac{3}{2}\right)$.\newline
+   $x$ goes from $\frac{5}{2}$ down to $2$ and back up to $\frac{5}{2}$. $P$ moves left until $t = 1$, then right.}
 
-\Question{3}{7 marks}{Tech-free}{%
-A point moves so that its coordinates at time $t$ are
-\[ x = \tan t, \qquad y = \cos(2t), \qquad t \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right). \]}\label{q3}
+\Part{e.}{Using $x - y = \frac{2}{t}$ and $x + y = 2t$ from \textbf{part a.}, explain what $P$ gets close to as $t \to \infty$ and as $t \to 0^+$.\par
+  Then sketch the path on the axes below, with its asymptotes and arrows for the direction.\par\vspace{2mm}
+  \centering\ifteacher\SPHypSol\else\SPHypBlank\fi\par}{2 marks}{4}
+  {As $t \to \infty$, $x - y = \frac{2}{t} \to 0$, so $P$ gets close to the line $y = x$ (from below, because $x > y$).\newline
+   As $t \to 0^+$, $x + y = 2t \to 0$, so $P$ starts close to the line $y = -x$.\newline
+   The path is the whole right branch of $x^2 - y^2 = 4$, traced from the bottom to the top, through $(2, 0)$ at $t = 1$.}
 
-\Part{a.}{Use the identity $1 + \tan^2 t = \sec^2 t$ to show that $\cos^2 t = \dfrac{1}{1 + x^2}$.}{1 mark}{3}
-  {$\sec^2 t = 1 + \tan^2 t = 1 + x^2$.\newline
-   $\cos^2 t = \dfrac{1}{\sec^2 t} = \dfrac{1}{1 + x^2}$.}
+\Part{f.}{Now $t \in (0, 1]$ instead.\par
+  Describe the path, including where it starts and finishes.}{2 marks}{4}
+  {For $t \in (0, 1]$, $y$ increases up to $y = 0$ at $t = 1$, so $y \le 0$.\newline
+   The path is the lower half of the right branch.\newline
+   It has no starting point (it starts far down, close to $y = -x$), and it finishes at $(2, 0)$, which is included.}
 
-\Part{b.}{Use your answer to \textbf{part a.} and a double angle formula to show that the Cartesian equation of the path is
-  \[ y = \frac{1 - x^2}{1 + x^2}. \]}{2 marks}{4}
-  {$y = \cos(2t) = 2\cos^2 t - 1$\newline   $y = \dfrac{2}{1 + x^2} - 1$ \ (from part a.)\newline
-   Common denominator: \ $y = \dfrac{2 - (1 + x^2)}{1 + x^2} = \dfrac{1 - x^2}{1 + x^2}$.}
+\Question{3}{10 marks}{Tech-free}{%
+A point $P$ moves so that its position at time $t$ is given by
+\[ x = \frac{1 - t^2}{1 + t^2}, \qquad y = \frac{2t}{1 + t^2}, \qquad t \in \mathbb{R}. \]}\label{q3}
 
-\Part{c.}{State the values of $x$ and the values of $y$ on the path.}{2 marks}{4}
-  {$x$: \ $\tan t$ takes every real value on $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, so $x \in \mathbb{R}$.\newline
-   $y$: \ $2t \in (-\pi, \pi)$, so $\cos(2t) \in (-1, 1]$.\newline
-   $y = -1$ would need $2t = \pm\pi$, that is $t = \pm\frac{\pi}{2}$, which is not allowed. So $y \in (-1, 1]$.\newline
-   Check with the equation: $y = \frac{2}{1 + x^2} - 1$, and $\frac{2}{1 + x^2}$ is in $(0, 2]$, so $y$ is in $(-1, 1]$.}
+\Part{a.}{Show that $1 + x = \dfrac{2}{1 + t^2}$.\par
+  Use this to show that $t = \dfrac{y}{1 + x}$.}{2 marks}{5}
+  {$1 + x = \dfrac{(1 + t^2) + (1 - t^2)}{1 + t^2}$\newline   $1 + x = \dfrac{2}{1 + t^2}$\newline
+   This is always positive, so $1 + x \neq 0$ and we can divide by it.\newline
+   $\dfrac{y}{1 + x} = \dfrac{2t}{1 + t^2} \times \dfrac{1 + t^2}{2} = t$.}
 
-\Part{d.}{Now $t \in \left[0, \frac{\pi}{4}\right]$ instead.\par
-  Find the coordinates of the two endpoints of the path.}{2 marks}{4}
-  {$t = 0$: \ $x = \tan 0 = 0$, \ $y = \cos 0 = 1$, giving $(0, 1)$.\newline
-   $t = \frac{\pi}{4}$: \ $x = \tan\frac{\pi}{4} = 1$, \ $y = \cos\frac{\pi}{2} = 0$, giving $(1, 0)$.\newline
-   The path is the piece of the curve from $(0, 1)$ to $(1, 0)$.}
+\Part{b.}{Use \textbf{part a.} to show that every point on the path satisfies $x^2 + y^2 = 1$.}{2 marks}{6}
+  {From part a: \ $1 + t^2 = \dfrac{2}{1 + x}$ \ and \ $t = \dfrac{y}{1 + x}$.\newline
+   So $1 + \dfrac{y^2}{(1 + x)^2} = \dfrac{2}{1 + x}$.\newline
+   Multiply by $(1 + x)^2$: \ $(1 + x)^2 + y^2 = 2(1 + x)$.\newline
+   $x^2 + 2x + 1 + y^2 = 2 + 2x$, so $x^2 + y^2 = 1$.}
+
+\Part{c.}{State the values of $x$ on the path.\par
+  Hence find the one point of the circle $x^2 + y^2 = 1$ that is not on the path.}{2 marks}{4}
+  {$1 + t^2 \ge 1$, so $0 < \frac{2}{1 + t^2} \le 2$. Subtracting $1$: \ $-1 < x \le 1$.\newline
+   $x = -1$ is never reached, so $(-1, 0)$ is not on the path.}
+
+\Part{d.}{Find the points on the path where $t = -1$, $t = 0$ and $t = 1$.\par
+  Describe the motion of $P$ as $t$ increases, including where it starts and finishes.}{2 marks}{5}
+  {$t = -1$: $(0, -1)$. \ $t = 0$: $(1, 0)$. \ $t = 1$: $(0, 1)$.\newline
+   $P$ moves \textbf{anticlockwise} once around the circle.\newline
+   For large negative $t$, $y$ is negative and close to $0$, and $x$ is close to $-1$. So $P$ starts close to $(-1, 0)$, just below it.\newline
+   It finishes close to $(-1, 0)$, just above it. There is no starting or finishing point.}
+
+\Part{e.}{Now $t \in [0, k]$, where $k > 0$.
+  \Sub{i.}{Find the value of $k$ for which the path finishes at $\left(-\frac{3}{5}, \frac{4}{5}\right)$.}
+  \Sub{ii.}{Find the values of $k$ for which the path includes points with $x < 0$.}}{2 marks}{6}
+  {\textbf{i.} $\dfrac{1 - k^2}{1 + k^2} = -\dfrac{3}{5}$\newline   $5 - 5k^2 = -3 - 3k^2$\newline   $k^2 = 4$, so $k = 2$ (since $k > 0$).\newline
+   Check: at $t = 2$, $y = \frac{4}{5}$, as required.\newline
+   \textbf{ii.} $x < 0$ when $1 - t^2 < 0$, that is $t > 1$.\newline
+   The path includes such a value of $t$ when $k > 1$.}

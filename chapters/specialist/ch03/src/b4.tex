@@ -18,11 +18,11 @@ If you are stuck, read \textbf{Tier 1} only. Read \textbf{Tier 2} only if you st
   \hline
   \textbf{Q} & \textbf{Tier 1 --- Nudge} & \textbf{Tier 2 --- Key step} & \ifteacher\textcolor{teachersolcolor}{\textbf{Final answers}}\else\textbf{Self-Check Notes}\fi \\
   \hline
-  \textbf{Q1} & {\rmfamily (a) Which double angle formula has only $\cos$ in it? (b) Where does $\cos t$ start and finish for $t \in [0, \pi]$?} & {\rmfamily (c) Find the points at $t = 0$, $\frac{\pi}{2}$ and $\pi$. (e) Substitute the two end values of $t$.} & \ifteacher{\color{teachersolcolor}\rmfamily (b) $[-1, 1]$; (e) $(1, 1)$ and $\left(\frac{1}{2}, -\frac{1}{2}\right)$}\fi \\
+  \textbf{Q1} & {\rmfamily (a) Find $y - x$. (c) What sign is $t - 1$ on each side of $t = 1$?} & {\rmfamily (c) When $t - 1$ is close to $0$, $\frac{1}{t - 1}$ is very large. (e) Substitute $t = 2$, then let $t$ get very large.} & \ifteacher{\color{teachersolcolor}\rmfamily (b) $x \neq 0$; (e) start $(1, 2)$, $x \in (0, 1]$}\fi \\
   \hline
-  \textbf{Q2} & {\rmfamily (b) What values does $\sin t$ take for $t \in [0, \pi]$?} & {\rmfamily (d) Which value of $t$ gives $\cos t = 0$ and $\sin t = -1$?} & \ifteacher{\color{teachersolcolor}\rmfamily (b) top half; (c) right half; (d) $\left[\frac{3\pi}{2}, 2\pi\right]$}\fi \\
+  \textbf{Q2} & {\rmfamily (a) Factorise $x^2 - y^2 = (x + y)(x - y)$. (b) Write $x - 2$ over the denominator $t$.} & {\rmfamily (c) What happens to $\frac{1}{t}$ as $t$ increases? (e) What happens to $\frac{2}{t}$ as $t$ gets very large?} & \ifteacher{\color{teachersolcolor}\rmfamily (b) $(2, 0)$ at $t = 1$; (f) lower half, ends at $(2, 0)$}\fi \\
   \hline
-  \textbf{Q3} & {\rmfamily (a) $\cos^2 t = \frac{1}{\sec^2 t}$. (b) Use $\cos(2t) = 2\cos^2 t - 1$.} & {\rmfamily (c) Can $2t$ equal $\pm\pi$? Write $y = \frac{2}{1 + x^2} - 1$ to check.} & \ifteacher{\color{teachersolcolor}\rmfamily (c) $x \in \mathbb{R}$, $y \in (-1, 1]$; (d) $(0, 1)$, $(1, 0)$}\fi \\
+  \textbf{Q3} & {\rmfamily (a) Write $1 + x$ over the denominator $1 + t^2$.} & {\rmfamily (b) Replace $t$ with $\frac{y}{1 + x}$ in $1 + t^2 = \frac{2}{1 + x}$, then multiply by $(1 + x)^2$. (e) $x < 0$ when $1 - t^2 < 0$.} & \ifteacher{\color{teachersolcolor}\rmfamily (c) $(-1, 1]$, missing $(-1, 0)$; (e) $k = 2$; $k > 1$}\fi \\
   \hline
   \textbf{Q4} & {\rmfamily Rewrite each expression using only $\sin x$ or only $\cos x$.} & {\rmfamily (b) and (d): let $a = \sin x$ and complete the square. Is the turning point between $-1$ and $1$?} & \ifteacher{\color{teachersolcolor}\rmfamily (a) $5, 2$; (b) $5, -3$; (c) $1, \frac{1}{4}$; (d) $\frac{3}{2}, -3$}\fi \\
   \hline
@@ -41,9 +41,9 @@ If you are stuck, read \textbf{Tier 1} only. Read \textbf{Tier 2} only if you st
   \hline
   \textbf{What the question says} & \textbf{What to picture} & \textbf{What to check} \\
   \hline
-  {\rmfamily Find the Cartesian equation of the path $x = \ldots$, $y = \ldots$ (Skill 1)} & {\rmfamily The graph of the equation, with only part of it drawn solid} & {\rmfamily The identity that links the two trig functions. Then the values of $x$ \textbf{and} $y$ from the values of $t$, and whether each endpoint is included.} \\
+  {\rmfamily Find the Cartesian equation of a path given by rational functions of $t$ (Skill 1)} & {\rmfamily The graph of the equation, with any missing point shown as an open circle} & {\rmfamily Get $t$ alone by dividing or rearranging, and check you never divide by $0$. Find the $x$- and $y$-values from $x(t)$ and $y(t)$, not from the equation.} \\
   \hline
-  {\rmfamily The values of $t$ change (Skill 1)} & {\rmfamily The point starting at one end of the path and stopping at the other} & {\rmfamily Substitute the end values of $t$. Check that every value of $t$ needed for a point is allowed.} \\
+  {\rmfamily Describe the motion: start, finish and direction (Skill 1)} & {\rmfamily The point moving along the graph as $t$ increases, with arrows} & {\rmfamily A table of $t$-values, plus very large positive and negative $t$. If $t$ has no smallest value, there is no starting point.} \\
   \hline
   {\rmfamily Find the max or min of an expression with $\sin$ and $\cos$ mixed (Skill 2)} & {\rmfamily One trig function sliding between its smallest and largest values} & {\rmfamily Rewrite in one trig function first. Squares go from $0$ to $1$. Never maximise each part separately.} \\
   \hline
@@ -64,14 +64,18 @@ If you are stuck, read \textbf{Tier 1} only. Read \textbf{Tier 2} only if you st
 \begin{minipage}[t]{88.5mm}
   {\rmfamily\small\setlength{\parskip}{1.3mm}
   {\sffamily\bfseries Skill 1}\par
-  \textbf{Q1.} \textbf{a.} Show that \quad \textbf{b.} $x \in [-1, 1]$\par
-  \textbf{c.} Parabola piece from $(-1, 1)$ to $(1, 1)$, turning point $(0, -1)$, both ends closed\par
-  \textbf{d.} $x = \cos t$ can't go outside $[-1, 1]$\par
-  \textbf{e.} $(1, 1)$ and $\left(\frac{1}{2}, -\frac{1}{2}\right)$\par
-  \textbf{Q2.} \textbf{a.} Show that \quad \textbf{b.} $y \in [0, 2]$; the top half\par
-  \textbf{c.} The right half ($x \ge 0$) \quad \textbf{d.} $k \in \left[\frac{3\pi}{2}, 2\pi\right]$\par
+  \textbf{Q1.} \textbf{a.} Show that \quad \textbf{b.} $x = \frac{1}{t - 1}$ is never $0$\par
+  \textbf{c.} i. starts close to $(0, 1)$, moves down-left; ii. comes from the top right towards $(0, 1)$\par
+  \textbf{d.} Line $y = x + 1$, open circle at $(0, 1)$, arrows down-left\par
+  \textbf{e.} Starts at $(1, 2)$; $x \in (0, 1]$\par
+  \textbf{Q2.} \textbf{a.} Show that \quad \textbf{b.} $(2, 0)$, at $t = 1$ \quad \textbf{c.} $y \in \mathbb{R}$\par
+  \textbf{d.} $x$ goes $\frac{5}{2}$, $2$, $\frac{5}{2}$: left, then right\par
+  \textbf{e.} Close to $y = -x$ as $t \to 0^+$ and $y = x$ as $t \to \infty$; whole right branch, upwards\par
+  \textbf{f.} Lower half of the right branch; no start; finishes at $(2, 0)$\par
   \textbf{Q3.} \textbf{a.} and \textbf{b.} Show that\par
-  \textbf{c.} $x \in \mathbb{R}$, $y \in (-1, 1]$ \quad \textbf{d.} $(0, 1)$ and $(1, 0)$\par}
+  \textbf{c.} $x \in (-1, 1]$; $(-1, 0)$ is missing\par
+  \textbf{d.} $(0, -1)$, $(1, 0)$, $(0, 1)$; anticlockwise, no start or finish\par
+  \textbf{e.} i. $k = 2$; ii. $k > 1$\par}
 \end{minipage}\hfill
 \begin{minipage}[t]{88.5mm}
   {\rmfamily\small\setlength{\parskip}{1.3mm}
