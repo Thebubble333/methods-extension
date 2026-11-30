@@ -1,0 +1,115 @@
+% ==============================================================================
+% SKILL 3: INDUCTION BEYOND SUMS
+% ==============================================================================
+\newpage\label{sk3}
+\NotesSectionHeading{Skill 3: Induction beyond sums: derivatives and sequences (2E)}
+
+\WatchOut[Before you start --- this skill needs calculus from Methods]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  Example 4 and Questions 7 and 9 use differentiation from Year 12 Mathematical Methods:\par
+  the product rule, the derivatives of $e^{ax}$, $\sin(ax)$ and $\cos(ax)$, and the chain rule.\par
+  If you have not met these yet in Methods, do Question 8 (sequences) first and come back to the rest later.}
+
+\KeyIdea{Induction works for anything built one step at a time, not just sums.\par\vspace{1.2mm}
+For a sum, the next step is ``add the next term''.\par
+For an $n$th derivative, the next step is ``differentiate once more''.\par
+For a sequence given by a rule, the next step is ``apply the rule once more''.\par\vspace{1.2mm}
+So in the inductive step, start from the $n = k$ statement and do the next step to it. Then steer towards the target.}
+
+\WorkedModelBox{Example 4}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Let $f(x) = x^2 e^x$. Prove by mathematical induction that
+  \[ f^{(n)}(x) = \big(x^2 + 2nx + n(n - 1)\big)e^x, \quad n \in \mathbb{N}, \]
+  where $f^{(n)}(x)$ is the $n$th derivative of $f(x)$.
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 4 WORKING}
+  \MethodRow{1}{Check $n = 1$}{%
+    Differentiate once and compare with the formula.}{%
+    Product rule: $f'(x) = 2xe^x + x^2e^x = (x^2 + 2x)e^x$.\par
+    Formula with $n = 1$: $(x^2 + 2x + 0)e^x$. \ True for $n = 1$.}
+  \MethodRow{2}{Assume and write the target}{%
+    Write both in full, with the brackets simplified.}{%
+    Assume $f^{(k)}(x) = \big(x^2 + 2kx + k(k - 1)\big)e^x$.\par
+    Target:\par $f^{(k + 1)}(x)$\par $= \big(x^2 + 2(k + 1)x + (k + 1)k\big)e^x$.}
+  \MethodRow{3}{Do the next step to the assumption}{%
+    $f^{(k + 1)}$ is the derivative of $f^{(k)}$.\par
+    Differentiate the assumed formula, using the product rule.}{%
+    $f^{(k + 1)}(x)$\par $= \dfrac{d}{dx}\Big[\big(x^2 + 2kx + k(k - 1)\big)e^x\Big]$\par
+    $= (2x + 2k)e^x$\par $\quad + \big(x^2 + 2kx + k(k - 1)\big)e^x$}
+  \MethodRow{4}{Collect terms to match the target}{%
+    Group by powers of $x$.\par
+    Rewrite the constant to look like the target.}{%
+    $= \big(x^2 + (2k + 2)x + k(k - 1) + 2k\big)e^x$\par
+    $= \big(x^2 + 2(k + 1)x + k(k + 1)\big)e^x$, \ which is the target.}
+  \MethodRow{5}{Write the conclusion}{%
+    The same sentence as always.}{%
+    True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$.\par
+    So the formula is true for all $n \in \mathbb{N}$.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- do the next step, don't redo the whole thing]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  Do not differentiate $x^2e^x$ $k + 1$ times. You can't, and the assumption is what saves you.\par
+  Do not differentiate the target. Differentiate the \textbf{assumption}, and show you arrive at the target.\par
+  Signs that alternate, such as $(-1)^n$, are the usual trap: $(-1)^k \times (-1) = (-1)^{k + 1}$.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 7-9
+% ------------------------------------------------------------------------------
+\NotesSectionHeading{Skill 3: Questions}\label{q7}
+
+\Question{7}{6 marks}{Tech-free}{%
+Let $f(x) = xe^{-x}$, and let $f^{(n)}(x)$ be its $n$th derivative.\par
+(Uses calculus from Methods.)}
+
+\Part{a.}{Find $f'(x)$ and $f''(x)$.}{1 mark}{4}
+  {$f'(x) = e^{-x} - xe^{-x} = -(x - 1)e^{-x}$.\newline
+   $f''(x) = -e^{-x} + (x - 1)e^{-x}$\newline   $= (x - 2)e^{-x}$}
+
+\Part{b.}{Prove by mathematical induction that $f^{(n)}(x) = (-1)^n (x - n)e^{-x}$ for $n \in \mathbb{N}$.}{4 marks}{9}
+  {$n = 1$: $(-1)(x - 1)e^{-x}$, which matches part a. True.\newline
+   Assume $f^{(k)}(x) = (-1)^k (x - k)e^{-x}$. Target: $f^{(k + 1)}(x) = (-1)^{k + 1}(x - k - 1)e^{-x}$.\newline
+   $f^{(k + 1)}(x) = (-1)^k \big[e^{-x} - (x - k)e^{-x}\big]$\newline   $= (-1)^k (1 - x + k)e^{-x}$\newline
+   $= (-1)^k \times (-1)(x - k - 1)e^{-x}$\newline   $= (-1)^{k + 1}(x - (k + 1))e^{-x}$, the target.\newline
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.}
+
+\Part{c.}{Find the value of $n$ for which $f^{(n)}(5) = 0$.}{1 mark}{2}
+  {$(-1)^n (5 - n)e^{-5} = 0$ only when $n = 5$.}
+
+\Question{8}{6 marks}{Tech-free}{%
+A sequence is defined by $a_1 = 1$ and $a_{n + 1} = \sqrt{2 + a_n}$ for $n \in \mathbb{N}$.\par
+(No calculus needed.)}\label{q8}
+
+\Part{a.}{Find the exact values of $a_2$ and $a_3$.}{1 mark}{3}
+  {$a_2 = \sqrt{2 + 1} = \sqrt{3}$. \ $a_3 = \sqrt{2 + \sqrt{3}}$.}
+
+\Part{b.}{Prove by mathematical induction that $0 < a_n < 2$ for all $n \in \mathbb{N}$.}{3 marks}{5}
+  {$n = 1$: $0 < 1 < 2$. True.\newline
+   Assume $0 < a_k < 2$. Then $2 < 2 + a_k < 4$.\newline
+   Taking square roots (all positive): $\sqrt{2} < a_{k + 1} < 2$, so $0 < a_{k + 1} < 2$.\newline
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.}
+
+\Part{c.}{Use \textbf{part b.} to show that the sequence is increasing, that is, $a_{n + 1} > a_n$ for all $n \in \mathbb{N}$.\par
+  Hint: show that $a_{n + 1}^2 - a_n^2 = (2 - a_n)(1 + a_n)$.}{2 marks}{4}
+  {$a_{n + 1}^2 - a_n^2 = 2 + a_n - a_n^2$\newline   $= (2 - a_n)(1 + a_n)$\newline
+   By part b, $2 - a_n > 0$ and $1 + a_n > 0$, so $a_{n + 1}^2 > a_n^2$.\newline
+   Both terms are positive, so $a_{n + 1} > a_n$.}
+
+\Question{9}{6 marks}{Tech-free}{%
+Let $f(x) = \sin(2x)$, and let $f^{(n)}(x)$ be its $n$th derivative.\par
+(Uses calculus from Methods.)}\label{q9}
+
+\Part{a.}{Use a compound angle formula to show that $\cos\theta = \sin\left(\theta + \dfrac{\pi}{2}\right)$.}{1 mark}{3}
+  {$\sin\left(\theta + \frac{\pi}{2}\right)$\newline   $= \sin\theta\cos\frac{\pi}{2} + \cos\theta\sin\frac{\pi}{2}$\newline   $= 0 + \cos\theta = \cos\theta$}
+
+\Part{b.}{Prove by mathematical induction that $f^{(n)}(x) = 2^n \sin\left(2x + \dfrac{n\pi}{2}\right)$ for $n \in \mathbb{N}$.}{4 marks}{6}
+  {$n = 1$: $f'(x) = 2\cos(2x) = 2\sin\left(2x + \frac{\pi}{2}\right)$ by part a. True.\newline
+   Assume $f^{(k)}(x) = 2^k \sin\left(2x + \frac{k\pi}{2}\right)$.\newline
+   $f^{(k + 1)}(x) = 2^k \times 2\cos\left(2x + \frac{k\pi}{2}\right)$\newline   $= 2^{k + 1}\sin\left(2x + \frac{k\pi}{2} + \frac{\pi}{2}\right)$ (part a)\newline
+   $= 2^{k + 1}\sin\left(2x + \frac{(k + 1)\pi}{2}\right)$, the target.\newline
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.}
+
+\Part{c.}{Find the exact value of $f^{(9)}(0)$.}{1 mark}{2}
+  {$f^{(9)}(0) = 2^9 \sin\left(\frac{9\pi}{2}\right)$\newline   $= 512 \times 1 = 512$}

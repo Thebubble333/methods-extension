@@ -1,0 +1,92 @@
+% ==============================================================================
+% HINT LADDER AND SUMMARY
+% ==============================================================================
+\newpage\label{hints}\ifteacher\label{answers}\fi
+\NotesSectionHeading{Hint ladder and summary}
+
+{\rmfamily\small\setlength{\parskip}{1.2mm}
+\textbf{How to use the hint ladder:} attempt each question for at least 10 minutes first.\par
+If you are stuck, read \textbf{Tier 1} only. Read \textbf{Tier 2} only if you still can't get started.\par
+\ifteacher\textcolor{teachersolcolor}{\textbf{The Worked Solutions copy shows final answers in the last column.}}\else After checking your answers, write the trap that caught you in the \textbf{Self-Check Notes} column.\fi\par}
+\vspace{1.5mm}
+
+\noindent
+{\sffamily\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\arrayrulewidth}{0.5pt}
+\begin{tabular}{|>{\centering\arraybackslash}p{7.5mm}|>{\raggedright\arraybackslash}p{50mm}|>{\raggedright\arraybackslash}p{60mm}|>{\raggedright\arraybackslash}p{43.5mm}|}
+  \hline
+  \textbf{Q} & \textbf{Tier 1 --- Nudge} & \textbf{Tier 2 --- Key step} & \ifteacher\textcolor{teachersolcolor}{\textbf{Final answers}}\else\textbf{Self-Check Notes}\fi \\
+  \hline
+  \textbf{Q1} & {\rmfamily (b) The next term is the general term with $i = k + 1$.} & {\rmfamily (c) Both terms contain $2^{k + 1}$. Take it out.} & \ifteacher{\color{teachersolcolor}\rmfamily (b) $(k + 2)2^{k + 1}$; target $(k + 1)2^{k + 2}$}\fi \\
+  \hline
+  \textbf{Q2} & {\rmfamily Write the target $(k + 2)! - 1$ first.} & {\rmfamily Take out $(k + 1)!$ from $(k + 1)! + (k + 1)(k + 1)!$.} & \ifteacher{\color{teachersolcolor}\rmfamily Show that}\fi \\
+  \hline
+  \textbf{Q3} & {\rmfamily (a) Write $a^k - 1 = (a - 1)m$. (b) $2^{3n} = 8^n$.} & {\rmfamily (c) Rearrange the assumption to $5^k = 16m + 4k + 1$ and substitute.} & \ifteacher{\color{teachersolcolor}\rmfamily (c) $16(5m + k)$}\fi \\
+  \hline
+  \textbf{Q4} & {\rmfamily (b) Expand $(k + 1)^3$ and subtract.} & {\rmfamily (b) Use $k \ge 10$ to replace $k^3$ by $10k^2$, then $7k^2$ by $70k$.} & \ifteacher{\color{teachersolcolor}\rmfamily (a) $n_0 = 10$}\fi \\
+  \hline
+  \textbf{Q5} & {\rmfamily (a) Keep going past $n = 6$.} & {\rmfamily (c) The step needs a true case to start from.} & \ifteacher{\color{teachersolcolor}\rmfamily (a) $n = 7$}\fi \\
+  \hline
+  \textbf{Q6} & {\rmfamily (a) Is $2 + \frac{1}{(k + 1)^2}$ bigger or smaller than $2$?} & {\rmfamily (c) Replace $\frac{1}{(k + 1)^2}$ with the bigger $\frac{1}{k} - \frac{1}{k + 1}$.} & \ifteacher{\color{teachersolcolor}\rmfamily (d) $S_n \le 2 - \frac{1}{n} < 2$}\fi \\
+  \hline
+  \textbf{Q7} & {\rmfamily (b) Differentiate the assumption with the product rule.} & {\rmfamily (b) $1 - x + k = -(x - (k + 1))$.} & \ifteacher{\color{teachersolcolor}\rmfamily (c) $n = 5$}\fi \\
+  \hline
+  \textbf{Q8} & {\rmfamily (b) From $0 < a_k < 2$, what range is $2 + a_k$ in?} & {\rmfamily (c) Use part b to decide the sign of each factor.} & \ifteacher{\color{teachersolcolor}\rmfamily (a) $\sqrt{3}$, $\sqrt{2 + \sqrt{3}}$}\fi \\
+  \hline
+  \textbf{Q9} & {\rmfamily (b) The derivative of $\sin(2x + c)$ is $2\cos(2x + c)$.} & {\rmfamily (b) Use part a to turn the $\cos$ back into $\sin$.} & \ifteacher{\color{teachersolcolor}\rmfamily (c) $512$}\fi \\
+  \hline
+\end{tabular}}\par\vspace{2mm}
+
+\NotesSubHeading{Summary: what the question says, what to picture, what to check}
+\noindent
+{\sffamily\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\arrayrulewidth}{0.5pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{46mm}|>{\raggedright\arraybackslash}p{56mm}|>{\raggedright\arraybackslash}p{65mm}|}
+  \hline
+  \textbf{What the question says} & \textbf{What to picture} & \textbf{What to check} \\
+  \hline
+  {\rmfamily Find the Cartesian equation of a path given by rational functions of $t$ (Skill 1)} & {\rmfamily The graph of the equation, with any missing point shown as an open circle} & {\rmfamily Get $t$ alone by dividing or rearranging, and check you never divide by $0$. Find the $x$- and $y$-values from $x(t)$ and $y(t)$, not from the equation.} \\
+  \hline
+  {\rmfamily Describe the motion: start, finish and direction (Skill 1)} & {\rmfamily The point moving along the graph as $t$ increases, with arrows} & {\rmfamily A table of $t$-values, plus very large positive and negative $t$. If $t$ has no smallest value, there is no starting point.} \\
+  \hline
+  {\rmfamily Prove a sum or a divisibility result by induction (Skill 1)} & {\rmfamily The target for $n = k + 1$, written out first} & {\rmfamily The correct next term. Take out the common factor. For divisibility, substitute the assumption.} \\
+  \hline
+  {\rmfamily Prove an inequality, or find where it starts being true (Skill 2)} & {\rmfamily A chain: $=$ (assumption) $> \ldots \ge$ target} & {\rmfamily Test values until the pattern settles; show it fails at $n_0 - 1$. Prove the extra inequality for $k \ge n_0$.} \\
+  \hline
+  {\rmfamily Prove a formula for the $n$th derivative or a sequence term (Skill 3)} & {\rmfamily ``Do the next step once more''} & {\rmfamily Differentiate (or apply the rule to) the assumption, not the target. Watch $(-1)^n$ signs.} \\
+  \hline
+\end{tabular}}\par
+
+% ==============================================================================
+% FINAL ANSWERS (STUDENT BOOKLET ONLY)
+% ==============================================================================
+\ifteacher\else
+\newpage\label{answers}
+\NotesSectionHeading{Final answers (check your work)}
+
+{\rmfamily\small If an answer doesn't match, look back through your working to find the trap before opening the Worked Solutions.}\par\vspace{2.5mm}
+
+\noindent
+\begin{minipage}[t]{88.5mm}
+  {\rmfamily\small\setlength{\parskip}{1.3mm}
+  {\sffamily\bfseries Skill 1}\par
+  \textbf{Q1.} \textbf{a.} Show that \quad \textbf{b.} Next term $(k + 2) \times 2^{k + 1}$; target $(k + 1) \times 2^{k + 2}$ \quad \textbf{c.} Proof\par
+  \textbf{Q2.} Proof (common factor $(k + 1)!$)\par
+  \textbf{Q3.} \textbf{a.} Proof \quad \textbf{b.} $8^n - 1$, $a = 8$ \quad \textbf{c.} Proof: $16(5m + k)$\par\vspace{2mm}
+  {\sffamily\bfseries Skill 2}\par
+  \textbf{Q4.} \textbf{a.} $2 > 1$; $4 < 8$; $512 < 729$; $1024 > 1000$ \quad \textbf{b.}, \textbf{c.} Proof\par
+  \textbf{Q5.} \textbf{a.} $n = 7$ \quad \textbf{b.} Show that\par
+  \textbf{c.} The step needs a true case; true for all $n \ge 7$ \quad \textbf{d.} Proof\par
+  \textbf{Q6.} \textbf{a.} The bound $2 + \frac{1}{(k + 1)^2}$ is bigger than $2$ \quad \textbf{b.}, \textbf{c.} Proof\par
+  \textbf{d.} $S_n \le 2 - \frac{1}{n} < 2$\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{88.5mm}
+  {\rmfamily\small\setlength{\parskip}{1.3mm}
+  {\sffamily\bfseries Skill 3}\par
+  \textbf{Q7.} \textbf{a.} $f'(x) = -(x - 1)e^{-x}$, $f''(x) = (x - 2)e^{-x}$ \quad \textbf{b.} Proof \quad \textbf{c.} $n = 5$\par
+  \textbf{Q8.} \textbf{a.} $a_2 = \sqrt{3}$, $a_3 = \sqrt{2 + \sqrt{3}}$ \quad \textbf{b.}, \textbf{c.} Proof\par
+  \textbf{Q9.} \textbf{a.}, \textbf{b.} Proof \quad \textbf{c.} $f^{(9)}(0) = 512$\par}
+\end{minipage}\par
+\fi

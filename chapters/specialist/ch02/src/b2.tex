@@ -1,0 +1,125 @@
+% ==============================================================================
+% SKILL 2: INDUCTION FOR INEQUALITIES, AND WHERE TO START
+% ==============================================================================
+\newpage\label{sk2}
+\NotesSectionHeading{Skill 2: Induction for inequalities, and where to start (2E)}
+
+\KeyIdea{Some inequalities are true for small $n$, then false, then true from some value $n_0$ onwards.\par
+So the first true value is not always the starting point. Test values until the pattern settles.\par\vspace{1.2mm}
+In the step you build a \textbf{chain}:\par
+\qquad (the $k + 1$ side) \ $=$ \ (something using the assumption) \ $> \ldots \ge$ \ (the target).\par
+The last link usually needs an extra inequality that is only true for $k \ge n_0$.\par
+Prove that extra inequality too. It is where the starting value gets used.}
+
+\WorkedModelBox{Example 3}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Consider the inequality $3^n > n^3$, where $n \in \mathbb{N}$.\par
+  Find the smallest value $n_0$ such that the inequality is true for every $n \ge n_0$, and prove it by mathematical induction.
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 3 WORKING}
+  \MethodRow{1}{Test small values}{%
+    Make a table. Keep going until the inequality has been true for a few values in a row.}{%
+    $n = 1$: $3 > 1$ \ true \qquad $n = 2$: $9 > 8$ \ true\par
+    $n = 3$: $27 > 27$ \ \textbf{false} \qquad $n = 4$: $81 > 64$ \ true \qquad $n = 5$: $243 > 125$ \ true}
+  \MethodRow{2}{Choose $n_0$}{%
+    $n_0$ is the value after the \textbf{last} failure, not the first success.}{%
+    It fails at $n = 3$, so $n_0 = 4$.\par
+    (It is true at $n = 1$ and $2$, but not for \textbf{every} $n \ge 1$.)}
+  \MethodRow{3}{Base case and assumption}{%
+    The base case is $n = n_0$.\par
+    The assumption includes $k \ge n_0$.}{%
+    $n = 4$: $81 > 64$. True.\par
+    Assume $3^k > k^3$ for some $k \ge 4$.}
+  \MethodRow{4}{Start the chain}{%
+    Split off the power you know and use the assumption.}{%
+    $3^{k + 1} = 3 \times 3^k > 3k^3$\par
+    Target: $3^{k + 1} > (k + 1)^3$. So we still need $3k^3 \ge (k + 1)^3$.}
+  \MethodRow{5}{Prove the extra inequality}{%
+    Subtract and show the result is positive.\par
+    Use $k \ge 4$ to replace one factor of $k$ with $4$ at a time.}{%
+    $3k^3 - (k + 1)^3 = 2k^3 - 3k^2 - 3k - 1$\par
+    $\ge 8k^2 - 3k^2 - 3k - 1 = 5k^2 - 3k - 1$ \ (since $2k^3 \ge 8k^2$ for $k \ge 4$)\par
+    $\ge 20k - 3k - 1 = 17k - 1 > 0$ \ (since $5k^2 \ge 20k$ for $k \ge 4$)}
+  \MethodRow{6}{Finish the chain and conclude}{%
+    Join the links. Mention $k \ge n_0$ in the conclusion.}{%
+    $3^{k + 1} > 3k^3 > (k + 1)^3$.\par
+    True for $n = 4$, and true for $n = k \ge 4$ implies true for $n = k + 1$.\par
+    So $3^n > n^3$ for all $n \ge 4$, and $n_0 = 4$.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- the starting value is part of the proof]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  To show $n_0$ is the smallest, you must show the inequality \textbf{fails} at $n_0 - 1$.\par
+  The step on its own proves nothing. It only passes truth along from one value to the next. Without a true base case at $n_0$, there is nothing to pass along.\par
+  The extra inequality in Step 5 is not obvious, so it must be proved. ``Clearly $3k^3 \ge (k + 1)^3$'' loses the mark.\par
+  Never multiply an inequality by something unless you know it is positive.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 4-6
+% ------------------------------------------------------------------------------
+\newpage
+\NotesSectionHeading{Skill 2: Questions}\label{q4}
+
+\Question{4}{7 marks}{Tech-free}{%
+Consider the inequality $2^n > n^3$, where $n \in \mathbb{N}$.}
+
+\Part{a.}{Show that the inequality is true for $n = 1$, false for $n = 2$, and false for $n = 9$, but true for $n = 10$.}{2 marks}{4}
+  {$n = 1$: $2 > 1$, true. \ $n = 2$: $4 > 8$, false.\newline
+   $n = 9$: $512 > 729$, false. \ $n = 10$: $1024 > 1000$, true.}
+
+\Part{b.}{Show that $2k^3 > (k + 1)^3$ for all $k \ge 10$.}{2 marks}{5}
+  {$2k^3 - (k + 1)^3 = k^3 - 3k^2 - 3k - 1$.\newline
+   For $k \ge 10$: $k^3 \ge 10k^2$, so this is $\ge 7k^2 - 3k - 1$.\newline
+   And $7k^2 \ge 70k$, so it is $\ge 67k - 1 > 0$.}
+
+\Part{c.}{Prove by mathematical induction that $2^n > n^3$ for all $n \ge 10$.}{3 marks}{6}
+  {$n = 10$: $1024 > 1000$. True.\newline
+   Assume $2^k > k^3$ for some $k \ge 10$.\newline
+   $2^{k + 1} = 2 \times 2^k > 2k^3 > (k + 1)^3$, using part b.\newline
+   True for $n = 10$, and true for $n = k \ge 10$ implies true for $n = k + 1$, so $2^n > n^3$ for all $n \ge 10$.}
+
+\Question{5}{6 marks}{Tech-free}{%
+Consider the inequality $n! > 3^n$, where $n \in \mathbb{N}$.}\label{q5}
+
+\Part{a.}{Find the smallest $n$ for which the inequality is true.}{1 mark}{4}
+  {$6! = 720 < 729 = 3^6$, \ but $7! = 5040 > 2187 = 3^7$.\newline
+   (It is false for $n = 1$ to $6$.) The smallest is $n = 7$.}
+
+\Part{b.}{Show that if $k! > 3^k$ and $k \ge 2$, then $(k + 1)! > 3^{k + 1}$.}{2 marks}{4}
+  {$(k + 1)! = (k + 1) \times k!$\newline   $> (k + 1) \times 3^k$\newline
+   Since $k \ge 2$, $k + 1 \ge 3$, so $(k + 1) \times 3^k \ge 3 \times 3^k = 3^{k + 1}$.}
+
+\Part{c.}{The step in \textbf{part b.} works for every $k \ge 2$, but the inequality is false for $n = 2, 3, 4, 5, 6$.\par
+  Explain why this is not a contradiction, and state what has been proved.}{2 marks}{4}
+  {The step only says ``if it is true for $k$, then it is true for $k + 1$''. For $k = 2$ to $6$ the ``if'' part is false, so the step tells us nothing.\newline
+   The first true case is $n = 7$. With the step, $n! > 3^n$ is true for all $n \ge 7$.}
+
+\Part{d.}{Write out the full induction proof that $n! > 3^n$ for all $n \ge 7$.}{1 mark}{4}
+  {$n = 7$: $5040 > 2187$. True. Assume $k! > 3^k$ for some $k \ge 7$. By part b, $(k + 1)! > 3^{k + 1}$.\newline
+   So by mathematical induction, $n! > 3^n$ for all $n \ge 7$.}
+
+\Question{6}{7 marks}{Tech-free}{%
+Let $S_n = \dfrac{1}{1^2} + \dfrac{1}{2^2} + \dfrac{1}{3^2} + \cdots + \dfrac{1}{n^2}$, where $n \in \mathbb{N}$.}\label{q6}
+
+\Part{a.}{A student tries to prove $S_n < 2$ by induction. They assume $S_k < 2$ and write
+  \[ S_{k + 1} = S_k + \frac{1}{(k + 1)^2} < 2 + \frac{1}{(k + 1)^2}. \]
+  Explain why this does not show that $S_{k + 1} < 2$.}{1 mark}{3}
+  {$2 + \frac{1}{(k + 1)^2}$ is \textbf{bigger} than $2$, so knowing $S_{k + 1}$ is less than it says nothing about whether $S_{k + 1} < 2$.\newline
+   The assumption $S_k < 2$ is too weak: it leaves no room for the next term.}
+
+\Part{b.}{Show that $\dfrac{1}{k} - \dfrac{1}{k + 1} = \dfrac{1}{k(k + 1)}$, and explain why $\dfrac{1}{(k + 1)^2} < \dfrac{1}{k(k + 1)}$.}{2 marks}{4}
+  {$\dfrac{1}{k} - \dfrac{1}{k + 1} = \dfrac{(k + 1) - k}{k(k + 1)}$\newline   $= \dfrac{1}{k(k + 1)}$\newline
+   $(k + 1)^2 > k(k + 1)$, and a bigger positive denominator gives a smaller fraction.}
+
+\Part{c.}{Prove by mathematical induction the \textbf{stronger} statement $S_n \le 2 - \dfrac{1}{n}$ for all $n \in \mathbb{N}$.}{3 marks}{7}
+  {$n = 1$: $S_1 = 1$ and $2 - 1 = 1$, so $S_1 \le 1$. True.\newline
+   Assume $S_k \le 2 - \frac{1}{k}$. Target: $S_{k + 1} \le 2 - \frac{1}{k + 1}$.\newline
+   $S_{k + 1} = S_k + \frac{1}{(k + 1)^2}$\newline   $\le 2 - \frac{1}{k} + \frac{1}{(k + 1)^2}$\newline   $< 2 - \frac{1}{k} + \frac{1}{k(k + 1)}$ (part b)\newline
+   $= 2 - \frac{1}{k} + \frac{1}{k} - \frac{1}{k + 1}$\newline   $= 2 - \frac{1}{k + 1}$\newline
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.}
+
+\Part{d.}{Hence explain why $S_n < 2$ for all $n \in \mathbb{N}$.}{1 mark}{2}
+  {$S_n \le 2 - \frac{1}{n} < 2$, because $\frac{1}{n} > 0$.\newline
+   Proving the stronger statement was easier: it leaves room for the next term.}

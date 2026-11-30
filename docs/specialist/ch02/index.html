@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 Extension</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm reader for one student working alone; nothing on screen that isn't the current page.
+   IDEA: a PDF reader made useful: contents page, one skill per page, a menu you open when you need it.
+   PICTURE: the worked-example step tables and the exam-style graphs are the content; no decoration.
+   COLOUR and TYPE: navy ink on white, the booklet's blue for key ideas and steps, amber for traps; Source Sans 3.
+   LAYOUT: thin top bar, one centred reading column up to 1040px, contents in a slide-out drawer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10151c);--ink:light-dark(#1b2430,#e6ebf1);--muted:light-dark(#5b6676,#9eabba);
+--line:light-dark(#dfe4ea,#2a3441);--soft:light-dark(#f6f8fa,#161d26);--blue:light-dark(#2f5f98,#86b4ec);--badge:light-dark(#4f79ab,#3e6da5);
+--keybg:light-dark(#eef4fb,#162334);--keyline:light-dark(#a9bfd8,#3c5a80);
+--watchbg:light-dark(#fff7d9,#2a2412);--watchline:light-dark(#e6b450,#9a7420);
+--solbg:light-dark(#f1f6fe,#132037);--sol:light-dark(#0f4baf,#a7c8ff);
+--good:light-dark(#1d7a46,#6fd39a);--bad:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 max(3vw,12px);background:var(--bg);border-bottom:1px solid var(--line)}
+.menu{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 12px;height:40px;font-weight:600;font-size:16px}
+.menu svg{width:18px;height:18px}
+.homelink{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.homelink svg{width:19px;height:19px}
+.homelink:hover{background:var(--soft)}
+@media(max-width:640px){.homelink span{display:none}.homelink{padding:0 8px}}
+.where{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;color:var(--muted)}
+.where b{color:var(--ink);font-weight:600}
+.bar .step{border:0;background:none;width:40px;height:40px;border-radius:8px;font-size:22px;line-height:1;color:var(--muted)}
+.bar .step:hover,.menu:hover{background:var(--soft)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,15,22,.35);z-index:30}
+.drawer{position:fixed;top:0;left:0;bottom:0;z-index:31;width:min(380px,88vw);background:var(--bg);border-right:1px solid var(--line);overflow-y:auto;padding:14px 16px 30px;transform:translateX(-102%);transition:transform .2s ease}
+.drawer.open{transform:none}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dh a{font-weight:700;text-decoration:none;color:var(--ink)}
+.dh button{border:0;background:none;font-size:26px;width:44px;height:44px;color:var(--muted)}
+
+/* contents list (home and drawer) */
+.grp{margin:18px 0 6px}
+.gh{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}
+.gh span:first-child{font-weight:700;color:var(--ink)}
+.grp ol{list-style:none;margin:0;padding:0}
+.grp li{display:flex;align-items:center;gap:6px}
+.grp li a{flex:1;display:grid;grid-template-columns:5.6em minmax(0,1fr);column-gap:10px;padding:9px 8px;border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.3}
+.grp li a:hover{background:var(--soft)}
+.grp li a.on{background:var(--keybg)}
+.tk{font-weight:700;color:var(--blue);font-size:15px;grid-row:span 2}
+.tn{font-size:16.5px}
+.tm{font-size:14px;color:var(--muted)}
+.dl{display:grid;place-items:center;width:44px;height:44px}
+.dl input{width:20px;height:20px;accent-color:var(--blue)}
+
+/* page */
+main{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px) 70px}
+.home h1{font-size:clamp(32px,5vw,44px);line-height:1.08;margin:44px 0 8px;text-wrap:balance}
+.home .sub{color:var(--muted);margin:0 0 18px}
+.home details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:8px}
+.home summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.home details ol{margin:0 0 14px;padding-left:22px}
+.pdfs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.pdfs a{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);line-height:1.25}
+.pdfs a:hover{border-color:var(--blue);background:var(--soft)}
+.pdfs svg{flex:none;width:22px;height:22px;color:var(--blue)}
+.pdfs b{display:block;font-size:16.5px}
+.pdfs small{color:var(--muted);font-size:14px}
+.drawer .pdfs{grid-template-columns:1fr;margin-top:22px}
+@media(max-width:520px){.pdfs{grid-template-columns:1fr}}
+.vh{padding:34px 0 8px}
+.eyebrow{margin:0;color:var(--muted);font-size:15px}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.12;margin:4px 0 16px;text-wrap:balance}
+h3{font-size:21px;margin:28px 0 10px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:6px}
+.tabs button{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.note{color:var(--muted);font-size:16px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.pn a{display:flex;flex-direction:column;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.pn a span{font-size:14px;color:var(--muted);font-weight:400}
+.pn .nx{text-align:right}
+.pn a:hover{border-color:var(--blue)}
+
+/* content blocks */
+.box{border:1px solid var(--keyline);background:var(--keybg);border-radius:10px;padding:14px 16px;margin:16px 0}
+.box.watch{border-color:var(--watchline);background:var(--watchbg)}
+.bt{font-weight:700;margin-bottom:4px}
+.example{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0}
+.et{font-weight:700;margin-bottom:4px}
+.qp{display:flex;gap:10px;margin:4px 0}.qp .lab{font-weight:700;width:1.8em;flex:none}.qp.sub .lab{width:2.4em}
+.dm{overflow-x:auto;overflow-y:hidden;margin:8px 0;text-align:center}
+.steps{margin:18px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px}
+.tools button,.rev{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 12px;min-height:44px;font-size:16px}
+.tools button:hover,.rev:hover{border-color:var(--blue)}
+.rev[aria-expanded=true]{background:var(--keybg);border-color:var(--keyline)}
+.head,.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.head{font-size:14px;font-weight:700;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head div{padding:6px 12px 6px 0}.head div+div{padding-left:14px;background:var(--soft);border-left:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.meth{padding:14px 14px 16px 0}
+.st{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:4px}
+.badge{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--badge);color:#fff;font-size:14px;font-weight:700}
+.mt{padding-left:36px}
+.work{position:relative;padding:14px 14px 16px;background:var(--soft);border-left:1px solid var(--line)}
+.cover{display:none}
+.steps.hiding .work.covered .wt{visibility:hidden}
+.steps.hiding .work.covered .cover{display:grid;place-items:center;text-align:center;position:absolute;inset:8px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:15px;padding:8px}
+.cwg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:12px;align-items:start;margin:4px 0 12px}
+.cwg.small{grid-template-columns:minmax(0,1fr) 90px}
+img.graph{display:block;width:100%;max-width:300px;height:auto;background:#fff;border-radius:6px;padding:4px;margin:0 auto}
+img.sketch{display:block;width:84px;height:auto;background:#fff;border-radius:6px;padding:3px}
+.grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:16px 0}
+.grow figure{margin:0;text-align:center}.grow img.graph{max-width:230px}
+.ctr{text-align:center;margin:10px 0}.ctr img.graph{max-width:340px}
+.cap{font-size:15px;color:var(--muted);margin-top:6px;text-align:center}
+.pstep{margin:16px 0}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:20px 0}
+.q header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:8px}
+.qn{font-weight:700;font-size:20px}
+.mk{color:var(--muted);font-size:15px;white-space:nowrap}
+.tag{font-size:13px;border:1px solid var(--muted);border-radius:4px;padding:0 6px;color:var(--muted)}
+.part{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.ph{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.ph .lab{font-weight:700}
+.lead{margin:16px 0 0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.ans{margin:10px 0 0;padding:12px 14px;border-radius:8px;border-left:4px solid var(--keyline);background:var(--keybg)}
+.solbox{border-left-color:var(--sol);background:var(--solbg);color:var(--sol)}
+.final{border-left-color:var(--good)}
+.notes label{display:block;font-size:15px;margin-bottom:6px}
+.notes textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.q footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;min-height:48px}
+.opt:hover{border-color:var(--blue)}
+.ol{font-weight:700;width:1.4em}
+.opt.right{border-color:var(--good);box-shadow:inset 4px 0 0 var(--good)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.fb.good{border-left-color:var(--good)}.fb.badfb{border-left-color:var(--bad)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.foot{color:var(--muted);font-size:15px;margin-top:30px}
+@media(max-width:640px){
+  body{font-size:17px}
+  .where{font-size:15px}
+  .head{display:none}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .meth{padding-right:0}
+  .work{border-left:0;border-top:1px dashed var(--line);margin-bottom:6px}
+  .work::before{content:"Example working";display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .cwg{grid-template-columns:minmax(0,1fr)}
+  .ph{grid-template-columns:2em minmax(0,1fr)}.ph .mk{grid-column:2}
+  .dm{font-size:88%}
+  .grp li a{grid-template-columns:minmax(0,1fr)}.tk{grid-row:auto}
+}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="bar">
+  <a class="homelink" href="../../" title="All classes and chapters"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5 8v8.5h3.5V12h3v4.5H15V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Home</span></a>
+  <button class="menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Contents</button>
+  <div class="where" aria-live="polite"><b>Chapter 2 Extension</b></div>
+  <button class="step" id="prevBtn" aria-label="Previous page">&lsaquo;</button>
+  <button class="step" id="nextBtn" aria-label="Next page">&rsaquo;</button>
+</div>
+<div class="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Contents">
+  <div class="dh"><a href="#home">Contents</a><button class="close" aria-label="Close contents">&times;</button></div>
+  <div class="grp"><div class="gh"><span>Mathematical induction</span><span>Cambridge 2E</span></div><ol><li><a href="#skill-1"><span class="tk">Skill 1</span><span class="tn">Steer the inductive step towards the target</span><span class="tm">3 questions</span></a><label class="dl"><input type="checkbox" class="done" data-k="skill-1"><span class="sr">Mark Skill 1 done</span></label></li><li><a href="#skill-2"><span class="tk">Skill 2</span><span class="tn">Induction for inequalities, and where to start</span><span class="tm">3 questions</span></a><label class="dl"><input type="checkbox" class="done" data-k="skill-2"><span class="sr">Mark Skill 2 done</span></label></li><li><a href="#skill-3"><span class="tk">Skill 3</span><span class="tn">Induction beyond sums: derivatives and sequences</span><span class="tm">3 questions</span></a><label class="dl"><input type="checkbox" class="done" data-k="skill-3"><span class="sr">Mark Skill 3 done</span></label></li></ol></div><div class="grp"><div class="gh"><span>Summary</span><span>Hints and answers</span></div><ol><li><a href="#summary"><span class="tk">Summary</span><span class="tn">What to picture and what to check</span><span class="tm">reference</span></a><label class="dl"><input type="checkbox" class="done" data-k="summary"><span class="sr">Mark Summary done</span></label></li></ol></div>
+  <div class="pdfs"><a href="12MSP_Ch02_Extension_Notes.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z M14 2v5h5 M9 13h7 M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Questions booklet</b><small>Printable PDF of the notes and questions</small></span></a><a href="12MSP_Ch02_Extension_Worked_Solutions.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z M14 2v5h5 M9 13h7 M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Worked solutions</b><small>Printable PDF with full solutions</small></span></a></div>
+</aside>
+<main>
+  <section class="view home" id="home">
+    <h1>Chapter 2 Extension: Logic and Proof</h1>
+    <p class="sub">Year 12 Specialist Mathematics. Work through the skills alongside Cambridge Chapter 2.</p>
+    <div class="pdfs"><a href="12MSP_Ch02_Extension_Notes.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z M14 2v5h5 M9 13h7 M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Questions booklet</b><small>Printable PDF of the notes and questions</small></span></a><a href="12MSP_Ch02_Extension_Worked_Solutions.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z M14 2v5h5 M9 13h7 M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Worked solutions</b><small>Printable PDF with full solutions</small></span></a></div>
+    <details>
+      <summary>How to use this booklet</summary>
+      <ol>
+        <li>Finish the matching Cambridge exercises first.</li>
+        <li>Open a skill and read the <b>Learn</b> page. In the example, press <b>Hide the working</b>, try each step, then press <b>Show next step</b>.</li>
+        <li>Go to <b>Practise</b>. Spend at least 10 minutes on a question before opening <b>Hint 1</b>, then <b>Hint 2</b>.</li>
+        <li>Check with <b>Final answers</b>. If you're wrong, find the trap before opening the <b>Worked solution</b>, and write it in <b>My notes</b>.</li>
+        <li>Tick a skill in the contents when you've finished it.</li>
+      </ol>
+    </details>
+    <div class="grp"><div class="gh"><span>Mathematical induction</span><span>Cambridge 2E</span></div><ol><li><a href="#skill-1"><span class="tk">Skill 1</span><span class="tn">Steer the inductive step towards the target</span><span class="tm">3 questions</span></a><label class="dl"><input type="checkbox" class="done" data-k="skill-1"><span class="sr">Mark Skill 1 done</span></label></li><li><a href="#skill-2"><span class="tk">Skill 2</span><span class="tn">Induction for inequalities, and where to start</span><span class="tm">3 questions</span></a><label class="dl"><input type="checkbox" class="done" data-k="skill-2"><span class="sr">Mark Skill 2 done</span></label></li><li><a href="#skill-3"><span class="tk">Skill 3</span><span class="tn">Induction beyond sums: derivatives and sequences</span><span class="tm">3 questions</span></a><label class="dl"><input type="checkbox" class="done" data-k="skill-3"><span class="sr">Mark Skill 3 done</span></label></li></ol></div><div class="grp"><div class="gh"><span>Summary</span><span>Hints and answers</span></div><ol><li><a href="#summary"><span class="tk">Summary</span><span class="tn">What to picture and what to check</span><span class="tm">reference</span></a><label class="dl"><input type="checkbox" class="done" data-k="summary"><span class="sr">Mark Summary done</span></label></li></ol></div>
+    <p class="foot">Ticks and notes are saved in this browser only. <a href="../../">All classes and chapters</a></p>
+  </section>
+  <section class="view" id="skill-1" data-key="Skill 1" data-name="Steer the inductive step towards the target" hidden><header class="vh"><p class="eyebrow">Skill 1 &middot; Cambridge 2E</p><h2>Steer the inductive step towards the target</h2><div class="tabs" role="tablist"><button role="tab" data-tab="learn" aria-selected="true">Learn</button><button role="tab" data-tab="practise" aria-selected="false">Practise &middot; 3 questions</button></div></header><div class="panel" data-panel="learn"><div class="box key"><div class="bt">Key idea</div><div class="bb">In an induction proof, the marks are in the inductive step.<br>
+Before you start the step, write down the <b>target</b>: the statement for $n = k + 1$, simplified.<br>
+Then every line of working has one job: get closer to that target.<br>
+For a sum: add the next term, then <b>take out the common factor</b>. Do not expand everything.<br>
+For divisibility: rewrite the assumption as &ldquo;$\ldots = 4m$&rdquo; and <b>substitute</b> it in.</div></div><div class="example"><div class="et">Example 1</div><div class="eb">Prove by mathematical induction that
+  <div class="dm">\[ 1 \times 3 + 2 \times 4 + 3 \times 5 + \cdots + n(n + 2) = \frac{n(n + 1)(2n + 7)}{6}, \quad n \in \mathbb{N}. \]</div></div></div><div class="steps"><div class="tools"><button class="hide">Hide the working</button><button class="next">Show next step</button><button class="all">Show all</button></div><div class="head"><div>Steps</div><div>Example 1 working</div></div><div class="row"><div class="meth"><div class="st"><span class="badge">1</span><span>Check $n = 1$</span></div><div class="mt">Work out each side separately.</div></div><div class="work"><div class="wt">LHS $= 1 \times 3 = 3$. &emsp; RHS $= \dfrac{1 \times 2 \times 9}{6} = 3$. &emsp; True for $n = 1$.</div><div class="cover">Step 1 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">2</span><span>Write the assumption</span></div><div class="mt">Replace $n$ with $k$.</div></div><div class="work"><div class="wt">Assume<br> $1 \times 3 + \cdots + k(k + 2)$<br> $= \dfrac{k(k + 1)(2k + 7)}{6}$.</div><div class="cover">Step 2 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">3</span><span>Write the target</span></div><div class="mt">Replace $n$ with $k + 1$ on the right-hand side.<br>
+    Simplify the brackets now, so you know exactly what you are aiming for.</div></div><div class="work"><div class="wt">Aim:  $\dfrac{(k + 1)(k + 2)(2k + 9)}{6}$<br>
+    (because $2(k + 1) + 7 = 2k + 9$)</div><div class="cover">Step 3 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">4</span><span>Add the next term</span></div><div class="mt">The next term is the general term with $n = k + 1$.<br>
+    Use the assumption for everything before it.</div></div><div class="work"><div class="wt">$1 \times 3 + \cdots + k(k + 2) + (k + 1)(k + 3)$<br>
+    $= \dfrac{k(k + 1)(2k + 7)}{6} + (k + 1)(k + 3)$</div><div class="cover">Step 4 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">5</span><span>Take out the common factor</span></div><div class="mt">The target has a factor of $(k + 1)$, and so do both terms.<br>
+    Take it out first. Expand only what is left.</div></div><div class="work"><div class="wt">$= \dfrac{(k + 1)}{6}\big[k(2k + 7) + 6(k + 3)\big]$<br>
+    $= \dfrac{(k + 1)}{6}\big(2k^2 + 13k + 18\big)$</div><div class="cover">Step 5 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">6</span><span>Factorise to match the target</span></div><div class="mt">You know the answer must contain $(k + 2)$. Use it to factorise.</div></div><div class="work"><div class="wt">$= \dfrac{(k + 1)(k + 2)(2k + 9)}{6}$,  which is the target.</div><div class="cover">Step 6 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">7</span><span>Write the conclusion</span></div><div class="mt">Say what has been shown, in words.</div></div><div class="work"><div class="wt">True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$.<br>
+    So by mathematical induction, the statement is true for all $n \in \mathbb{N}$.</div><div class="cover">Step 7 is hidden. Try it, then press Show next step.</div></div></div></div><div class="example"><div class="et">Example 2</div><div class="eb">Prove by mathematical induction that $3^{2n} + 7$ is divisible by $8$ for all $n \in \mathbb{N}$.</div></div><div class="steps"><div class="tools"><button class="hide">Hide the working</button><button class="next">Show next step</button><button class="all">Show all</button></div><div class="head"><div>Steps</div><div>Example 2 working</div></div><div class="row"><div class="meth"><div class="st"><span class="badge">1</span><span>Check $n = 1$</span></div><div class="mt">Show the number is a multiple of $8$.</div></div><div class="work"><div class="wt">$3^2 + 7 = 16 = 8 \times 2$. &emsp; True for $n = 1$.</div><div class="cover">Step 1 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">2</span><span>Write the assumption as an equation</span></div><div class="mt">&ldquo;Divisible by $8$&rdquo; means &ldquo;equals $8m$ for some integer $m$&rdquo;.<br>
+    Rearrange to get the power on its own.</div></div><div class="work"><div class="wt">Assume $3^{2k} + 7 = 8m$, where $m \in \mathbb{Z}$.<br>
+    So $3^{2k} = 8m - 7$.</div><div class="cover">Step 2 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">3</span><span>Split off the power you know</span></div><div class="mt">Write the $n = k + 1$ power as a number times the $n = k$ power.</div></div><div class="work"><div class="wt">$3^{2(k + 1)} + 7 = 3^2 \times 3^{2k} + 7 = 9 \times 3^{2k} + 7$</div><div class="cover">Step 3 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">4</span><span>Substitute the assumption</span></div><div class="mt">Replace the power with the expression from Step 2.<br>
+    Then take out the factor of $8$.</div></div><div class="work"><div class="wt">$= 9(8m - 7) + 7$<br> $= 72m - 56$<br> $= 8(9m - 7)$<br>
+    $9m - 7$ is an integer, so this is divisible by $8$.</div><div class="cover">Step 4 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">5</span><span>Write the conclusion</span></div><div class="mt">Same wording as for a sum.</div></div><div class="work"><div class="wt">True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$.<br>
+    So $3^{2n} + 7$ is divisible by $8$ for all $n \in \mathbb{N}$.</div><div class="cover">Step 5 is hidden. Try it, then press Show next step.</div></div></div></div><div class="box watch"><div class="bt">Watch out &mdash; where marks are lost in the step</div><div class="bb"><b>The wrong next term.</b> The next term is the general term with $n = k + 1$. For $2^2 + 3^2 + \cdots + (n + 1)^2$, the next term is $(k + 2)^2$, not $(k + 1)^2$.<br>
+  <b>Expanding everything.</b> You end up with a cubic and no idea how to factorise it. Take out the common factor first.<br>
+  <b>Divisibility without substituting.</b> Writing $9 \times 3^{2k} + 7$ and saying &ldquo;this is divisible by $8$&rdquo; earns nothing. You must use the assumption.<br>
+  <b>No conclusion.</b> The final sentence is worth a mark.</div></div></div><div class="panel" data-panel="practise" hidden><article class="q" id="q1"><header><span class="qn">Question 1</span><span class="mk">5 marks</span><span class="tag">Tech-free</span></header><div class="stem">Consider the statement
+<div class="dm">\[ \sum_{i = 1}^{n} (i + 1) \times 2^i = n \times 2^{n + 1}, \quad n \in \mathbb{N}, \]</div>
+where<br> $\displaystyle\sum_{i = 1}^{n} (i + 1) \times 2^i$<br> $= 2 \times 2^1 + 3 \times 2^2 + \cdots + (n + 1) \times 2^n$.</div><div class="part"><div class="ph"><span class="lab">a.</span><div class="ptxt">Show that the statement is true for $n = 1$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>LHS $= 2 \times 2^1 = 4$.  RHS $= 1 \times 2^2 = 4$. True for $n = 1$.</div></div><div class="part"><div class="ph"><span class="lab">b.</span><div class="ptxt">Write down the next term that is added when going from $n = k$ to $n = k + 1$, and the target for $n = k + 1$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>Next term: $(k + 2) \times 2^{k + 1}$ (the general term with $i = k + 1$).<br>
+   Target: $(k + 1) \times 2^{k + 2}$.</div></div><div class="part"><div class="ph"><span class="lab">c.</span><div class="ptxt">Complete the proof by mathematical induction.</div><span class="mk">3 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>Assume $\displaystyle\sum_{i = 1}^{k} (i + 1) \times 2^i = k \times 2^{k + 1}$.<br>
+   Then $\displaystyle\sum_{i = 1}^{k + 1} (i + 1) \times 2^i$<br>   $= k \times 2^{k + 1} + (k + 2) \times 2^{k + 1}$<br>
+   Take out the common factor:<br>   $= 2^{k + 1}(2k + 2)$<br>   $= 2^{k + 1} \times 2(k + 1)$<br>   $= (k + 1) \times 2^{k + 2}$, the target.<br>
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$ by mathematical induction.</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> (b) The next term is the general term with $i = k + 1$.</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> (c) Both terms contain $2^{k + 1}$. Take it out.</div><div class="ans final" hidden><b>a.</b> Show that &emsp; <b>b.</b> Next term $(k + 2) \times 2^{k + 1}$; target $(k + 1) \times 2^{k + 2}$ &emsp; <b>c.</b> Proof</div><div class="ans notes" hidden><label for="q1-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q1-notes" rows="3"></textarea></div></footer></article><article class="q" id="q2"><header><span class="qn">Question 2</span><span class="mk">4 marks</span><span class="tag">Tech-free</span></header><div class="stem">Consider the statement
+<div class="dm">\[ 1 \times 1! + 2 \times 2! + 3 \times 3! + \cdots + n \times n! = (n + 1)! - 1, \quad n \in \mathbb{N}. \]</div></div><div class="part"><div class="ph"><span class="lab"></span><div class="ptxt">Prove the statement by mathematical induction.<br>
+  Hint: look for a common factor of $(k + 1)!$.</div><span class="mk">4 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 1$:  LHS $= 1 \times 1! = 1$.  RHS $= 2! - 1 = 1$. True.<br>
+   Assume $1 \times 1! + \cdots + k \times k! = (k + 1)! - 1$.  Target: $(k + 2)! - 1$.<br>
+   Add the next term: $(k + 1)! - 1 + (k + 1) \times (k + 1)!$.<br>
+   Take out the common factor $(k + 1)!$:<br>   $= (k + 1)!\,(1 + k + 1) - 1$<br>   $= (k + 2)(k + 1)! - 1$<br>   $= (k + 2)! - 1$, the target.<br>
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> Write the target $(k + 2)! - 1$ first.</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> Take out $(k + 1)!$ from $(k + 1)! + (k + 1)(k + 1)!$.</div><div class="ans final" hidden>Proof (common factor $(k + 1)!$)</div><div class="ans notes" hidden><label for="q2-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q2-notes" rows="3"></textarea></div></footer></article><article class="q" id="q3"><header><span class="qn">Question 3</span><span class="mk">8 marks</span><span class="tag">Tech-free</span></header><div class="stem">Let $a$ be an integer with $a \ge 2$.</div><div class="part"><div class="ph"><span class="lab">a.</span><div class="ptxt">Prove by mathematical induction that $a^n - 1$ is divisible by $a - 1$ for all $n \in \mathbb{N}$.<br>
+  Hint: $a^{k + 1} - 1 = a(a^k - 1) + (a - 1)$.</div><span class="mk">3 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 1$:  $a - 1$ is divisible by $a - 1$. True.<br>
+   Assume $a^k - 1 = (a - 1)m$, where $m \in \mathbb{Z}$.<br>
+   $a^{k + 1} - 1 = a(a^k - 1) + (a - 1)$<br>   $= a(a - 1)m + (a - 1)$<br>   $= (a - 1)(am + 1)$<br>
+   $am + 1$ is an integer, so $a^{k + 1} - 1$ is divisible by $a - 1$.<br>
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.</div></div><div class="part"><div class="ph"><span class="lab">b.</span><div class="ptxt">Use <b>part a.</b> to show that $2^{3n} - 1$ is divisible by $7$ for all $n \in \mathbb{N}$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$2^{3n} - 1 = 8^n - 1$. By part a with $a = 8$, it is divisible by $8 - 1 = 7$.</div></div><div class="part"><div class="ph"><span class="lab">c.</span><div class="ptxt">Prove by mathematical induction that $5^n - 4n - 1$ is divisible by $16$ for all $n \in \mathbb{N}$.</div><span class="mk">4 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 1$:  $5 - 4 - 1 = 0 = 16 \times 0$. True.<br>
+   Assume $5^k - 4k - 1 = 16m$, so $5^k = 16m + 4k + 1$, where $m \in \mathbb{Z}$.<br>
+   $5^{k + 1} - 4(k + 1) - 1$<br>   $= 5 \times 5^k - 4k - 5$<br>
+   $= 5(16m + 4k + 1) - 4k - 5$<br>   $= 80m + 16k = 16(5m + k)$<br>
+   $5m + k$ is an integer, so this is divisible by $16$.<br>
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> (a) Write $a^k - 1 = (a - 1)m$. (b) $2^{3n} = 8^n$.</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> (c) Rearrange the assumption to $5^k = 16m + 4k + 1$ and substitute.</div><div class="ans final" hidden><b>a.</b> Proof &emsp; <b>b.</b> $8^n - 1$, $a = 8$ &emsp; <b>c.</b> Proof: $16(5m + k)$</div><div class="ans notes" hidden><label for="q3-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q3-notes" rows="3"></textarea></div></footer></article></div><nav class="pn"><a class="pv" href="#home"><span>Back to</span>Contents</a><a class="nx" href="#skill-2"><span>Next</span>Skill 2</a></nav></section><section class="view" id="skill-2" data-key="Skill 2" data-name="Induction for inequalities, and where to start" hidden><header class="vh"><p class="eyebrow">Skill 2 &middot; Cambridge 2E</p><h2>Induction for inequalities, and where to start</h2><div class="tabs" role="tablist"><button role="tab" data-tab="learn" aria-selected="true">Learn</button><button role="tab" data-tab="practise" aria-selected="false">Practise &middot; 3 questions</button></div></header><div class="panel" data-panel="learn"><div class="box key"><div class="bt">Key idea</div><div class="bb">Some inequalities are true for small $n$, then false, then true from some value $n_0$ onwards.<br>
+So the first true value is not always the starting point. Test values until the pattern settles.<br>
+In the step you build a <b>chain</b>:<br>
+&emsp;&emsp; (the $k + 1$ side)  $=$  (something using the assumption)  $\gt  \ldots \ge$  (the target).<br>
+The last link usually needs an extra inequality that is only true for $k \ge n_0$.<br>
+Prove that extra inequality too. It is where the starting value gets used.</div></div><div class="example"><div class="et">Example 3</div><div class="eb">Consider the inequality $3^n \gt  n^3$, where $n \in \mathbb{N}$.<br>
+  Find the smallest value $n_0$ such that the inequality is true for every $n \ge n_0$, and prove it by mathematical induction.</div></div><div class="steps"><div class="tools"><button class="hide">Hide the working</button><button class="next">Show next step</button><button class="all">Show all</button></div><div class="head"><div>Steps</div><div>Example 3 working</div></div><div class="row"><div class="meth"><div class="st"><span class="badge">1</span><span>Test small values</span></div><div class="mt">Make a table. Keep going until the inequality has been true for a few values in a row.</div></div><div class="work"><div class="wt">$n = 1$: $3 \gt  1$  true &emsp;&emsp; $n = 2$: $9 \gt  8$  true<br>
+    $n = 3$: $27 \gt  27$  <b>false</b> &emsp;&emsp; $n = 4$: $81 \gt  64$  true &emsp;&emsp; $n = 5$: $243 \gt  125$  true</div><div class="cover">Step 1 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">2</span><span>Choose $n_0$</span></div><div class="mt">$n_0$ is the value after the <b>last</b> failure, not the first success.</div></div><div class="work"><div class="wt">It fails at $n = 3$, so $n_0 = 4$.<br>
+    (It is true at $n = 1$ and $2$, but not for <b>every</b> $n \ge 1$.)</div><div class="cover">Step 2 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">3</span><span>Base case and assumption</span></div><div class="mt">The base case is $n = n_0$.<br>
+    The assumption includes $k \ge n_0$.</div></div><div class="work"><div class="wt">$n = 4$: $81 \gt  64$. True.<br>
+    Assume $3^k \gt  k^3$ for some $k \ge 4$.</div><div class="cover">Step 3 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">4</span><span>Start the chain</span></div><div class="mt">Split off the power you know and use the assumption.</div></div><div class="work"><div class="wt">$3^{k + 1} = 3 \times 3^k \gt  3k^3$<br>
+    Target: $3^{k + 1} \gt  (k + 1)^3$. So we still need $3k^3 \ge (k + 1)^3$.</div><div class="cover">Step 4 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">5</span><span>Prove the extra inequality</span></div><div class="mt">Subtract and show the result is positive.<br>
+    Use $k \ge 4$ to replace one factor of $k$ with $4$ at a time.</div></div><div class="work"><div class="wt">$3k^3 - (k + 1)^3 = 2k^3 - 3k^2 - 3k - 1$<br>
+    $\ge 8k^2 - 3k^2 - 3k - 1 = 5k^2 - 3k - 1$  (since $2k^3 \ge 8k^2$ for $k \ge 4$)<br>
+    $\ge 20k - 3k - 1 = 17k - 1 \gt  0$  (since $5k^2 \ge 20k$ for $k \ge 4$)</div><div class="cover">Step 5 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">6</span><span>Finish the chain and conclude</span></div><div class="mt">Join the links. Mention $k \ge n_0$ in the conclusion.</div></div><div class="work"><div class="wt">$3^{k + 1} \gt  3k^3 \gt  (k + 1)^3$.<br>
+    True for $n = 4$, and true for $n = k \ge 4$ implies true for $n = k + 1$.<br>
+    So $3^n \gt  n^3$ for all $n \ge 4$, and $n_0 = 4$.</div><div class="cover">Step 6 is hidden. Try it, then press Show next step.</div></div></div></div><div class="box watch"><div class="bt">Watch out &mdash; the starting value is part of the proof</div><div class="bb">To show $n_0$ is the smallest, you must show the inequality <b>fails</b> at $n_0 - 1$.<br>
+  The step on its own proves nothing. It only passes truth along from one value to the next. Without a true base case at $n_0$, there is nothing to pass along.<br>
+  The extra inequality in Step 5 is not obvious, so it must be proved. &ldquo;Clearly $3k^3 \ge (k + 1)^3$&rdquo; loses the mark.<br>
+  Never multiply an inequality by something unless you know it is positive.</div></div></div><div class="panel" data-panel="practise" hidden><article class="q" id="q4"><header><span class="qn">Question 4</span><span class="mk">7 marks</span><span class="tag">Tech-free</span></header><div class="stem">Consider the inequality $2^n \gt  n^3$, where $n \in \mathbb{N}$.</div><div class="part"><div class="ph"><span class="lab">a.</span><div class="ptxt">Show that the inequality is true for $n = 1$, false for $n = 2$, and false for $n = 9$, but true for $n = 10$.</div><span class="mk">2 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 1$: $2 \gt  1$, true.  $n = 2$: $4 \gt  8$, false.<br>
+   $n = 9$: $512 \gt  729$, false.  $n = 10$: $1024 \gt  1000$, true.</div></div><div class="part"><div class="ph"><span class="lab">b.</span><div class="ptxt">Show that $2k^3 \gt  (k + 1)^3$ for all $k \ge 10$.</div><span class="mk">2 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$2k^3 - (k + 1)^3 = k^3 - 3k^2 - 3k - 1$.<br>
+   For $k \ge 10$: $k^3 \ge 10k^2$, so this is $\ge 7k^2 - 3k - 1$.<br>
+   And $7k^2 \ge 70k$, so it is $\ge 67k - 1 \gt  0$.</div></div><div class="part"><div class="ph"><span class="lab">c.</span><div class="ptxt">Prove by mathematical induction that $2^n \gt  n^3$ for all $n \ge 10$.</div><span class="mk">3 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 10$: $1024 \gt  1000$. True.<br>
+   Assume $2^k \gt  k^3$ for some $k \ge 10$.<br>
+   $2^{k + 1} = 2 \times 2^k \gt  2k^3 \gt  (k + 1)^3$, using part b.<br>
+   True for $n = 10$, and true for $n = k \ge 10$ implies true for $n = k + 1$, so $2^n \gt  n^3$ for all $n \ge 10$.</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> (b) Expand $(k + 1)^3$ and subtract.</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> (b) Use $k \ge 10$ to replace $k^3$ by $10k^2$, then $7k^2$ by $70k$.</div><div class="ans final" hidden><b>a.</b> $2 \gt  1$; $4 \lt  8$; $512 \lt  729$; $1024 \gt  1000$ &emsp; <b>b.</b>, <b>c.</b> Proof</div><div class="ans notes" hidden><label for="q4-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q4-notes" rows="3"></textarea></div></footer></article><article class="q" id="q5"><header><span class="qn">Question 5</span><span class="mk">6 marks</span><span class="tag">Tech-free</span></header><div class="stem">Consider the inequality $n! \gt  3^n$, where $n \in \mathbb{N}$.</div><div class="part"><div class="ph"><span class="lab">a.</span><div class="ptxt">Find the smallest $n$ for which the inequality is true.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$6! = 720 \lt  729 = 3^6$,  but $7! = 5040 \gt  2187 = 3^7$.<br>
+   (It is false for $n = 1$ to $6$.) The smallest is $n = 7$.</div></div><div class="part"><div class="ph"><span class="lab">b.</span><div class="ptxt">Show that if $k! \gt  3^k$ and $k \ge 2$, then $(k + 1)! \gt  3^{k + 1}$.</div><span class="mk">2 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$(k + 1)! = (k + 1) \times k!$<br>   $\gt  (k + 1) \times 3^k$<br>
+   Since $k \ge 2$, $k + 1 \ge 3$, so $(k + 1) \times 3^k \ge 3 \times 3^k = 3^{k + 1}$.</div></div><div class="part"><div class="ph"><span class="lab">c.</span><div class="ptxt">The step in <b>part b.</b> works for every $k \ge 2$, but the inequality is false for $n = 2, 3, 4, 5, 6$.<br>
+  Explain why this is not a contradiction, and state what has been proved.</div><span class="mk">2 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>The step only says &ldquo;if it is true for $k$, then it is true for $k + 1$&rdquo;. For $k = 2$ to $6$ the &ldquo;if&rdquo; part is false, so the step tells us nothing.<br>
+   The first true case is $n = 7$. With the step, $n! \gt  3^n$ is true for all $n \ge 7$.</div></div><div class="part"><div class="ph"><span class="lab">d.</span><div class="ptxt">Write out the full induction proof that $n! \gt  3^n$ for all $n \ge 7$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 7$: $5040 \gt  2187$. True. Assume $k! \gt  3^k$ for some $k \ge 7$. By part b, $(k + 1)! \gt  3^{k + 1}$.<br>
+   So by mathematical induction, $n! \gt  3^n$ for all $n \ge 7$.</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> (a) Keep going past $n = 6$.</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> (c) The step needs a true case to start from.</div><div class="ans final" hidden><b>a.</b> $n = 7$ &emsp; <b>b.</b> Show that<br>
+  <b>c.</b> The step needs a true case; true for all $n \ge 7$ &emsp; <b>d.</b> Proof</div><div class="ans notes" hidden><label for="q5-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q5-notes" rows="3"></textarea></div></footer></article><article class="q" id="q6"><header><span class="qn">Question 6</span><span class="mk">7 marks</span><span class="tag">Tech-free</span></header><div class="stem">Let $S_n = \dfrac{1}{1^2} + \dfrac{1}{2^2} + \dfrac{1}{3^2} + \cdots + \dfrac{1}{n^2}$, where $n \in \mathbb{N}$.</div><div class="part"><div class="ph"><span class="lab">a.</span><div class="ptxt">A student tries to prove $S_n \lt  2$ by induction. They assume $S_k \lt  2$ and write
+  <div class="dm">\[ S_{k + 1} = S_k + \frac{1}{(k + 1)^2} \lt  2 + \frac{1}{(k + 1)^2}. \]</div>
+  Explain why this does not show that $S_{k + 1} \lt  2$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$2 + \frac{1}{(k + 1)^2}$ is <b>bigger</b> than $2$, so knowing $S_{k + 1}$ is less than it says nothing about whether $S_{k + 1} \lt  2$.<br>
+   The assumption $S_k \lt  2$ is too weak: it leaves no room for the next term.</div></div><div class="part"><div class="ph"><span class="lab">b.</span><div class="ptxt">Show that $\dfrac{1}{k} - \dfrac{1}{k + 1} = \dfrac{1}{k(k + 1)}$, and explain why $\dfrac{1}{(k + 1)^2} \lt  \dfrac{1}{k(k + 1)}$.</div><span class="mk">2 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$\dfrac{1}{k} - \dfrac{1}{k + 1} = \dfrac{(k + 1) - k}{k(k + 1)}$<br>   $= \dfrac{1}{k(k + 1)}$<br>
+   $(k + 1)^2 \gt  k(k + 1)$, and a bigger positive denominator gives a smaller fraction.</div></div><div class="part"><div class="ph"><span class="lab">c.</span><div class="ptxt">Prove by mathematical induction the <b>stronger</b> statement $S_n \le 2 - \dfrac{1}{n}$ for all $n \in \mathbb{N}$.</div><span class="mk">3 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 1$: $S_1 = 1$ and $2 - 1 = 1$, so $S_1 \le 1$. True.<br>
+   Assume $S_k \le 2 - \frac{1}{k}$. Target: $S_{k + 1} \le 2 - \frac{1}{k + 1}$.<br>
+   $S_{k + 1} = S_k + \frac{1}{(k + 1)^2}$<br>   $\le 2 - \frac{1}{k} + \frac{1}{(k + 1)^2}$<br>   $\lt  2 - \frac{1}{k} + \frac{1}{k(k + 1)}$ (part b)<br>
+   $= 2 - \frac{1}{k} + \frac{1}{k} - \frac{1}{k + 1}$<br>   $= 2 - \frac{1}{k + 1}$<br>
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.</div></div><div class="part"><div class="ph"><span class="lab">d.</span><div class="ptxt">Hence explain why $S_n \lt  2$ for all $n \in \mathbb{N}$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$S_n \le 2 - \frac{1}{n} \lt  2$, because $\frac{1}{n} \gt  0$.<br>
+   Proving the stronger statement was easier: it leaves room for the next term.</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> (a) Is $2 + \frac{1}{(k + 1)^2}$ bigger or smaller than $2$?</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> (c) Replace $\frac{1}{(k + 1)^2}$ with the bigger $\frac{1}{k} - \frac{1}{k + 1}$.</div><div class="ans final" hidden><b>a.</b> The bound $2 + \frac{1}{(k + 1)^2}$ is bigger than $2$ &emsp; <b>b.</b>, <b>c.</b> Proof<br>
+  <b>d.</b> $S_n \le 2 - \frac{1}{n} \lt  2$</div><div class="ans notes" hidden><label for="q6-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q6-notes" rows="3"></textarea></div></footer></article></div><nav class="pn"><a class="pv" href="#skill-1"><span>Previous</span>Skill 1</a><a class="nx" href="#skill-3"><span>Next</span>Skill 3</a></nav></section><section class="view" id="skill-3" data-key="Skill 3" data-name="Induction beyond sums: derivatives and sequences" hidden><header class="vh"><p class="eyebrow">Skill 3 &middot; Cambridge 2E</p><h2>Induction beyond sums: derivatives and sequences</h2><div class="tabs" role="tablist"><button role="tab" data-tab="learn" aria-selected="true">Learn</button><button role="tab" data-tab="practise" aria-selected="false">Practise &middot; 3 questions</button></div></header><div class="panel" data-panel="learn"><div class="box watch"><div class="bt">Before you start &mdash; this skill needs calculus from Methods</div><div class="bb">Example 4 and Questions 7 and 9 use differentiation from Year 12 Mathematical Methods:<br>
+  the product rule, the derivatives of $e^{ax}$, $\sin(ax)$ and $\cos(ax)$, and the chain rule.<br>
+  If you have not met these yet in Methods, do Question 8 (sequences) first and come back to the rest later.</div></div><div class="box key"><div class="bt">Key idea</div><div class="bb">Induction works for anything built one step at a time, not just sums.<br>
+For a sum, the next step is &ldquo;add the next term&rdquo;.<br>
+For an $n$th derivative, the next step is &ldquo;differentiate once more&rdquo;.<br>
+For a sequence given by a rule, the next step is &ldquo;apply the rule once more&rdquo;.<br>
+So in the inductive step, start from the $n = k$ statement and do the next step to it. Then steer towards the target.</div></div><div class="example"><div class="et">Example 4</div><div class="eb">Let $f(x) = x^2 e^x$. Prove by mathematical induction that
+  <div class="dm">\[ f^{(n)}(x) = \big(x^2 + 2nx + n(n - 1)\big)e^x, \quad n \in \mathbb{N}, \]</div>
+  where $f^{(n)}(x)$ is the $n$th derivative of $f(x)$.</div></div><div class="steps"><div class="tools"><button class="hide">Hide the working</button><button class="next">Show next step</button><button class="all">Show all</button></div><div class="head"><div>Steps</div><div>Example 4 working</div></div><div class="row"><div class="meth"><div class="st"><span class="badge">1</span><span>Check $n = 1$</span></div><div class="mt">Differentiate once and compare with the formula.</div></div><div class="work"><div class="wt">Product rule: $f'(x) = 2xe^x + x^2e^x = (x^2 + 2x)e^x$.<br>
+    Formula with $n = 1$: $(x^2 + 2x + 0)e^x$.  True for $n = 1$.</div><div class="cover">Step 1 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">2</span><span>Assume and write the target</span></div><div class="mt">Write both in full, with the brackets simplified.</div></div><div class="work"><div class="wt">Assume $f^{(k)}(x) = \big(x^2 + 2kx + k(k - 1)\big)e^x$.<br>
+    Target:<br> $f^{(k + 1)}(x)$<br> $= \big(x^2 + 2(k + 1)x + (k + 1)k\big)e^x$.</div><div class="cover">Step 2 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">3</span><span>Do the next step to the assumption</span></div><div class="mt">$f^{(k + 1)}$ is the derivative of $f^{(k)}$.<br>
+    Differentiate the assumed formula, using the product rule.</div></div><div class="work"><div class="wt">$f^{(k + 1)}(x)$<br> $= \dfrac{d}{dx}\Big[\big(x^2 + 2kx + k(k - 1)\big)e^x\Big]$<br>
+    $= (2x + 2k)e^x$<br> $\quad + \big(x^2 + 2kx + k(k - 1)\big)e^x$</div><div class="cover">Step 3 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">4</span><span>Collect terms to match the target</span></div><div class="mt">Group by powers of $x$.<br>
+    Rewrite the constant to look like the target.</div></div><div class="work"><div class="wt">$= \big(x^2 + (2k + 2)x + k(k - 1) + 2k\big)e^x$<br>
+    $= \big(x^2 + 2(k + 1)x + k(k + 1)\big)e^x$,  which is the target.</div><div class="cover">Step 4 is hidden. Try it, then press Show next step.</div></div></div><div class="row"><div class="meth"><div class="st"><span class="badge">5</span><span>Write the conclusion</span></div><div class="mt">The same sentence as always.</div></div><div class="work"><div class="wt">True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$.<br>
+    So the formula is true for all $n \in \mathbb{N}$.</div><div class="cover">Step 5 is hidden. Try it, then press Show next step.</div></div></div></div><div class="box watch"><div class="bt">Watch out &mdash; do the next step, don't redo the whole thing</div><div class="bb">Do not differentiate $x^2e^x$ $k + 1$ times. You can't, and the assumption is what saves you.<br>
+  Do not differentiate the target. Differentiate the <b>assumption</b>, and show you arrive at the target.<br>
+  Signs that alternate, such as $(-1)^n$, are the usual trap: $(-1)^k \times (-1) = (-1)^{k + 1}$.</div></div></div><div class="panel" data-panel="practise" hidden><article class="q" id="q7"><header><span class="qn">Question 7</span><span class="mk">6 marks</span><span class="tag">Tech-free</span></header><div class="stem">Let $f(x) = xe^{-x}$, and let $f^{(n)}(x)$ be its $n$th derivative.<br>
+(Uses calculus from Methods.)</div><div class="part"><div class="ph"><span class="lab">a.</span><div class="ptxt">Find $f'(x)$ and $f''(x)$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$f'(x) = e^{-x} - xe^{-x} = -(x - 1)e^{-x}$.<br>
+   $f''(x) = -e^{-x} + (x - 1)e^{-x}$<br>   $= (x - 2)e^{-x}$</div></div><div class="part"><div class="ph"><span class="lab">b.</span><div class="ptxt">Prove by mathematical induction that $f^{(n)}(x) = (-1)^n (x - n)e^{-x}$ for $n \in \mathbb{N}$.</div><span class="mk">4 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 1$: $(-1)(x - 1)e^{-x}$, which matches part a. True.<br>
+   Assume $f^{(k)}(x) = (-1)^k (x - k)e^{-x}$. Target: $f^{(k + 1)}(x) = (-1)^{k + 1}(x - k - 1)e^{-x}$.<br>
+   $f^{(k + 1)}(x) = (-1)^k \big[e^{-x} - (x - k)e^{-x}\big]$<br>   $= (-1)^k (1 - x + k)e^{-x}$<br>
+   $= (-1)^k \times (-1)(x - k - 1)e^{-x}$<br>   $= (-1)^{k + 1}(x - (k + 1))e^{-x}$, the target.<br>
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.</div></div><div class="part"><div class="ph"><span class="lab">c.</span><div class="ptxt">Find the value of $n$ for which $f^{(n)}(5) = 0$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$(-1)^n (5 - n)e^{-5} = 0$ only when $n = 5$.</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> (b) Differentiate the assumption with the product rule.</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> (b) $1 - x + k = -(x - (k + 1))$.</div><div class="ans final" hidden><b>a.</b> $f'(x) = -(x - 1)e^{-x}$, $f''(x) = (x - 2)e^{-x}$ &emsp; <b>b.</b> Proof &emsp; <b>c.</b> $n = 5$</div><div class="ans notes" hidden><label for="q7-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q7-notes" rows="3"></textarea></div></footer></article><article class="q" id="q8"><header><span class="qn">Question 8</span><span class="mk">6 marks</span><span class="tag">Tech-free</span></header><div class="stem">A sequence is defined by $a_1 = 1$ and $a_{n + 1} = \sqrt{2 + a_n}$ for $n \in \mathbb{N}$.<br>
+(No calculus needed.)</div><div class="part"><div class="ph"><span class="lab">a.</span><div class="ptxt">Find the exact values of $a_2$ and $a_3$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$a_2 = \sqrt{2 + 1} = \sqrt{3}$.  $a_3 = \sqrt{2 + \sqrt{3}}$.</div></div><div class="part"><div class="ph"><span class="lab">b.</span><div class="ptxt">Prove by mathematical induction that $0 \lt  a_n \lt  2$ for all $n \in \mathbb{N}$.</div><span class="mk">3 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 1$: $0 \lt  1 \lt  2$. True.<br>
+   Assume $0 \lt  a_k \lt  2$. Then $2 \lt  2 + a_k \lt  4$.<br>
+   Taking square roots (all positive): $\sqrt{2} \lt  a_{k + 1} \lt  2$, so $0 \lt  a_{k + 1} \lt  2$.<br>
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.</div></div><div class="part"><div class="ph"><span class="lab">c.</span><div class="ptxt">Use <b>part b.</b> to show that the sequence is increasing, that is, $a_{n + 1} \gt  a_n$ for all $n \in \mathbb{N}$.<br>
+  Hint: show that $a_{n + 1}^2 - a_n^2 = (2 - a_n)(1 + a_n)$.</div><span class="mk">2 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$a_{n + 1}^2 - a_n^2 = 2 + a_n - a_n^2$<br>   $= (2 - a_n)(1 + a_n)$<br>
+   By part b, $2 - a_n \gt  0$ and $1 + a_n \gt  0$, so $a_{n + 1}^2 \gt  a_n^2$.<br>
+   Both terms are positive, so $a_{n + 1} \gt  a_n$.</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> (b) From $0 \lt  a_k \lt  2$, what range is $2 + a_k$ in?</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> (c) Use part b to decide the sign of each factor.</div><div class="ans final" hidden><b>a.</b> $a_2 = \sqrt{3}$, $a_3 = \sqrt{2 + \sqrt{3}}$ &emsp; <b>b.</b>, <b>c.</b> Proof</div><div class="ans notes" hidden><label for="q8-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q8-notes" rows="3"></textarea></div></footer></article><article class="q" id="q9"><header><span class="qn">Question 9</span><span class="mk">6 marks</span><span class="tag">Tech-free</span></header><div class="stem">Let $f(x) = \sin(2x)$, and let $f^{(n)}(x)$ be its $n$th derivative.<br>
+(Uses calculus from Methods.)</div><div class="part"><div class="ph"><span class="lab">a.</span><div class="ptxt">Use a compound angle formula to show that $\cos\theta = \sin\left(\theta + \dfrac{\pi}{2}\right)$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$\sin\left(\theta + \frac{\pi}{2}\right)$<br>   $= \sin\theta\cos\frac{\pi}{2} + \cos\theta\sin\frac{\pi}{2}$<br>   $= 0 + \cos\theta = \cos\theta$</div></div><div class="part"><div class="ph"><span class="lab">b.</span><div class="ptxt">Prove by mathematical induction that $f^{(n)}(x) = 2^n \sin\left(2x + \dfrac{n\pi}{2}\right)$ for $n \in \mathbb{N}$.</div><span class="mk">4 marks</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$n = 1$: $f'(x) = 2\cos(2x) = 2\sin\left(2x + \frac{\pi}{2}\right)$ by part a. True.<br>
+   Assume $f^{(k)}(x) = 2^k \sin\left(2x + \frac{k\pi}{2}\right)$.<br>
+   $f^{(k + 1)}(x) = 2^k \times 2\cos\left(2x + \frac{k\pi}{2}\right)$<br>   $= 2^{k + 1}\sin\left(2x + \frac{k\pi}{2} + \frac{\pi}{2}\right)$ (part a)<br>
+   $= 2^{k + 1}\sin\left(2x + \frac{(k + 1)\pi}{2}\right)$, the target.<br>
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.</div></div><div class="part"><div class="ph"><span class="lab">c.</span><div class="ptxt">Find the exact value of $f^{(9)}(0)$.</div><span class="mk">1 mark</span></div><div class="acts"><button class="rev">Worked solution</button></div><div class="ans solbox" hidden>$f^{(9)}(0) = 2^9 \sin\left(\frac{9\pi}{2}\right)$<br>   $= 512 \times 1 = 512$</div></div><footer><div class="acts"><button class="rev">Hint 1</button><button class="rev">Hint 2</button><button class="rev">Final answers</button><button class="rev">My notes</button></div><div class="ans hint" hidden><b>Hint 1: a nudge.</b> (b) The derivative of $\sin(2x + c)$ is $2\cos(2x + c)$.</div><div class="ans hint" hidden><b>Hint 2: the key step.</b> (b) Use part a to turn the $\cos$ back into $\sin$.</div><div class="ans final" hidden><b>a.</b>, <b>b.</b> Proof &emsp; <b>c.</b> $f^{(9)}(0) = 512$</div><div class="ans notes" hidden><label for="q9-notes">Which trap caught you? Notes are saved in this browser only.</label><textarea id="q9-notes" rows="3"></textarea></div></footer></article></div><nav class="pn"><a class="pv" href="#skill-2"><span>Previous</span>Skill 2</a><a class="nx" href="#summary"><span>Next</span>Summary</a></nav></section><section class="view" id="summary" data-key="Summary" data-name="What to picture and what to check" hidden><header class="vh"><p class="eyebrow">Summary &middot; All skills</p><h2>What to picture and what to check</h2></header><div class="panel" data-panel="learn"><div class="scroll"><table><tr><th><b>What the question says</b></th><th><b>What to picture</b></th><th><b>What to check</b></th></tr><tr><td>Find the Cartesian equation of a path given by rational functions of $t$ (Skill 1)</td><td>The graph of the equation, with any missing point shown as an open circle</td><td>Get $t$ alone by dividing or rearranging, and check you never divide by $0$. Find the $x$- and $y$-values from $x(t)$ and $y(t)$, not from the equation.</td></tr><tr><td>Describe the motion: start, finish and direction (Skill 1)</td><td>The point moving along the graph as $t$ increases, with arrows</td><td>A table of $t$-values, plus very large positive and negative $t$. If $t$ has no smallest value, there is no starting point.</td></tr><tr><td>Prove a sum or a divisibility result by induction (Skill 1)</td><td>The target for $n = k + 1$, written out first</td><td>The correct next term. Take out the common factor. For divisibility, substitute the assumption.</td></tr><tr><td>Prove an inequality, or find where it starts being true (Skill 2)</td><td>A chain: $=$ (assumption) $\gt  \ldots \ge$ target</td><td>Test values until the pattern settles; show it fails at $n_0 - 1$. Prove the extra inequality for $k \ge n_0$.</td></tr><tr><td>Prove a formula for the $n$th derivative or a sequence term (Skill 3)</td><td>&ldquo;Do the next step once more&rdquo;</td><td>Differentiate (or apply the rule to) the assumption, not the target. Watch $(-1)^n$ signs.</td></tr></table></div></div><div class="panel" data-panel="practise" hidden></div><nav class="pn"><a class="pv" href="#skill-3"><span>Previous</span>Skill 3</a><a class="nx" href="#home"><span>Back to</span>Contents</a></nav></section>
+</main>
+<script>
+{
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const views=[...document.querySelectorAll('.view')];
+  const order=views.map(v=>v.id);
+  const where=document.querySelector('.where');
+  const drawer=document.getElementById('drawer'),scrim=document.querySelector('.scrim'),menuBtn=document.querySelector('.menu');
+  let current='home';
+  function openDrawer(o){drawer.classList.toggle('open',o);scrim.hidden=!o;menuBtn.setAttribute('aria-expanded',String(o));if(o)drawer.querySelector('a.on, a')?.focus();}
+  menuBtn.addEventListener('click',()=>openDrawer(!drawer.classList.contains('open')));
+  scrim.addEventListener('click',()=>openDrawer(false));
+  drawer.querySelector('.close').addEventListener('click',()=>openDrawer(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')openDrawer(false)});
+  function setTab(sec,tab){
+    sec.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+    sec.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.panel!==tab);
+  }
+  function route(){
+    let h=location.hash.slice(1)||'home',tab='learn';
+    if(h.endsWith('-practise')){h=h.slice(0,-9);tab='practise'}
+    const sec=document.getElementById(h);
+    if(!sec||!sec.classList.contains('view')){h='home';}
+    current=h;
+    views.forEach(v=>v.hidden=v.id!==h);
+    const s=document.getElementById(h);
+    if(s.querySelector('.tabs'))setTab(s,tab);
+    where.innerHTML=h==='home'?'<b>Chapter 2 Extension</b>':'<b>'+s.dataset.key+'</b> &middot; '+s.dataset.name;
+    if(window.MathJax&&MathJax.typesetPromise){(MathJax.startup&&MathJax.startup.promise||Promise.resolve()).then(()=>MathJax.typesetPromise([where])).catch(()=>{});}
+    document.querySelectorAll('.grp li a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+    const i=order.indexOf(h);
+    document.getElementById('prevBtn').disabled=i<=0;
+    document.getElementById('nextBtn').disabled=i>=order.length-1;
+    openDrawer(false);
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  document.getElementById('prevBtn').addEventListener('click',()=>{const i=order.indexOf(current);if(i>0)location.hash=order[i-1]});
+  document.getElementById('nextBtn').addEventListener('click',()=>{const i=order.indexOf(current);if(i<order.length-1)location.hash=order[i+1]});
+  for(const sec of views){
+    sec.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{location.hash=sec.id+(b.dataset.tab==='practise'?'-practise':'')}));
+  }
+  // reveal buttons: the n-th button in .acts opens the n-th .ans that follows
+  for(const box of document.querySelectorAll('.part, .q footer')){
+    const btns=[...box.querySelectorAll(':scope > .acts > .rev')];
+    const panels=[...box.querySelectorAll(':scope > .ans')];
+    btns.forEach((b,i)=>{const p=panels[i];if(!p)return;b.setAttribute('aria-expanded','false');
+      b.addEventListener('click',()=>{const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(open));});});
+  }
+  for(const t of document.querySelectorAll('.notes textarea')){
+    const v=store.get('spec-ch2ext-'+t.id);if(v)t.value=v;
+    t.addEventListener('input',()=>store.set('spec-ch2ext-'+t.id,t.value));
+  }
+  const ticks=[...document.querySelectorAll('input.done')];
+  const sync=k=>{const on=store.get('spec-ch2ext-done-'+k)==='1';ticks.filter(t=>t.dataset.k===k).forEach(t=>t.checked=on)};
+  ticks.forEach(t=>{sync(t.dataset.k);t.addEventListener('change',()=>{store.set('spec-ch2ext-done-'+t.dataset.k,t.checked?'1':'0');sync(t.dataset.k)})});
+  for(const st of document.querySelectorAll('.steps')){
+    const works=[...st.querySelectorAll('.work')];
+    st.querySelector('.hide').addEventListener('click',()=>{st.classList.add('hiding');works.forEach(w=>w.classList.add('covered'))});
+    st.querySelector('.next').addEventListener('click',()=>{st.classList.add('hiding');const w=works.find(w=>w.classList.contains('covered'));if(w){w.classList.remove('covered');w.scrollIntoView({block:'nearest'})}});
+    st.querySelector('.all').addEventListener('click',()=>{works.forEach(w=>w.classList.remove('covered'));st.classList.remove('hiding')});
+  }
+  for(const q of document.querySelectorAll('.mcq')){
+    const c=q.dataset.correct,fb=q.querySelector('.fb'),ex=q.querySelector('.expl');
+    for(const o of q.querySelectorAll('.opt')){
+      o.addEventListener('click',()=>{
+        q.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));
+        const ok=o.dataset.l===c;o.classList.add(ok?'right':'wrong');
+        if(!ok)q.querySelector('.opt[data-l="'+c+'"]').classList.add('right');
+        fb.hidden=false;fb.className='ans fb '+(ok?'good':'badfb');
+        fb.textContent=ok?'Correct.':'Not quite. You chose '+o.dataset.l+'; the answer is '+c+'. Read why below, and name the trap you fell into.';
+        ex.hidden=false;
+      });
+    }
+  }
+  route();
+}
+</script>
+</body>
+</html>

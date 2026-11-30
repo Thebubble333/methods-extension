@@ -20,6 +20,8 @@ for line in open('graphs.txt').read().splitlines():
     if call.strip() != '\\' + n:
         CALLMAP[call.strip()] = n
 GRAPH_RE = re.compile(r'\\(%s)(?![A-Za-z])(\[[^\]]*\])?' % '|'.join(sorted(map(re.escape, GRAPH), key=len, reverse=True)))
+if not GRAPH:   # a chapter with no graphs: match nothing (an empty name list would match every '\ ')
+    GRAPH_RE = re.compile(r'(?!)')
 
 def img(name, cls='graph'):
     return '<img class="%s" alt="graph" src="data:image/svg+xml;base64,%s">' % (cls, GRAPH[name])

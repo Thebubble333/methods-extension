@@ -1,0 +1,143 @@
+% ==============================================================================
+% SKILL 1: STEER THE INDUCTIVE STEP (SUMS AND DIVISIBILITY)
+% ==============================================================================
+\newpage\label{sk1}
+\NotesSectionHeading{Skill 1: Steer the inductive step towards the target (2E)}
+
+\KeyIdea{In an induction proof, the marks are in the inductive step.\par\vspace{1.2mm}
+Before you start the step, write down the \textbf{target}: the statement for $n = k + 1$, simplified.\par
+Then every line of working has one job: get closer to that target.\par\vspace{1.2mm}
+For a sum: add the next term, then \textbf{take out the common factor}. Do not expand everything.\par
+For divisibility: rewrite the assumption as ``$\ldots = 4m$'' and \textbf{substitute} it in.}
+
+\WorkedModelBox{Example 1}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Prove by mathematical induction that
+  \[ 1 \times 3 + 2 \times 4 + 3 \times 5 + \cdots + n(n + 2) = \frac{n(n + 1)(2n + 7)}{6}, \quad n \in \mathbb{N}. \]
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 1 WORKING}
+  \MethodRow{1}{Check $n = 1$}{%
+    Work out each side separately.}{%
+    LHS $= 1 \times 3 = 3$. \quad RHS $= \dfrac{1 \times 2 \times 9}{6} = 3$. \quad True for $n = 1$.}
+  \MethodRow{2}{Write the assumption}{%
+    Replace $n$ with $k$.}{%
+    Assume\par $1 \times 3 + \cdots + k(k + 2)$\par $= \dfrac{k(k + 1)(2k + 7)}{6}$.}
+  \MethodRow{3}{Write the target}{%
+    Replace $n$ with $k + 1$ on the right-hand side.\par
+    Simplify the brackets now, so you know exactly what you are aiming for.}{%
+    Aim: \ $\dfrac{(k + 1)(k + 2)(2k + 9)}{6}$\par
+    (because $2(k + 1) + 7 = 2k + 9$)}
+  \MethodRow{4}{Add the next term}{%
+    The next term is the general term with $n = k + 1$.\par
+    Use the assumption for everything before it.}{%
+    $1 \times 3 + \cdots + k(k + 2) + (k + 1)(k + 3)$\par
+    $= \dfrac{k(k + 1)(2k + 7)}{6} + (k + 1)(k + 3)$}
+  \MethodRow{5}{Take out the common factor}{%
+    The target has a factor of $(k + 1)$, and so do both terms.\par
+    Take it out first. Expand only what is left.}{%
+    $= \dfrac{(k + 1)}{6}\big[k(2k + 7) + 6(k + 3)\big]$\par
+    $= \dfrac{(k + 1)}{6}\big(2k^2 + 13k + 18\big)$}
+  \MethodRow{6}{Factorise to match the target}{%
+    You know the answer must contain $(k + 2)$. Use it to factorise.}{%
+    $= \dfrac{(k + 1)(k + 2)(2k + 9)}{6}$, \ which is the target.}
+  \MethodRow{7}{Write the conclusion}{%
+    Say what has been shown, in words.}{%
+    True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$.\par
+    So by mathematical induction, the statement is true for all $n \in \mathbb{N}$.}
+\end{MethodTable}
+
+\newpage
+\WorkedModelBox{Example 2}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Prove by mathematical induction that $3^{2n} + 7$ is divisible by $8$ for all $n \in \mathbb{N}$.
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 2 WORKING}
+  \MethodRow{1}{Check $n = 1$}{%
+    Show the number is a multiple of $8$.}{%
+    $3^2 + 7 = 16 = 8 \times 2$. \quad True for $n = 1$.}
+  \MethodRow{2}{Write the assumption as an equation}{%
+    ``Divisible by $8$'' means ``equals $8m$ for some integer $m$''.\par
+    Rearrange to get the power on its own.}{%
+    Assume $3^{2k} + 7 = 8m$, where $m \in \mathbb{Z}$.\par
+    So $3^{2k} = 8m - 7$.}
+  \MethodRow{3}{Split off the power you know}{%
+    Write the $n = k + 1$ power as a number times the $n = k$ power.}{%
+    $3^{2(k + 1)} + 7 = 3^2 \times 3^{2k} + 7 = 9 \times 3^{2k} + 7$}
+  \MethodRow{4}{Substitute the assumption}{%
+    Replace the power with the expression from Step 2.\par
+    Then take out the factor of $8$.}{%
+    $= 9(8m - 7) + 7$\par $= 72m - 56$\par $= 8(9m - 7)$\par
+    $9m - 7$ is an integer, so this is divisible by $8$.}
+  \MethodRow{5}{Write the conclusion}{%
+    Same wording as for a sum.}{%
+    True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$.\par
+    So $3^{2n} + 7$ is divisible by $8$ for all $n \in \mathbb{N}$.}
+\end{MethodTable}
+
+\WatchOut[Watch out --- where marks are lost in the step]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  \textbf{The wrong next term.} The next term is the general term with $n = k + 1$. For $2^2 + 3^2 + \cdots + (n + 1)^2$, the next term is $(k + 2)^2$, not $(k + 1)^2$.\par
+  \textbf{Expanding everything.} You end up with a cubic and no idea how to factorise it. Take out the common factor first.\par
+  \textbf{Divisibility without substituting.} Writing $9 \times 3^{2k} + 7$ and saying ``this is divisible by $8$'' earns nothing. You must use the assumption.\par
+  \textbf{No conclusion.} The final sentence is worth a mark.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 1-3
+% ------------------------------------------------------------------------------
+\NotesSectionHeading{Skill 1: Questions}\label{q1}
+
+\Question{1}{5 marks}{Tech-free}{%
+Consider the statement
+\[ \sum_{i = 1}^{n} (i + 1) \times 2^i = n \times 2^{n + 1}, \quad n \in \mathbb{N}, \]
+where\par $\displaystyle\sum_{i = 1}^{n} (i + 1) \times 2^i$\par $= 2 \times 2^1 + 3 \times 2^2 + \cdots + (n + 1) \times 2^n$.}
+
+\Part{a.}{Show that the statement is true for $n = 1$.}{1 mark}{2}
+  {LHS $= 2 \times 2^1 = 4$. \ RHS $= 1 \times 2^2 = 4$. True for $n = 1$.}
+
+\Part{b.}{Write down the next term that is added when going from $n = k$ to $n = k + 1$, and the target for $n = k + 1$.}{1 mark}{3}
+  {Next term: $(k + 2) \times 2^{k + 1}$ (the general term with $i = k + 1$).\newline
+   Target: $(k + 1) \times 2^{k + 2}$.}
+
+\Part{c.}{Complete the proof by mathematical induction.}{3 marks}{7}
+  {Assume $\displaystyle\sum_{i = 1}^{k} (i + 1) \times 2^i = k \times 2^{k + 1}$.\newline
+   Then $\displaystyle\sum_{i = 1}^{k + 1} (i + 1) \times 2^i$\newline   $= k \times 2^{k + 1} + (k + 2) \times 2^{k + 1}$\newline
+   Take out the common factor:\newline   $= 2^{k + 1}(2k + 2)$\newline   $= 2^{k + 1} \times 2(k + 1)$\newline   $= (k + 1) \times 2^{k + 2}$, the target.\newline
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$ by mathematical induction.}
+
+\Question{2}{4 marks}{Tech-free}{%
+Consider the statement
+\[ 1 \times 1! + 2 \times 2! + 3 \times 3! + \cdots + n \times n! = (n + 1)! - 1, \quad n \in \mathbb{N}. \]}\label{q2}
+
+\Part{}{Prove the statement by mathematical induction.\par
+  Hint: look for a common factor of $(k + 1)!$.}{4 marks}{8}
+  {$n = 1$: \ LHS $= 1 \times 1! = 1$. \ RHS $= 2! - 1 = 1$. True.\newline
+   Assume $1 \times 1! + \cdots + k \times k! = (k + 1)! - 1$. \ Target: $(k + 2)! - 1$.\newline
+   Add the next term: $(k + 1)! - 1 + (k + 1) \times (k + 1)!$.\newline
+   Take out the common factor $(k + 1)!$:\newline   $= (k + 1)!\,(1 + k + 1) - 1$\newline   $= (k + 2)(k + 1)! - 1$\newline   $= (k + 2)! - 1$, the target.\newline
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.}
+
+\Question{3}{8 marks}{Tech-free}{%
+Let $a$ be an integer with $a \ge 2$.}\label{q3}
+
+\Part{a.}{Prove by mathematical induction that $a^n - 1$ is divisible by $a - 1$ for all $n \in \mathbb{N}$.\par
+  Hint: $a^{k + 1} - 1 = a(a^k - 1) + (a - 1)$.}{3 marks}{7}
+  {$n = 1$: \ $a - 1$ is divisible by $a - 1$. True.\newline
+   Assume $a^k - 1 = (a - 1)m$, where $m \in \mathbb{Z}$.\newline
+   $a^{k + 1} - 1 = a(a^k - 1) + (a - 1)$\newline   $= a(a - 1)m + (a - 1)$\newline   $= (a - 1)(am + 1)$\newline
+   $am + 1$ is an integer, so $a^{k + 1} - 1$ is divisible by $a - 1$.\newline
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.}
+
+\Part{b.}{Use \textbf{part a.} to show that $2^{3n} - 1$ is divisible by $7$ for all $n \in \mathbb{N}$.}{1 mark}{3}
+  {$2^{3n} - 1 = 8^n - 1$. By part a with $a = 8$, it is divisible by $8 - 1 = 7$.}
+
+\Part{c.}{Prove by mathematical induction that $5^n - 4n - 1$ is divisible by $16$ for all $n \in \mathbb{N}$.}{4 marks}{8}
+  {$n = 1$: \ $5 - 4 - 1 = 0 = 16 \times 0$. True.\newline
+   Assume $5^k - 4k - 1 = 16m$, so $5^k = 16m + 4k + 1$, where $m \in \mathbb{Z}$.\newline
+   $5^{k + 1} - 4(k + 1) - 1$\newline   $= 5 \times 5^k - 4k - 5$\newline
+   $= 5(16m + 4k + 1) - 4k - 5$\newline   $= 80m + 16k = 16(5m + k)$\newline
+   $5m + k$ is an integer, so this is divisible by $16$.\newline
+   True for $n = 1$, and true for $n = k$ implies true for $n = k + 1$, so true for all $n \in \mathbb{N}$.}
