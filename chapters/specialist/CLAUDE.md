@@ -7,7 +7,7 @@ Targets the hard VCAA exam questions and follows the **Cambridge** Specialist Ma
 Chapter folders:
 - `ch01` Preliminary topics: Skill 1 rational parametric paths (1G; Examples 1-2, Q1-Q3), Skill 2 conics from a general equation with a parameter (1E-1F; Example 3, Q4-Q6).
 - `ch02` Logic and proof: three induction skills (2E). Skill 1 steer the step (sums, divisibility; Examples 1-2, Q1-Q3); Skill 2 inequalities and the starting value n0 (Example 3, Q4-Q6); Skill 3 induction beyond sums: nth derivatives and sequences (Example 4, Q7-Q9; opens with a 'needs Methods calculus' warning).
-- `ch03` Circular functions: Skill 1 max/min with sin and cos mixed (3D; Example 1, Q1-Q3).
+- `ch03` Circular functions: Skill 1 max/min with sin and cos mixed (3D; Example 1, Q1-Q3); Skill 2 inverse circular functions: compositions and parameters (3C; Examples 2-3, Q4-Q6).
 
 ## What the class has been taught
 
@@ -35,5 +35,7 @@ Record confirmed facts here as the teacher answers. If something you need isn't 
 - **Ch1 Skill 2 (new, chosen from the assignment, not yet reviewed):** x^2 - 2x + ky^2 = k through every case (ellipse, circle, two vertical lines, hyperbola either way, crossing lines). Q4 ellipse/point/empty, area and touching the x-axis; Q5 hyperbolas sharing asymptotes with the k = 1 line pair; Q6 ax^2 + 4y^2 - 8y = 0 through (0,0) and (0,2), perpendicular asymptotes at a = -4.
 - **Ch2 (new, not yet reviewed):** Ex1 sum of n(n+2); Ex2 3^{2n}+7 div 8; Q1 sum (i+1)2^i = n 2^{n+1}; Q2 sum k*k! = (n+1)!-1; Q3 a^n - 1 div a - 1, 8^n - 1, 5^n - 4n - 1 div 16; Ex3 3^n > n^3 (fails only at n=3, n0=4); Q4 2^n > n^3 (n0=10); Q5 n! > 3^n (step works from k=2, but n0=7); Q6 sum 1/i^2 <= 2 - 1/n (prove the stronger statement); Ex4 nth derivative of x^2 e^x; Q7 x e^{-x}; Q8 a_{n+1} = sqrt(2 + a_n) bounded and increasing; Q9 nth derivative of sin 2x.
 - **Ch3 Skill 1 (not yet reviewed, teacher says it may change):** max/min by rewriting in one trig function, distance from a point; Q3d (base station at (k, 0)) is the parameter question.
+- **Ch3 Skill 2 (new, chosen from the VCAA bank, not yet reviewed):** Ex2 cos(arcsin(ax + 1)): domain by sign of a, range [0, 1], domain = range at a = -2; Ex3 range of |2 arcsin x - a| switches at |a| = pi. Q4 read a, b from arcsin(ax + b) endpoints, then cos^{-1}(px + q) increasing gives the same inside; Q5 tan(arccos x) sign, sin(2 arccos x) and its maximum; Q6 range of |arccos x - a|, two answers a = -pi/2 or 3pi/2.
+- **VCAA bank analysis (2020-2026, 465 questions):** the pure Chapter 3 topics examined are inverse circular compositions/transformations (about one MCQ a year plus 2021 NHT E1 Q4, now Ch3 Skill 2), reciprocal trig graphs with a parameter (2023 A3, 2021 A1, A3, 2020 A4: candidate Ch3 Skill 3), exact values with quadrant signs (mostly routine; 2024 A4 half-angle sign is the trap), and max/min (Ch3 Skill 1). Most other trig in the bank sits inside calculus, vectors and complex numbers.
 - **Possible future skill:** trig parametric paths (x = sec t, y = tan t giving one branch; x = cos t, y = cos 2t giving a piece of a parabola; the t = tan(theta/2) link to Ch1 Q3's circle). Removed from the rational-paths skill at the teacher's request.
 - Should a short MCQ set be added, and should speed versions of the Ch3 max/min skill be added once vector calculus is taught?

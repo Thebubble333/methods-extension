@@ -71,6 +71,26 @@
   \node[gmlab] at (0.9,0.75) {$d$};
 \end{tikzpicture}}}
 
+% ----- Skill 2, Example 2: y = 2 sqrt(x - x^2) on [0, 1] -----
+\newcommand{\SPArcEx}{{\footnotesize\begin{tikzpicture}[x=3cm, y=3cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-0.25, xmax=1.25, ymin=-0.25, ymax=1.25, xstep=0.25, ystep=0.25,
+    xticks={0.5/{\frac{1}{2}}}, yticks={1/{1}}}
+  \graphmakerbackground\graphmakerforeground
+  \draw[gmcurve] plot[domain=0:180, samples=90] ({(1-cos(\x))/2},{sin(\x)});
+  \gmpoint{(0,0)}{}{}\gmpoint{(1,0)}{(1, 0)}{below right=1pt}\gmpoint{(0.5,1)}{\left(\frac{1}{2}, 1\right)}{above=2pt}
+\end{tikzpicture}}}
+
+% ----- Skill 2, Example 3: y = |2 arcsin x - pi/2| -----
+\newcommand{\SPArcAbs}{{\footnotesize\begin{tikzpicture}[x=1.9cm, y=0.62cm]
+  \GMsmall\pgfkeys{/graphmaker/.cd, xmin=-1.25, xmax=1.25, ymin=-0.6, ymax=5.4, xstep=0.25, ystep=0.5,
+    xticks={}, yticks={3.1416/{\pi}}}
+  \graphmakerbackground\graphmakerforeground
+  \draw[gmcurve] plot[domain=-90:90, samples=120] ({sin(\x)},{abs(2*\x*pi/180-pi/2)});
+  \gmpoint{(-1,4.7124)}{\left(-1, \frac{3\pi}{2}\right)}{right=3pt}\gmpoint{(1,1.5708)}{\left(1, \frac{\pi}{2}\right)}{above=3pt}\gmpoint{(0.7071,0)}{\frac{1}{\sqrt{2}}}{below=3pt}
+  \gmpoint{(0,1.5708)}{\left(0, \frac{\pi}{2}\right)}{above right=1pt}
+  \node[gmlab, anchor=west] at (0.35,3.6) {$a = \frac{\pi}{2}$};
+\end{tikzpicture}}}
+
 % ---------- Blue information box with its own title ----------
 \newcommand{\InfoBox}[2]{%
   \par\vspace{1.5mm}\noindent

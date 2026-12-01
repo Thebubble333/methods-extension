@@ -1,0 +1,144 @@
+% ==============================================================================
+% SKILL 2: INVERSE CIRCULAR FUNCTIONS WITH PARAMETERS
+% ==============================================================================
+\newpage\label{sk2}
+\NotesSectionHeading{Skill 2: Inverse circular functions: compositions and parameters (3C)}
+
+\KeyIdea{Exam questions combine an inverse circular function with something else: $\cos\left(\sin^{-1}(ax + b)\right)$, $\left|2\sin^{-1}(x) - a\right|$, $\cos^{-1}(2 - bx)$.\par\vspace{1.2mm}
+\textbf{Domain:} the inside of $\sin^{-1}$ or $\cos^{-1}$ must be between $-1$ and $1$. Solve that, and watch the sign of the coefficient of $x$.\par
+\textbf{Simplifying:} the \textbf{range} of the inverse function decides the sign.\par
+\quad $\cos^{-1}u$ is in $[0, \pi]$, where $\sin \ge 0$. \ $\sin^{-1}u$ is in $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, where $\cos \ge 0$.\par
+\textbf{Range:} work out the range of the inside first, then follow it through each step.}
+
+\WorkedModelBox{Example 2}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Let $y = \cos\left(\sin^{-1}(ax + 1)\right)$, where $a$ is a non-zero real constant.\par
+  \QPart{a.}{Find the implied domain and the range, in terms of $a$ where needed.}
+  \QPart{b.}{Find the value of $a$ for which the implied domain is the same as the range.}
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 2 WORKING}
+  \MethodRow{1}{Domain: keep the inside between $-1$ and $1$}{%
+    Solve the inequality for $x$.\par
+    Dividing by $a$ flips the inequality when $a < 0$, so split into two cases.}{%
+    $-1 \le ax + 1 \le 1$, so $-2 \le ax \le 0$.\par
+    $a > 0$: \ $x \in \left[-\frac{2}{a}, 0\right]$. \qquad $a < 0$: \ $x \in \left[0, -\frac{2}{a}\right]$.}
+  \MethodRow{2}{Simplify the composition}{%
+    Let $\theta$ be the inverse function, and use its range to decide the sign.}{%
+    Let $\theta = \sin^{-1}u$, where $u = ax + 1$. Then $\theta \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, so $\cos\theta \ge 0$.\par
+    $\cos\theta = \sqrt{1 - \sin^2\theta} = \sqrt{1 - u^2}$, so $y = \sqrt{1 - (ax + 1)^2}$.}
+  \MethodRow{3}{Range: follow the inside through}{%
+    As $x$ moves across the domain, find all the values the inside takes, then each step after it.}{%
+    $u = ax + 1$ takes every value in $[-1, 1]$.\par
+    So $u^2 \in [0, 1]$, \ $1 - u^2 \in [0, 1]$, \ and $y \in [0, 1]$, whatever the value of $a$.}
+  \MethodRow{4}{Match domain and range}{%
+    The range is $[0, 1]$, so the domain must be $[0, 1]$.\par
+    Only one of the cases from Step 1 can start at $0$ and end at a positive number.}{%
+    The case $a > 0$ gives $\left[-\frac{2}{a}, 0\right]$, which never equals $[0, 1]$.\par
+    The case $a < 0$ needs $-\frac{2}{a} = 1$, so $a = -2$.}
+  \MethodRow{5}{Check and sketch}{%
+    Substitute back and check the endpoints.}{%
+    $a = -2$: \ $y = \sqrt{1 - (1 - 2x)^2} = 2\sqrt{x - x^2}$, for $x \in [0, 1]$, with range $[0, 1]$.
+    \begin{center}\SPArcEx\end{center}}
+\end{MethodTable}
+
+\newpage
+\WorkedModelBox{Example 3}{%
+  \setlength{\baselineskip}{1.2\baselineskip}%
+  Let $f(x) = \left|2\sin^{-1}(x) - a\right|$, where $a$ is a real constant.\par
+  Find the range of $f$ in terms of $a$.
+}
+
+\begin{MethodTable}
+  \MethodHead{STEPS}{EXAMPLE 3 WORKING}
+  \MethodRow{1}{Range of the inside}{%
+    Start from the range of $\sin^{-1}$, then apply each change.}{%
+    $\sin^{-1}x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, so $2\sin^{-1}x - a \in [-\pi - a, \ \pi - a]$.}
+  \MethodRow{2}{Does the inside reach $0$?}{%
+    The absolute value is smallest where the inside is closest to $0$.\par
+    Check whether $0$ is in the interval.}{%
+    $0$ is in $[-\pi - a, \pi - a]$ when $-\pi - a \le 0 \le \pi - a$, that is, $-\pi \le a \le \pi$.}
+  \MethodRow{3}{Case: $0$ is inside}{%
+    The minimum is $0$. The maximum is the end that is further from $0$.}{%
+    For $-\pi \le a \le \pi$: \ the range is $[0, \ \pi + |a|]$.}
+  \MethodRow{4}{Case: $0$ is outside}{%
+    The whole interval has one sign. The absolute value keeps its length but moves it to the positive side.}{%
+    $a > \pi$: all negative, so the range is $[a - \pi, \ a + \pi]$.\par
+    $a < -\pi$: all positive, so the range is $[-a - \pi, \ -a + \pi]$.\par
+    Together: $\big[\,|a| - \pi, \ |a| + \pi\,\big]$ when $|a| > \pi$.
+    \begin{center}\SPArcAbs\end{center}}
+\end{MethodTable}
+
+\WatchOut[Watch out --- signs, flips and the absolute value]{%
+  \setlength{\parskip}{1.8mm}\setlength{\baselineskip}{1.2\baselineskip}%
+  When the coefficient of $x$ is negative, the domain interval ends swap. Graphs of $\sin^{-1}(ax + b)$ and $\cos^{-1}(ax + b)$ are reflected too.\par
+  $\sin\left(\cos^{-1}u\right)$ and $\cos\left(\sin^{-1}u\right)$ are \textbf{never} negative. Don't write $\pm\sqrt{1 - u^2}$.\par
+  But $\tan\left(\cos^{-1}u\right) = \dfrac{\sqrt{1 - u^2}}{u}$ has the sign of $u$.\par
+  For an absolute value, if $0$ is inside the range of the inside, the minimum is $0$, not the smaller end.}
+
+% ------------------------------------------------------------------------------
+% QUESTIONS 4-6
+% ------------------------------------------------------------------------------
+\newpage
+\NotesSectionHeading{Skill 2: Questions}\label{q4}
+
+\Question{4}{6 marks}{Tech-free}{%
+The graph of $y = \sin^{-1}(ax + b)$, where $a, b \in \mathbb{R}$, has endpoints at $x = -1$ and $x = 3$.\par
+The graph passes through $\left(-1, \frac{\pi}{2}\right)$ and $\left(3, -\frac{\pi}{2}\right)$.}
+
+\Part{a.}{Explain why $a$ must be negative.}{1 mark}{2}
+  {$\sin^{-1}$ is increasing, but this graph goes down from left to right. So $ax + b$ must decrease as $x$ increases, which means $a < 0$.}
+
+\Part{b.}{Find the values of $a$ and $b$.}{2 marks}{3}
+  {At $x = -1$, $y = \frac{\pi}{2}$, so $-a + b = 1$. \ At $x = 3$, $y = -\frac{\pi}{2}$, so $3a + b = -1$.\newline
+   Subtracting: $4a = -2$, so $a = -\frac{1}{2}$ and $b = \frac{1}{2}$.}
+
+\Part{c.}{Find the $x$-intercept of the graph.}{1 mark}{2}
+  {$y = 0$ when $-\frac{1}{2}x + \frac{1}{2} = 0$, so $x = 1$.}
+
+\Part{d.}{Now the graph of $y = \cos^{-1}(px + q)$ has endpoints at $x = -1$ and $x = 3$, and it is \textbf{increasing}.\par
+  Find the values of $p$ and $q$.}{2 marks}{4}
+  {$\cos^{-1}$ is decreasing, so for an increasing graph $p < 0$.\newline
+   The lowest point $y = 0$ is at $x = -1$, so $-p + q = 1$. The highest point $y = \pi$ is at $x = 3$, so $3p + q = -1$.\newline
+   $p = -\frac{1}{2}$ and $q = \frac{1}{2}$: the same inside as part b, but the graph goes the other way.}
+
+\Question{5}{7 marks}{Tech-free}{%
+This question is about simplifying compositions with $\cos^{-1}$.}\label{q5}
+
+\Part{a.}{Show that $\tan\left(\cos^{-1}x\right) = \dfrac{\sqrt{1 - x^2}}{x}$ for $x \in [-1, 1] \setminus \{0\}$.}{2 marks}{4}
+  {Let $\theta = \cos^{-1}x$, so $\cos\theta = x$ and $\theta \in [0, \pi]$, where $\sin\theta \ge 0$.\newline
+   $\sin\theta = \sqrt{1 - x^2}$, so $\tan\theta = \dfrac{\sqrt{1 - x^2}}{x}$.\newline
+   $x = 0$ is excluded, because then $\theta = \frac{\pi}{2}$ and $\tan\theta$ is undefined.}
+
+\Part{b.}{A student says $\tan\left(\cos^{-1}\left(-\frac{1}{2}\right)\right) = \sqrt{3}$.\par
+  Find the correct value, and explain the student's error.}{1 mark}{2}
+  {$\cos^{-1}\left(-\frac{1}{2}\right) = \frac{2\pi}{3}$, and $\tan\frac{2\pi}{3} = -\sqrt{3}$.\newline
+   By part a, the sign follows $x$, which is negative. The student assumed the answer was positive.}
+
+\Part{c.}{Show that $\sin\left(2\cos^{-1}x\right) = 2x\sqrt{1 - x^2}$ for $x \in [-1, 1]$.}{2 marks}{3}
+  {With $\theta = \cos^{-1}x$: \ $\sin(2\theta) = 2\sin\theta\cos\theta$.\newline
+   $= 2\sqrt{1 - x^2} \times x = 2x\sqrt{1 - x^2}$}
+
+\Part{d.}{Use \textbf{part c.} to find the maximum value of $2x\sqrt{1 - x^2}$, and the value of $x$ where it occurs.}{2 marks}{3}
+  {$2x\sqrt{1 - x^2} = \sin(2\theta)$, where $\theta = \cos^{-1}x \in [0, \pi]$, so $2\theta \in [0, 2\pi]$.\newline
+   The maximum of $\sin(2\theta)$ is $1$, at $2\theta = \frac{\pi}{2}$, so $\theta = \frac{\pi}{4}$ and $x = \cos\frac{\pi}{4} = \frac{1}{\sqrt{2}}$.}
+
+\Question{6}{6 marks}{Tech-free}{%
+Let $h(x) = \left|\cos^{-1}(x) - a\right|$, where $a$ is a real constant.}\label{q6}
+
+\Part{a.}{State the range of $\cos^{-1}(x) - a$.}{1 mark}{2}
+  {$\cos^{-1}x \in [0, \pi]$, so $\cos^{-1}x - a \in [-a, \ \pi - a]$.}
+
+\Part{b.}{Suppose $0 \le a \le \pi$.\par
+  Find the range of $h$ in terms of $a$, and find the value of $a$ for which the range is $\left[0, \frac{\pi}{2}\right]$.}{3 marks}{5}
+  {For $0 \le a \le \pi$, the interval $[-a, \pi - a]$ contains $0$, so the minimum of $h$ is $0$.\newline
+   The maximum is the end further from $0$: the larger of $a$ and $\pi - a$. Range: $\big[0, \ \max(a, \pi - a)\big]$.\newline
+   $\max(a, \pi - a) = \frac{\pi}{2}$ only when $a = \frac{\pi}{2}$.}
+
+\Part{c.}{Now $a$ can be any real number.\par
+  Find \textbf{all} values of $a$ for which the range of $h$ is $\left[\frac{\pi}{2}, \frac{3\pi}{2}\right]$.}{2 marks}{4}
+  {The minimum is not $0$, so $0$ is outside $[-a, \pi - a]$: either $a < 0$ or $a > \pi$.\newline
+   $a < 0$: all positive, range $[-a, \pi - a]$. \ $-a = \frac{\pi}{2}$ gives $a = -\frac{\pi}{2}$.\newline
+   $a > \pi$: all negative, range $[a - \pi, \ a]$. \ $a = \frac{3\pi}{2}$.\newline
+   So $a = -\frac{\pi}{2}$ or $a = \frac{3\pi}{2}$.}
